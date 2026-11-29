@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0c2238">
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
-  <title>SMART REPORT V1.0.10.0 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
+  <title>SMART REPORT V1.0.10.1 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -2578,6 +2578,17 @@
           <button type="button" id="clearLocalBtn" class="btn-sm" style="min-height:44px;width:100%">🧹 ล้างข้อมูลในเครื่องนี้</button>
         </div>
 
+        <div class="cfg-box" id="photoBatchBox">
+          <strong style="display:block;margin-bottom:6px;color:var(--navy)">📷 ส่งรูปครั้งละกี่รูป</strong>
+          <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">ค่าเริ่มต้นส่งรูปทั้งหมดในการแชร์ครั้งเดียว ถ้า LINE รับรูปไม่ครบ ให้ลดจำนวนลง ระบบจะแบ่งเป็นชุด</p>
+          <select id="photoBatchSel" style="width:100%">
+            <option value="30">ทั้งหมดทีเดียว (สูงสุด 30 รูป)</option>
+            <option value="20">ครั้งละ 20 รูป</option>
+            <option value="10">ครั้งละ 10 รูป</option>
+            <option value="5">ครั้งละ 5 รูป</option>
+          </select>
+        </div>
+
         <!-- Admin-Only Unit Config -->
         <div id="adminUnitConfigSection" style="display:grid;gap:10px" hidden>
           <div style="border-top:1.5px dashed var(--line);padding-top:10px">
@@ -2792,7 +2803,7 @@
     function applyUnitConfigToUI() {
       unitName = unitConfig.unitName || 'ร้อย 5 พัน 4';
       $('unitNameLabel').textContent = unitName;
-      document.title = `SMART REPORT V1.0.10.0 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
+      document.title = `SMART REPORT V1.0.10.1 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
 
       if ($('gunTotal')) $('gunTotal').value = unitConfig.gunTotal || 188;
       if ($('gunCheckBtnLabel')) $('gunCheckBtnLabel').textContent = `✅ เช็คปืน ${unitConfig.gunTotal || 188} กระบอก`;
@@ -3716,7 +3727,7 @@
     setTimeout(checkNewVersion, 2500);
 
     // Clears ONLY this app's data on this device. The github.io origin is shared with the owner's other pages, so never wipe all of localStorage.
-    const LOCAL_KEYS = ['sr_unit_config', 'sr_unit_name', 'sr_gun_total', 'sr_ui_theme'];
+    const LOCAL_KEYS = ['sr_unit_config', 'sr_unit_name', 'sr_gun_total', 'sr_ui_theme', 'sr_photo_batch'];
     async function clearLocalData() {
       const unsent = photos.length > 0 || !!(draft && !draft.photosShared);
       if (!window.confirm('ล้างข้อมูลในเครื่องนี้?\n• ลบรูปที่ค้าง ร่างรายงาน และค่าที่จำไว้ (เช่น ธีมสี ข้อมูลหน่วยที่จำไว้)\n• ออกจากระบบและโหลดหน้าใหม่' + (unsent ? '\n• มีรูปหรือรายงานที่ยังส่งไม่เสร็จ จะหายไป' : '') + '\n\nรายงานที่บันทึกบนระบบไม่ถูกลบ')) return;
@@ -3759,14 +3770,14 @@
       const imgs = photos.slice();
       let files = null;
       // Call navigator.share straight from the click (no awaits before it) so the browser keeps the user activation.
-      if (imgs.length <= 5 && typeof navigator.share === 'function' && !sharePolicyBlocked()) {
+      if (imgs.length <= photoBatchSize() && typeof navigator.share === 'function' && !sharePolicyBlocked()) {
         try { files = imgs.map((p, i) => photoFile(p, i)); } catch (_) { files = null; }
       }
       if (files && canNative({ files })) {
         try {
           await navigator.share({ files });
           draft.photosShared = true; updateSendButtons(); persistDraft();
-          toast('เปิดเมนูแชร์รูปแล้ว • เลือกกลุ่มเดียวกับข้อความ แล้วกดส่งใน LINE • เสร็จแล้วกด "ลบทั้งหมด" เพื่อล้างรูป');
+          toast('เปิดเมนูแชร์รูป ' + imgs.length + ' รูปแล้ว • เลือกกลุ่มเดียวกับข้อความ แล้วกดส่งใน LINE • ตรวจว่ารูปครบ' + (imgs.length > 9 ? ' (ไม่ครบ: ลดที่ ⚙️ ตั้งค่า → ส่งรูปครั้งละ)' : '') + ' • เสร็จแล้วกด "ลบทั้งหมด"');
         } catch (e) {
           if (e.name === 'AbortError') toast('ยกเลิกการแชร์รูป'); else await openPhotoFallback(imgs);
         }
@@ -3796,6 +3807,12 @@
       try { await load(); }
       catch (e) { token = ''; clearSession(); hint.textContent = old; }
     }
+
+    // How many photos go into ONE share. LINE's per-share limit is not documented, so this is adjustable (default: everything at once).
+    const PHOTO_BATCH_KEY = 'sr_photo_batch';
+    function photoBatchSize() { try { const v = parseInt(localStorage.getItem(PHOTO_BATCH_KEY), 10); if ([5, 10, 20, 30].includes(v)) return v; } catch (_) {} return 30; }
+    $('photoBatchSel').value = String(photoBatchSize());
+    $('photoBatchSel').onchange = () => { try { localStorage.setItem(PHOTO_BATCH_KEY, $('photoBatchSel').value); } catch (_) {} toast('ตั้งส่งรูปครั้งละ ' + $('photoBatchSel').value + ' รูปแล้ว'); };
 
     // Clears what is about to be sent (typed notes, numbers, manual edits, attached photos). The chosen category stays; reports already saved are untouched.
     const NOTE_KEYS = ['med', 'leave', 'welfare', 'office', 'incident', 'custom'];
@@ -3856,7 +3873,7 @@
         if (!text) return toast('กรุณากรอกข้อความ');
         let files = null;
         try { files = photos.map((p, i) => photoFile(p, i)); } catch (_) { files = null; }
-        if (files && files.length <= 10 && canNative({ text, files })) {
+        if (files && files.length <= photoBatchSize() && canNative({ text, files })) {
           try { precheckReport(); } catch (e) { return toast(e.message); }
           return sendBothNative(text, files);
         }
@@ -5156,9 +5173,9 @@
         else{
           $('imageShareInfo').textContent='ข้อความจริง + รูปแนบ '+images.length+' รูป • ไม่สร้างภาพข้อความและไม่บันทึกรูปใหม่ลง Drive';
           $('shareFallback').hidden=!images.length;
-          for(let i=0;i<preparedFiles.length;i+=5){
-            if(preparedFiles.length<=5)break;
-            const files=preparedFiles.slice(i,i+5),b=elem('button',`แชร์รูป ${i+1}–${i+files.length}`,'btn-sm');b.type='button';
+          for(let i=0,B=photoBatchSize();i<preparedFiles.length;i+=B){
+            if(preparedFiles.length<=B)break;
+            const files=preparedFiles.slice(i,i+B),b=elem('button',`แชร์รูป ${i+1}–${i+files.length}`,'btn-sm');b.type='button';
             b.onclick=()=>transferShare({files},'รูปชุด '+(i+1)+'–'+(i+files.length));$('shareBatches').append(b);
           }
           shareStatus(shareMissing?'รูปเดิมไม่ได้เก็บไว้ • ใช้คัดลอกข้อความหรือเปิด LINE ได้เท่านั้น':demo?'โหมดทดลอง — ไม่ส่ง LINE จริง':sharePolicyBlocked()?'เบราว์เซอร์แจ้งว่าหน้านี้ถูกจำกัด Web Share • ใช้เปิด LINE หรือบันทึกรูปเอง':'พร้อมให้ตรวจสอบและกดแชร์ • LINE อาจรับข้อความหรือรูปเพียงอย่างเดียว');
