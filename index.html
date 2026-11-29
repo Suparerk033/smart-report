@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0c2238">
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
-  <title>SMART REPORT V1.0.8.0 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
+  <title>SMART REPORT V1.0.8.1 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -2770,7 +2770,7 @@
     function applyUnitConfigToUI() {
       unitName = unitConfig.unitName || 'ร้อย 5 พัน 4';
       $('unitNameLabel').textContent = unitName;
-      document.title = `SMART REPORT V1.0.8.0 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
+      document.title = `SMART REPORT V1.0.8.1 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
 
       if ($('gunTotal')) $('gunTotal').value = unitConfig.gunTotal || 188;
       if ($('gunCheckBtnLabel')) $('gunCheckBtnLabel').textContent = `✅ เช็คปืน ${unitConfig.gunTotal || 188} กระบอก`;
@@ -4766,7 +4766,14 @@
     }
     $('shareAlertClose').onclick=()=>{$('shareAlert').hidden=true;};
     function sharePolicyBlocked(){
-      try {const policy=document.permissionsPolicy||document.featurePolicy;return !!policy&&typeof policy.allowsFeature==='function'&&!policy.allowsFeature('web-share');}catch(_){return false;}
+      // Only an embedded page (iframe) can be blocked by Permissions Policy. Some Chrome builds do not list "web-share" and report false even on a top-level page,
+      // so a top-level page is never treated as blocked; if the browser really refuses, navigator.share() throws and the fallback opens.
+      try {
+        const policy=document.permissionsPolicy||document.featurePolicy;
+        if(!policy||typeof policy.allowsFeature!=='function')return false;
+        if(window.top===window.self)return false;
+        return !policy.allowsFeature('web-share');
+      }catch(_){return false;}
     }
     // Select a supported route; never discard attached files or auto-confirm delivery.
     function browserRoute(data, hasNative, blocked, canShareData) {
@@ -4806,7 +4813,9 @@
     function shareReason(){
       if(typeof navigator.share!=='function')return 'เบราว์เซอร์นี้ไม่มี Web Share';
       if(sharePolicyBlocked())return 'ถูกจำกัดด้วย Permissions Policy (มักเกิดเมื่อหน้าอยู่ใน iframe)';
-      return 'เบราว์เซอร์ไม่ยอมแชร์ข้อความและไฟล์ในครั้งเดียว';
+      let a='?',b='?';
+      try{a=navigator.canShare({text:'x',files:preparedFiles.slice()});b=navigator.canShare({files:preparedFiles.slice()});}catch(_){}
+      return 'เบราว์เซอร์ไม่ยอมแชร์ข้อความและไฟล์ในครั้งเดียว (canShare ข้อความ+ไฟล์='+a+', เฉพาะไฟล์='+b+')';
     }
     function shareControls() {
       const allowed=!restrictedShare(activeReport);
