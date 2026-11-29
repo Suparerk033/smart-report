@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0c2238">
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
-  <title>SMART REPORT V1.0.9.6 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
+  <title>SMART REPORT V1.0.9.7 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -2791,7 +2791,7 @@
     function applyUnitConfigToUI() {
       unitName = unitConfig.unitName || 'ร้อย 5 พัน 4';
       $('unitNameLabel').textContent = unitName;
-      document.title = `SMART REPORT V1.0.9.6 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
+      document.title = `SMART REPORT V1.0.9.7 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
 
       if ($('gunTotal')) $('gunTotal').value = unitConfig.gunTotal || 188;
       if ($('gunCheckBtnLabel')) $('gunCheckBtnLabel').textContent = `✅ เช็คปืน ${unitConfig.gunTotal || 188} กระบอก`;
@@ -3773,10 +3773,53 @@
       await openPhotoFallback(imgs); // more than 5 photos or no file sharing here: batches / save-to-device options
     }
 
+    // iPhone/iPad: LINE accepts text + photos from one share. Android: LINE keeps only the photos, so Android uses the text-then-photos flow below.
+    const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    function precheckReport() { // same checks as savePreparedReport, run BEFORE the share sheet opens
+      const numbers = (['duty','med','leave'].includes(currentCat) || (currentCat === 'phone' && !phoneSwapMode && !phoneSwapOverride)) ? [...new Set(ids().map(normalizeToken))] : [];
+      if (numbers.some(x => !/^\d{3}$/.test(x))) throw Error('หมายเลขต้องเป็นเลข 3 หลัก');
+      if (currentCat === 'duty' && !DUTY_TEAMS[dutyTeam]) throw Error('กรุณาเลือกกลุ่มเจ้าหน้าที่');
+      if (['duty','med','leave'].includes(currentCat) && !numbers.length) throw Error('กรุณากรอกหมายเลขก่อนบันทึก');
+      if (!categoryConfig.items.some(c => c.id === currentCat && c.active)) throw Error('หมวดนี้ถูกปิดใช้งาน');
+    }
+    async function sendBothNative(text, files) {
+      const snapshot = photos.slice();
+      savingReport = true; updatePhotoControls();
+      const sharing = navigator.share({ text, files }); // must be called inside the tap, before any await
+      let shareErr = null; sharing.catch(e => { shareErr = e; });
+      try {
+        const r = await savePreparedReport(text, snapshot);
+        try { await sharing; } catch (e) { shareErr = e; }
+        if (!history.some(x => x.id === r.id)) history.unshift(r);
+        renderChatHistoryFeed();
+        if (!shareErr) {
+          pendingSave = null; draft = null; localShareDraft = null; clearPhoto();
+          toast('✅ ส่งข้อความและรูปไปที่ LINE แล้ว • ตรวจในกลุ่มว่าครบ');
+        } else {
+          draft = { id: r.id, report: r, photoCount: snapshot.length, textSent: false, photosShared: false };
+          localShareDraft = { id: r.id, images: snapshot.slice() };
+          toast(shareErr.name === 'AbortError' ? 'ยกเลิกการแชร์ • บันทึกรายงานไว้แล้ว กด ⚡ อีกครั้งเพื่อส่ง (ไม่สร้างรายงานซ้ำ)' : 'แชร์ไม่สำเร็จ (' + (shareErr.name || 'Error') + ') • ใช้ปุ่ม ① ② แทน');
+        }
+      } catch (e) {
+        autoClockEnabled = false;
+        toast((e.message || 'บันทึกไม่สำเร็จ') + ' — กดอีกครั้งเพื่อทำต่อ');
+      } finally { savingReport = false; updatePhotoControls(); }
+    }
+
     // ⚡ one tap: save + send the text, then straight away open the photo share while the tap is still "fresh".
     async function handleSendBoth() {
       if (savingReport || processingPhotos) return;
       if (!photos.length) return toast('ยังไม่ได้แนบรูป — ใช้ปุ่ม ① ส่งข้อความ');
+      if (!demo && !liffMode() && isIOS() && !restrictedShare({ activity: 'CAT:' + currentCat }) && typeof navigator.share === 'function' && !sharePolicyBlocked()) {
+        const text = reportText();
+        if (!text) return toast('กรุณากรอกข้อความ');
+        let files = null;
+        try { files = photos.map((p, i) => photoFile(p, i)); } catch (_) { files = null; }
+        if (files && files.length <= 10 && canNative({ text, files })) {
+          try { precheckReport(); } catch (e) { return toast(e.message); }
+          return sendBothNative(text, files);
+        }
+      }
       await handleFastSend();
       if (!draft || !draft.textSent) return; // failed, internal-only category, or the share window was opened: continue with ① / ②
       if (!demo && !liffMode()) { draft.awaitReturn = true; return; } // LINE was opened for the text; ② is highlighted when the user comes back
