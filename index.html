@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0c2238">
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
-  <title>SMART REPORT V1.0.9.5 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
+  <title>SMART REPORT V1.0.9.6 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -1492,6 +1492,7 @@
         </div>
         <button class="primary" style="width:100%;min-height:48px;font-size:16px">เข้าสู่ระบบ</button>
         <p id="loginHint" style="font-size:13px;color:var(--muted);text-align:center;margin:10px 0 0">ลืมรหัสผ่าน? แจ้งผู้ดูแลระบบ (Admin) เพื่อรีเซ็ตให้</p>
+        <p style="text-align:center;margin:8px 0 0"><button type="button" id="clearLocalLogin" class="btn-sm">🧹 ล้างข้อมูลในเครื่องนี้ (ถ้าหน้าค้างเวอร์ชันเก่า)</button></p>
       </form>
     </section>
 
@@ -2570,6 +2571,12 @@
           </form>
         </div>
 
+        <div class="cfg-box" id="clearBox">
+          <strong style="display:block;margin-bottom:6px;color:var(--navy)">🧹 ล้างข้อมูลในเครื่องนี้</strong>
+          <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">ลบรูปที่ค้าง ร่างรายงาน และค่าที่จำไว้ในเครื่อง แล้วออกจากระบบและโหลดหน้าใหม่ (ช่วยเมื่อหน้าเว็บค้างเวอร์ชันเก่า) รายงานที่บันทึกบนระบบไม่ถูกลบ</p>
+          <button type="button" id="clearLocalBtn" class="btn-sm" style="min-height:44px;width:100%">🧹 ล้างข้อมูลในเครื่องนี้</button>
+        </div>
+
         <!-- Admin-Only Unit Config -->
         <div id="adminUnitConfigSection" style="display:grid;gap:10px" hidden>
           <div style="border-top:1.5px dashed var(--line);padding-top:10px">
@@ -2784,7 +2791,7 @@
     function applyUnitConfigToUI() {
       unitName = unitConfig.unitName || 'ร้อย 5 พัน 4';
       $('unitNameLabel').textContent = unitName;
-      document.title = `SMART REPORT V1.0.9.5 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
+      document.title = `SMART REPORT V1.0.9.6 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
 
       if ($('gunTotal')) $('gunTotal').value = unitConfig.gunTotal || 188;
       if ($('gunCheckBtnLabel')) $('gunCheckBtnLabel').textContent = `✅ เช็คปืน ${unitConfig.gunTotal || 188} กระบอก`;
@@ -3706,6 +3713,19 @@
     };
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkNewVersion(); });
     setTimeout(checkNewVersion, 2500);
+
+    // Clears ONLY this app's data on this device. The github.io origin is shared with the owner's other pages, so never wipe all of localStorage.
+    const LOCAL_KEYS = ['sr_unit_config', 'sr_unit_name', 'sr_gun_total', 'sr_ui_theme'];
+    async function clearLocalData() {
+      const unsent = photos.length > 0 || !!(draft && !draft.photosShared);
+      if (!window.confirm('ล้างข้อมูลในเครื่องนี้?\n• ลบรูปที่ค้าง ร่างรายงาน และค่าที่จำไว้ (เช่น ธีมสี ข้อมูลหน่วยที่จำไว้)\n• ออกจากระบบและโหลดหน้าใหม่' + (unsent ? '\n• มีรูปหรือรายงานที่ยังส่งไม่เสร็จ จะหายไป' : '') + '\n\nรายงานที่บันทึกบนระบบไม่ถูกลบ')) return;
+      try { if (token && !demo) await call('logout', token); } catch (_) {}
+      try { LOCAL_KEYS.forEach(k => localStorage.removeItem(k)); } catch (_) {}
+      try { await new Promise(res => { const r = indexedDB.deleteDatabase('sr-pending'); r.onsuccess = r.onerror = r.onblocked = () => res(); }); } catch (_) {}
+      location.replace(inAppsScript ? location.href : location.pathname + '?v=' + Date.now());
+    }
+    $('clearLocalBtn').onclick = clearLocalData;
+    $('clearLocalLogin').onclick = clearLocalData;
 
     function liffMode() { try { return !demo && srLiffReady && srLiffInGroup(); } catch (_) { return false; } }
     function updateSendButtons() {
