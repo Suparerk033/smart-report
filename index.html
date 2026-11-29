@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0c2238">
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
-  <title>SMART REPORT V1.0.9.2 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
+  <title>SMART REPORT V1.0.9.3 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -2782,7 +2782,7 @@
     function applyUnitConfigToUI() {
       unitName = unitConfig.unitName || 'ร้อย 5 พัน 4';
       $('unitNameLabel').textContent = unitName;
-      document.title = `SMART REPORT V1.0.9.2 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
+      document.title = `SMART REPORT V1.0.9.3 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
 
       if ($('gunTotal')) $('gunTotal').value = unitConfig.gunTotal || 188;
       if ($('gunCheckBtnLabel')) $('gunCheckBtnLabel').textContent = `✅ เช็คปืน ${unitConfig.gunTotal || 188} กระบอก`;
@@ -3575,7 +3575,7 @@
 
     let savingReport = false;
     let pendingSave = null;
-    let localShareDraft = null; // Only the latest unsent attachment set; never persisted.
+    let localShareDraft = null; // Latest unsent attachment set. Photos are kept only on this device (IndexedDB), expire after 60 min and are cleared on logout / "ลบทั้งหมด".
     const autoSentIds = new Set(); // reports whose text the server already pushed to LINE (this session only)
 
     function reportText() {
@@ -3652,6 +3652,34 @@
       feed.scrollTop = feed.scrollHeight;
     }
 
+    // Going to LINE can reload this page and lose the attached photos. Keep them on THIS device only (never uploaded) for up to 60 minutes.
+    const PENDING_TTL = 60 * 60 * 1000;
+    function pendingDB() { return new Promise((res, rej) => { const r = indexedDB.open('sr-pending', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+    async function pendingOp(mode, fn) {
+      try {
+        const db = await pendingDB();
+        const out = await new Promise((res, rej) => { const tx = db.transaction('kv', mode); const req = fn(tx.objectStore('kv')); tx.oncomplete = () => res(req && req.result); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error); });
+        db.close(); return out;
+      } catch (_) { return undefined; }
+    }
+    const pendingPut = v => pendingOp('readwrite', st => st.put(v, 'pending'));
+    const pendingGet = () => pendingOp('readonly', st => st.get('pending'));
+    const pendingClear = () => pendingOp('readwrite', st => st.delete('pending'));
+    async function persistDraft() {
+      if (draft && photos.length) await pendingPut({ at: Date.now(), user: user && user.code, draft: { id: draft.id, report: draft.report, photoCount: draft.photoCount, textSent: !!draft.textSent, photosShared: !!draft.photosShared }, photos: photos.slice() });
+    }
+    async function restorePending() {
+      const p = await pendingGet(); if (!p) return;
+      if (!user || p.user !== user.code || Date.now() - p.at > PENDING_TTL || !Array.isArray(p.photos) || !p.photos.length || !p.draft) { await pendingClear(); return; }
+      photos = p.photos.slice();
+      draft = { ...p.draft, awaitReturn: false };
+      localShareDraft = { id: draft.id, images: photos.slice() };
+      renderAttachments(); updateSendButtons();
+      const b = $('sendPhotosBtn'); b.classList.add('pulse-step'); setTimeout(() => b.classList.remove('pulse-step'), 6000);
+      toast('พบรูปค้างจากรายงานก่อนหน้า (' + photos.length + ' รูป) • กด ② ส่งรูปต่อ');
+    }
+    pendingGet().then(p => { if (p && Date.now() - p.at > PENDING_TTL) pendingClear(); }); // purge expired leftovers whenever the page opens
+
     function liffMode() { try { return !demo && srLiffReady && srLiffInGroup(); } catch (_) { return false; } }
     function updateSendButtons() {
       const b = $('sendPhotosBtn'); if (!b) return;
@@ -3682,7 +3710,7 @@
       if (files && canNative({ files })) {
         try {
           await navigator.share({ files });
-          draft.photosShared = true; updateSendButtons();
+          draft.photosShared = true; updateSendButtons(); persistDraft();
           toast('เปิดเมนูแชร์รูปแล้ว • เลือกกลุ่มเดียวกับข้อความ แล้วกดส่งใน LINE • เสร็จแล้วกด "ลบทั้งหมด" เพื่อล้างรูป');
         } catch (e) {
           if (e.name === 'AbortError') toast('ยกเลิกการแชร์รูป'); else await openPhotoFallback(imgs);
@@ -3737,14 +3765,15 @@
         }
         draft = { id: r.id, report: r, photoCount: snapshot.length, textSent: false, photosShared: false };
         localShareDraft = snapshot.length ? { id: r.id, images: snapshot.slice() } : null; // photos stay on screen for button ②
+        if (snapshot.length) await persistDraft(); else await pendingClear();
         let how;
         if (r.line && r.line.state === 'SENT') { autoSentIds.add(r.id); draft.textSent = true; how = 'bot'; }
         else if (demo) { draft.textSent = true; how = 'demo'; }
         else if (liffMode()) {
-          try { await liff.sendMessages([{ type: 'text', text: String(r.message) }]); draft.textSent = true; autoSentIds.add(r.id); how = 'liff'; }
-          catch (e) { openLineWithText(r.message); draft.textSent = true; how = 'liffFailed'; }
+          try { await liff.sendMessages([{ type: 'text', text: String(r.message) }]); draft.textSent = true; autoSentIds.add(r.id); how = 'liff'; await persistDraft(); }
+          catch (e) { draft.textSent = true; await persistDraft(); openLineWithText(r.message); how = 'liffFailed'; }
         } else if (!navigator.userActivation || navigator.userActivation.isActive) {
-          openLineWithText(r.message); draft.textSent = true; how = 'link';
+          draft.textSent = true; await persistDraft(); openLineWithText(r.message); how = 'link';
         } else {
           how = 'needTap'; // the browser would block a LINE window opened after the wait; open the share window, where ① is one tap
           await openShare(r, snapshot);
@@ -4434,6 +4463,7 @@
       photoSeq++;
       photos = [];
       processingPhotos = false;
+      pendingClear();
       $('photoInput').value = '';
       renderAttachments();
     }
@@ -4620,6 +4650,7 @@
       renderChatHistoryFeed();
       refresh();
       fadeAll(); setTimeout(fadeAll, 300);
+      restorePending();
     }
 
     $('loginForm').addEventListener('submit', async e => {
