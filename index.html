@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0c2238">
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
-  <title>SMART REPORT V1.0.10.1 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
+  <title>SMART REPORT V1.0.10.3 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -2589,6 +2589,15 @@
           </select>
         </div>
 
+        <div class="cfg-box" id="androidOrderBox">
+          <strong style="display:block;margin-bottom:6px;color:var(--navy)">🤖 Android: ลำดับส่งของปุ่ม ⚡</strong>
+          <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">LINE บน Android ทิ้งข้อความเมื่อแชร์รูปพร้อมกัน จึงต้องแยกส่ง "ข้อความก่อน" (ค่าเริ่มต้น) ส่งข้อความใน LINE ก่อน พอกลับมาแตะแถบสีเขียวเพื่อส่งรูป เด้งไป-กลับ 2 รอบ ส่วน "รูปก่อน" เด้งรอบเดียว ระบบคัดลอกข้อความไว้ให้วางในแชท</p>
+          <select id="androidOrderSel" style="width:100%">
+            <option value="text">ข้อความก่อน แล้วรูปตามมา (ค่าเริ่มต้น)</option>
+            <option value="photos">รูปก่อน แล้ววางข้อความ (เด้งรอบเดียว)</option>
+          </select>
+        </div>
+
         <!-- Admin-Only Unit Config -->
         <div id="adminUnitConfigSection" style="display:grid;gap:10px" hidden>
           <div style="border-top:1.5px dashed var(--line);padding-top:10px">
@@ -2803,7 +2812,7 @@
     function applyUnitConfigToUI() {
       unitName = unitConfig.unitName || 'ร้อย 5 พัน 4';
       $('unitNameLabel').textContent = unitName;
-      document.title = `SMART REPORT V1.0.10.1 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
+      document.title = `SMART REPORT V1.0.10.3 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
 
       if ($('gunTotal')) $('gunTotal').value = unitConfig.gunTotal || 188;
       if ($('gunCheckBtnLabel')) $('gunCheckBtnLabel').textContent = `✅ เช็คปืน ${unitConfig.gunTotal || 188} กระบอก`;
@@ -3727,7 +3736,7 @@
     setTimeout(checkNewVersion, 2500);
 
     // Clears ONLY this app's data on this device. The github.io origin is shared with the owner's other pages, so never wipe all of localStorage.
-    const LOCAL_KEYS = ['sr_unit_config', 'sr_unit_name', 'sr_gun_total', 'sr_ui_theme', 'sr_photo_batch'];
+    const LOCAL_KEYS = ['sr_unit_config', 'sr_unit_name', 'sr_gun_total', 'sr_ui_theme', 'sr_photo_batch', 'sr_android_order'];
     async function clearLocalData() {
       const unsent = photos.length > 0 || !!(draft && !draft.photosShared);
       if (!window.confirm('ล้างข้อมูลในเครื่องนี้?\n• ลบรูปที่ค้าง ร่างรายงาน และค่าที่จำไว้ (เช่น ธีมสี ข้อมูลหน่วยที่จำไว้)\n• ออกจากระบบและโหลดหน้าใหม่' + (unsent ? '\n• มีรูปหรือรายงานที่ยังส่งไม่เสร็จ จะหายไป' : '') + '\n\nรายงานที่บันทึกบนระบบไม่ถูกลบ')) return;
@@ -3755,7 +3764,7 @@
       b.textContent = (draft && draft.photosShared) ? '② 📷 ส่งรูปอีกครั้ง (' + n + ')' : '② 📷 ส่งรูป' + (n ? ' (' + n + ')' : '');
       $('sendModeHint').textContent = liffMode()
         ? 'ส่งเข้ากลุ่มที่เปิดหน้านี้ทันที • ⚡ ส่งข้อความแล้วตามด้วยรูปในการกดครั้งเดียว หรือแยกกดทีละปุ่ม ①②'
-        : 'เปิด LINE ให้เลือกกลุ่มและกดส่งเอง • ⚡ เปิด LINE ส่งข้อความก่อน แล้วกลับมากดส่งรูปต่อ';
+        : (isAndroid() && androidOrder() === 'photos') ? 'Android: ⚡ ส่งรูปก่อน แล้วในแชท LINE กดค้างช่องพิมพ์ → วาง (ระบบคัดลอกข้อความให้แล้ว) → ส่ง' : 'เปิด LINE ให้เลือกกลุ่มและกดส่งเอง • ⚡ เปิด LINE ส่งข้อความก่อน แล้วกลับมากดส่งรูปต่อ';
     }
     async function openPhotoFallback(imgs) {
       autoSentIds.add(draft.id);
@@ -3814,6 +3823,11 @@
     $('photoBatchSel').value = String(photoBatchSize());
     $('photoBatchSel').onchange = () => { try { localStorage.setItem(PHOTO_BATCH_KEY, $('photoBatchSel').value); } catch (_) {} toast('ตั้งส่งรูปครั้งละ ' + $('photoBatchSel').value + ' รูปแล้ว'); };
 
+    function isAndroid() { return /Android/i.test(navigator.userAgent); }
+    function androidOrder() { try { return localStorage.getItem('sr_android_order') === 'photos' ? 'photos' : 'text'; } catch (_) { return 'text'; } } // default: text first, photos follow
+    $('androidOrderSel').value = androidOrder();
+    $('androidOrderSel').onchange = () => { try { localStorage.setItem('sr_android_order', $('androidOrderSel').value); } catch (_) {} toast($('androidOrderSel').value === 'photos' ? 'Android: ส่งรูปก่อน แล้ววางข้อความ' : 'Android: ส่งข้อความก่อน แล้วรูป'); updateSendButtons(); };
+
     // Clears what is about to be sent (typed notes, numbers, manual edits, attached photos). The chosen category stays; reports already saved are untouched.
     const NOTE_KEYS = ['med', 'leave', 'welfare', 'office', 'incident', 'custom'];
     function clearCompose() {
@@ -3840,10 +3854,12 @@
       if (['duty','med','leave'].includes(currentCat) && !numbers.length) throw Error('กรุณากรอกหมายเลขก่อนบันทึก');
       if (!categoryConfig.items.some(c => c.id === currentCat && c.active)) throw Error('หมวดนี้ถูกปิดใช้งาน');
     }
-    async function sendBothNative(text, files) {
+    async function sendBothNative(text, files, withText = true) {
       const snapshot = photos.slice();
       savingReport = true; updatePhotoControls();
-      const sharing = navigator.share({ text, files }); // must be called inside the tap, before any await
+      // Android + LINE keeps only the photos when text comes along, so there the text is copied to the clipboard instead (to be pasted in the chat).
+      if (!withText) { try { navigator.clipboard.writeText(String(text)).catch(() => {}); } catch (_) {} }
+      const sharing = navigator.share(withText ? { text, files } : { files }); // must be called inside the tap, before any await
       let shareErr = null; sharing.catch(e => { shareErr = e; });
       try {
         const r = await savePreparedReport(text, snapshot);
@@ -3852,7 +3868,7 @@
         renderChatHistoryFeed();
         if (!shareErr) {
           pendingSave = null; draft = null; localShareDraft = null; clearPhoto();
-          toast('✅ ส่งข้อความและรูปไปที่ LINE แล้ว • ตรวจในกลุ่มว่าครบ');
+          toast(withText ? '✅ ส่งข้อความและรูปไปที่ LINE แล้ว • ตรวจในกลุ่มว่าครบ' : '✅ ส่งรูปแล้ว • ข้อความถูกคัดลอกไว้ ในแชทกดค้างช่องพิมพ์ → วาง → ส่ง');
         } else {
           draft = { id: r.id, report: r, photoCount: snapshot.length, textSent: false, photosShared: false };
           localShareDraft = { id: r.id, images: snapshot.slice() };
@@ -3876,6 +3892,16 @@
         if (files && files.length <= photoBatchSize() && canNative({ text, files })) {
           try { precheckReport(); } catch (e) { return toast(e.message); }
           return sendBothNative(text, files);
+        }
+      }
+      if (!demo && !liffMode() && isAndroid() && androidOrder() === 'photos' && !restrictedShare({ activity: 'CAT:' + currentCat }) && typeof navigator.share === 'function' && !sharePolicyBlocked()) {
+        const text = reportText();
+        if (!text) return toast('กรุณากรอกข้อความ');
+        let files = null;
+        try { files = photos.map((p, i) => photoFile(p, i)); } catch (_) { files = null; }
+        if (files && files.length <= photoBatchSize() && canNative({ files })) {
+          try { precheckReport(); } catch (e) { return toast(e.message); }
+          return sendBothNative(text, files, false);
         }
       }
       await handleFastSend();
