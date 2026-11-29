@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0c2238">
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
-  <title>SMART REPORT V1.0.10.3 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
+  <title>SMART REPORT V1.0.10.4 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -2593,7 +2593,7 @@
           <strong style="display:block;margin-bottom:6px;color:var(--navy)">🤖 Android: ลำดับส่งของปุ่ม ⚡</strong>
           <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">LINE บน Android ทิ้งข้อความเมื่อแชร์รูปพร้อมกัน จึงต้องแยกส่ง "ข้อความก่อน" (ค่าเริ่มต้น) ส่งข้อความใน LINE ก่อน พอกลับมาแตะแถบสีเขียวเพื่อส่งรูป เด้งไป-กลับ 2 รอบ ส่วน "รูปก่อน" เด้งรอบเดียว ระบบคัดลอกข้อความไว้ให้วางในแชท</p>
           <select id="androidOrderSel" style="width:100%">
-            <option value="text">ข้อความก่อน แล้วรูปตามมา (ค่าเริ่มต้น)</option>
+            <option value="text">ข้อความก่อน แล้วส่งรูปตาม (ค่าเริ่มต้น)</option>
             <option value="photos">รูปก่อน แล้ววางข้อความ (เด้งรอบเดียว)</option>
           </select>
         </div>
@@ -2812,7 +2812,7 @@
     function applyUnitConfigToUI() {
       unitName = unitConfig.unitName || 'ร้อย 5 พัน 4';
       $('unitNameLabel').textContent = unitName;
-      document.title = `SMART REPORT V1.0.10.3 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
+      document.title = `SMART REPORT V1.0.10.4 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
 
       if ($('gunTotal')) $('gunTotal').value = unitConfig.gunTotal || 188;
       if ($('gunCheckBtnLabel')) $('gunCheckBtnLabel').textContent = `✅ เช็คปืน ${unitConfig.gunTotal || 188} กระบอก`;
@@ -3736,7 +3736,7 @@
     setTimeout(checkNewVersion, 2500);
 
     // Clears ONLY this app's data on this device. The github.io origin is shared with the owner's other pages, so never wipe all of localStorage.
-    const LOCAL_KEYS = ['sr_unit_config', 'sr_unit_name', 'sr_gun_total', 'sr_ui_theme', 'sr_photo_batch', 'sr_android_order'];
+    const LOCAL_KEYS = ['sr_unit_config', 'sr_unit_name', 'sr_gun_total', 'sr_ui_theme', 'sr_photo_batch', 'sr_android_order', 'sr_android_order2'];
     async function clearLocalData() {
       const unsent = photos.length > 0 || !!(draft && !draft.photosShared);
       if (!window.confirm('ล้างข้อมูลในเครื่องนี้?\n• ลบรูปที่ค้าง ร่างรายงาน และค่าที่จำไว้ (เช่น ธีมสี ข้อมูลหน่วยที่จำไว้)\n• ออกจากระบบและโหลดหน้าใหม่' + (unsent ? '\n• มีรูปหรือรายงานที่ยังส่งไม่เสร็จ จะหายไป' : '') + '\n\nรายงานที่บันทึกบนระบบไม่ถูกลบ')) return;
@@ -3753,7 +3753,7 @@
     function updateSendButtons() {
       const b = $('sendPhotosBtn'); if (!b) return;
       const busy = processingPhotos || savingReport, n = photos.length;
-      b.disabled = busy || !n || !(draft && draft.textSent);
+      b.disabled = busy || !n || (!(draft && draft.textSent) && !isIOS());
       const bb = $('sendBothBtn'); if (bb) bb.disabled = busy || !n;
       const fb = $('photoFollowBar');
       if (fb) {
@@ -3767,13 +3767,14 @@
         : (isAndroid() && androidOrder() === 'photos') ? 'Android: ⚡ ส่งรูปก่อน แล้วในแชท LINE กดค้างช่องพิมพ์ → วาง (ระบบคัดลอกข้อความให้แล้ว) → ส่ง' : 'เปิด LINE ให้เลือกกลุ่มและกดส่งเอง • ⚡ เปิด LINE ส่งข้อความก่อน แล้วกลับมากดส่งรูปต่อ';
     }
     async function openPhotoFallback(imgs) {
+      if (!draft) { await openShare({ id: 'photos', message: '', activity: '', userCode: user && user.code, status: '' }, imgs); return; }
       autoSentIds.add(draft.id);
       localShareDraft = { id: draft.id, images: imgs.slice() };
       await openShare(draft.report, imgs);
     }
     async function handleSendPhotos() {
       if (savingReport || processingPhotos) return;
-      if (!draft || !draft.textSent) return toast('กด ① ส่งข้อความก่อน');
+      if ((!draft || !draft.textSent) && !isIOS()) return toast('กด ① ส่งข้อความก่อน');
       if (!photos.length) return toast('ยังไม่ได้แนบรูป');
       if (demo) return toast('โหมดตัวอย่าง — ไม่ส่งรูปจริง');
       const imgs = photos.slice();
@@ -3824,9 +3825,10 @@
     $('photoBatchSel').onchange = () => { try { localStorage.setItem(PHOTO_BATCH_KEY, $('photoBatchSel').value); } catch (_) {} toast('ตั้งส่งรูปครั้งละ ' + $('photoBatchSel').value + ' รูปแล้ว'); };
 
     function isAndroid() { return /Android/i.test(navigator.userAgent); }
-    function androidOrder() { try { return localStorage.getItem('sr_android_order') === 'photos' ? 'photos' : 'text'; } catch (_) { return 'text'; } } // default: text first, photos follow
+    const ANDROID_ORDER_KEY = 'sr_android_order2'; // new key on purpose: old saved choices must not override the new default
+    function androidOrder() { try { return localStorage.getItem(ANDROID_ORDER_KEY) === 'photos' ? 'photos' : 'text'; } catch (_) { return 'text'; } } // default: text first, photos follow
     $('androidOrderSel').value = androidOrder();
-    $('androidOrderSel').onchange = () => { try { localStorage.setItem('sr_android_order', $('androidOrderSel').value); } catch (_) {} toast($('androidOrderSel').value === 'photos' ? 'Android: ส่งรูปก่อน แล้ววางข้อความ' : 'Android: ส่งข้อความก่อน แล้วรูป'); updateSendButtons(); };
+    $('androidOrderSel').onchange = () => { try { localStorage.setItem(ANDROID_ORDER_KEY, $('androidOrderSel').value); } catch (_) {} toast($('androidOrderSel').value === 'photos' ? 'Android: ส่งรูปก่อน แล้ววางข้อความ' : 'Android: ส่งข้อความก่อน แล้วรูป'); updateSendButtons(); };
 
     // Clears what is about to be sent (typed notes, numbers, manual edits, attached photos). The chosen category stays; reports already saved are untouched.
     const NOTE_KEYS = ['med', 'leave', 'welfare', 'office', 'incident', 'custom'];
@@ -3920,11 +3922,41 @@
       toast('กลับมาแล้ว • แตะแถบสีเขียวด้านล่างเพื่อส่งรูปต่อ เลือกกลุ่มเดียวกับข้อความ');
     });
 
+    // iPhone: ① shares the TEXT with the native share sheet (one tap), then ② shares the photos (one tap). Report is saved alongside.
+    async function sendTextFirstNative(text) {
+      const snapshot = photos.slice();
+      savingReport = true; updatePhotoControls();
+      const sharing = navigator.share({ text: String(text) }); // called inside the tap, before any await
+      let shareErr = null; sharing.catch(e => { shareErr = e; });
+      try {
+        const r = await savePreparedReport(text, snapshot);
+        try { await sharing; } catch (e) { shareErr = e; }
+        if (!history.some(x => x.id === r.id)) history.unshift(r);
+        renderChatHistoryFeed();
+        draft = { id: r.id, report: r, photoCount: snapshot.length, textSent: !shareErr, photosShared: false };
+        localShareDraft = snapshot.length ? { id: r.id, images: snapshot.slice() } : null;
+        if (!shareErr) pendingSave = null; // a cancelled share keeps the same request id, so retrying does not create a second report
+        if (snapshot.length) await persistDraft();
+        toast(!shareErr ? '✅ ส่งข้อความแล้ว' + (snapshot.length ? ' • กด ② ส่งรูป' : '')
+          : shareErr.name === 'AbortError' ? 'ยกเลิกการส่งข้อความ • รายงานบันทึกแล้ว กด ① อีกครั้งเพื่อส่ง (ไม่สร้างซ้ำ)'
+          : 'ส่งข้อความไม่สำเร็จ (' + (shareErr.name || 'Error') + ') • ลองอีกครั้ง');
+      } catch (e) {
+        autoClockEnabled = false;
+        toast((e.message || 'บันทึกไม่สำเร็จ') + ' — กดอีกครั้งเพื่อทำต่อ');
+      } finally { savingReport = false; updatePhotoControls(); updateSendButtons(); }
+    }
+
     async function handleFastSend() {
       if (savingReport || processingPhotos) return;
       if (localShareDraft && !window.confirm('ยังมีรูปชั่วคราวของรายงานก่อนหน้า หากสร้างรายงานใหม่ รูปชุดเดิมจะไม่สามารถเปิดแชร์จากเว็บได้ ต้องการทำต่อหรือไม่?')) return;
       const text = reportText();
       if (!text) return toast('กรุณากรอกข้อความ');
+      if (!demo && !liffMode() && isIOS() && typeof navigator.share === 'function' && !sharePolicyBlocked() && !restrictedShare({activity:'CAT:'+currentCat}) && !savingReport) {
+        const text = reportText();
+        if (!text) return toast('กรุณากรอกข้อความ');
+        try { precheckReport(); } catch (e) { return toast(e.message); }
+        if (canNative({ text })) return sendTextFirstNative(text);
+      }
       if (liffMode() && !restrictedShare({activity:'CAT:'+currentCat}) && !liffConsented) {
         if (!window.confirm('ส่งข้อความนี้เข้ากลุ่ม LINE ที่เปิดหน้านี้ ในนามบัญชี LINE ของคุณ?\n(ถามครั้งเดียวต่อการเปิดหน้านี้)')) return;
         liffConsented = true;
