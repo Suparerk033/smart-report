@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0c2238">
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
-  <title>SMART REPORT V1.0.9.3 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
+  <title>SMART REPORT V1.0.9.4 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -2692,6 +2692,7 @@
   </div>
   <div id="toast" role="status" hidden></div>
 
+  <button type="button" id="photoFollowBar" hidden style="position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom, 0px));z-index:60;min-height:58px;font-size:17px;font-weight:700;background:#06c755;color:#fff;border:0;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.3)"></button>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <script>
     'use strict';
@@ -2782,7 +2783,7 @@
     function applyUnitConfigToUI() {
       unitName = unitConfig.unitName || 'ร้อย 5 พัน 4';
       $('unitNameLabel').textContent = unitName;
-      document.title = `SMART REPORT V1.0.9.3 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
+      document.title = `SMART REPORT V1.0.9.4 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
 
       if ($('gunTotal')) $('gunTotal').value = unitConfig.gunTotal || 188;
       if ($('gunCheckBtnLabel')) $('gunCheckBtnLabel').textContent = `✅ เช็คปืน ${unitConfig.gunTotal || 188} กระบอก`;
@@ -3672,11 +3673,11 @@
       const p = await pendingGet(); if (!p) return;
       if (!user || p.user !== user.code || Date.now() - p.at > PENDING_TTL || !Array.isArray(p.photos) || !p.photos.length || !p.draft) { await pendingClear(); return; }
       photos = p.photos.slice();
-      draft = { ...p.draft, awaitReturn: false };
+      draft = { ...p.draft, awaitReturn: false, followPrompt: true };
       localShareDraft = { id: draft.id, images: photos.slice() };
       renderAttachments(); updateSendButtons();
       const b = $('sendPhotosBtn'); b.classList.add('pulse-step'); setTimeout(() => b.classList.remove('pulse-step'), 6000);
-      toast('พบรูปค้างจากรายงานก่อนหน้า (' + photos.length + ' รูป) • กด ② ส่งรูปต่อ');
+      toast('พบรูปค้างจากรายงานก่อนหน้า (' + photos.length + ' รูป) • แตะแถบสีเขียวด้านล่างเพื่อส่งรูปต่อ');
     }
     pendingGet().then(p => { if (p && Date.now() - p.at > PENDING_TTL) pendingClear(); }); // purge expired leftovers whenever the page opens
 
@@ -3686,6 +3687,12 @@
       const busy = processingPhotos || savingReport, n = photos.length;
       b.disabled = busy || !n || !(draft && draft.textSent);
       const bb = $('sendBothBtn'); if (bb) bb.disabled = busy || !n;
+      const fb = $('photoFollowBar');
+      if (fb) {
+        const show = !!(draft && draft.followPrompt && draft.textSent && !draft.photosShared && n > 0 && !busy);
+        fb.hidden = !show;
+        if (show) fb.textContent = '📷 แตะที่นี่เพื่อส่งรูป ' + n + ' รูป ต่อจากข้อความ';
+      }
       b.textContent = (draft && draft.photosShared) ? '② 📷 ส่งรูปอีกครั้ง (' + n + ')' : '② 📷 ส่งรูป' + (n ? ' (' + n + ')' : '');
       $('sendModeHint').textContent = liffMode()
         ? 'ส่งเข้ากลุ่มที่เปิดหน้านี้ทันที • ⚡ ส่งข้อความแล้วตามด้วยรูปในการกดครั้งเดียว หรือแยกกดทีละปุ่ม ①②'
@@ -3735,9 +3742,9 @@
     }
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState !== 'visible' || !draft || !draft.awaitReturn || !photos.length) return;
-      draft.awaitReturn = false;
+      draft.awaitReturn = false; draft.followPrompt = true; updateSendButtons();
       const b = $('sendPhotosBtn'); b.classList.add('pulse-step'); setTimeout(() => b.classList.remove('pulse-step'), 6000);
-      toast('กลับมาแล้ว • กด ② ส่งรูปต่อ เลือกกลุ่มเดียวกับข้อความ');
+      toast('กลับมาแล้ว • แตะแถบสีเขียวด้านล่างเพื่อส่งรูปต่อ เลือกกลุ่มเดียวกับข้อความ');
     });
 
     async function handleFastSend() {
@@ -3798,6 +3805,7 @@
     $('fastSendLineBtn').onclick = handleFastSend;
     $('sendPhotosBtn').onclick = handleSendPhotos;
     $('sendBothBtn').onclick = handleSendBoth;
+    $('photoFollowBar').onclick = handleSendPhotos;
     $('reportForm').onsubmit = e => e.preventDefault();
 
     let catGridExpanded = false;
@@ -4464,6 +4472,7 @@
       photos = [];
       processingPhotos = false;
       pendingClear();
+      if (draft) draft.followPrompt = false;
       $('photoInput').value = '';
       renderAttachments();
     }
