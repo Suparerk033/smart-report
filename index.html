@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0c2238">
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
-  <title>SMART REPORT V1.0.9.7 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
+  <title>SMART REPORT V1.0.9.9 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -2418,6 +2418,7 @@
             </button>
             <p id="sendModeHint" class="upload-help" style="margin:5px 0 0"></p>
             <button type="button" id="fastCopyBtn" class="btn-sm" style="margin-top:4px;min-height:30px">📋 คัดลอกข้อความ</button>
+            <button type="button" id="clearComposeBtn" class="btn-sm" style="margin:4px 0 0 6px;min-height:30px">🗑️ ล้างข้อความและรูป</button>
 
             <section id="photoContainer" hidden>
               <div class="row" style="margin-bottom:4px">
@@ -2791,7 +2792,7 @@
     function applyUnitConfigToUI() {
       unitName = unitConfig.unitName || 'ร้อย 5 พัน 4';
       $('unitNameLabel').textContent = unitName;
-      document.title = `SMART REPORT V1.0.9.7 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
+      document.title = `SMART REPORT V1.0.9.9 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
 
       if ($('gunTotal')) $('gunTotal').value = unitConfig.gunTotal || 188;
       if ($('gunCheckBtnLabel')) $('gunCheckBtnLabel').textContent = `✅ เช็คปืน ${unitConfig.gunTotal || 188} กระบอก`;
@@ -3006,7 +3007,7 @@
       $('pwSave').disabled = true; msg.style.color = ''; msg.textContent = 'กำลังบันทึก…';
       try {
         const r = await call('changePassword', token, a, b);
-        token = r.token; e.target.reset();
+        token = r.token; saveSession(token); e.target.reset();
         msg.style.color = '#15803d'; msg.textContent = '✅ เปลี่ยนรหัสผ่านแล้ว (เครื่องอื่นที่ล็อกอินอยู่จะต้องเข้าสู่ระบบใหม่)';
       } catch (err) { msg.style.color = '#b91c1c'; msg.textContent = err.message; }
       finally { $('pwSave').disabled = false; }
@@ -3721,6 +3722,7 @@
       if (!window.confirm('ล้างข้อมูลในเครื่องนี้?\n• ลบรูปที่ค้าง ร่างรายงาน และค่าที่จำไว้ (เช่น ธีมสี ข้อมูลหน่วยที่จำไว้)\n• ออกจากระบบและโหลดหน้าใหม่' + (unsent ? '\n• มีรูปหรือรายงานที่ยังส่งไม่เสร็จ จะหายไป' : '') + '\n\nรายงานที่บันทึกบนระบบไม่ถูกลบ')) return;
       try { if (token && !demo) await call('logout', token); } catch (_) {}
       try { LOCAL_KEYS.forEach(k => localStorage.removeItem(k)); } catch (_) {}
+      clearSession();
       try { await new Promise(res => { const r = indexedDB.deleteDatabase('sr-pending'); r.onsuccess = r.onerror = r.onblocked = () => res(); }); } catch (_) {}
       location.replace(inAppsScript ? location.href : location.pathname + '?v=' + Date.now());
     }
@@ -3772,6 +3774,45 @@
       }
       await openPhotoFallback(imgs); // more than 5 photos or no file sharing here: batches / save-to-device options
     }
+
+    // Remember the login for this browser TAB only (sessionStorage: not shared with other pages on github.io, gone when the tab closes).
+    // The server session lasts 6 h; we stop trusting the saved key after 5.5 h.
+    const SESSION_KEY = 'sr_sess', SESSION_TTL = 5.5 * 60 * 60 * 1000;
+    function saveSession(t) { try { sessionStorage.setItem(SESSION_KEY, JSON.stringify({ t, at: Date.now() })); } catch (_) {} }
+    function clearSession() { try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {} }
+    function readSession() {
+      try {
+        const v = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+        if (v && typeof v.t === 'string' && /^[a-f0-9]{64}$/.test(v.t) && Date.now() - v.at < SESSION_TTL) return v.t;
+      } catch (_) {}
+      clearSession(); return '';
+    }
+    async function resumeSession() {
+      if (demo || token) return;
+      const t = readSession(); if (!t) return;
+      const hint = $('loginHint'), old = hint.textContent;
+      hint.textContent = 'กำลังกลับเข้าระบบ…';
+      token = t;
+      try { await load(); }
+      catch (e) { token = ''; clearSession(); hint.textContent = old; }
+    }
+
+    // Clears what is about to be sent (typed notes, numbers, manual edits, attached photos). The chosen category stays; reports already saved are untouched.
+    const NOTE_KEYS = ['med', 'leave', 'welfare', 'office', 'incident', 'custom'];
+    function clearCompose() {
+      if (savingReport || processingPhotos) return toast('กำลังทำงานอยู่ รอสักครู่แล้วลองใหม่');
+      const val = id => { const el = $(id); return !!(el && String(el.value || '').trim()); };
+      const hasWork = photos.length > 0 || isManualEdit || !!extraTemplateOverride || val('numbers') || val('kbdNumInput') || val('leaveDue') || val('dutyExtraNote') || val('phoneExtraNote') || val('parcelLines') || NOTE_KEYS.some(k => val(k + 'Note'));
+      if (hasWork && !window.confirm('ล้างข้อความที่พิมพ์/แก้ไว้ และรูปที่แนบไว้ทั้งหมด?\n(รายงานที่ส่งหรือบันทึกไปแล้วไม่ถูกลบ)')) return;
+      NOTE_KEYS.forEach(k => { const el = $(k + 'Note'); if (el) el.value = ''; });
+      ['leaveDue', 'dutyExtraNote', 'phoneExtraNote', 'parcelLines', 'numbers', 'kbdNumInput', 'manualMessage'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+      clearPhoto(); draft = null; localShareDraft = null; pendingSave = null;
+      setCategory(currentCat); // resets manual-edit / extra-template state and re-selects the current preset
+      if (autoClockEnabled) $('eventTime').value = thaiTime();
+      render(); updateSendButtons();
+      toast('ล้างข้อความและรูปแล้ว');
+    }
+    $('clearComposeBtn').onclick = clearCompose;
 
     // iPhone/iPad: LINE accepts text + photos from one share. Android: LINE keeps only the photos, so Android uses the text-then-photos flow below.
     const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -4756,6 +4797,7 @@
       try {
         const x = await call('login', $('code').value.trim().toLowerCase(), $('password').value);
         token = x.token;
+        saveSession(token);
         await load();
       } catch (err) {
         toast(err.message);
@@ -4766,6 +4808,7 @@
       if (staffBusy || categoryBusy || shareBusy || savingReport) return;
       if (categoryDirty && !window.confirm('ยังไม่ได้บันทึกหมวดหมู่ ออกจากระบบหรือไม่?')) return;
       if (staffDirty && !window.confirm('ยังไม่ได้บันทึกข้อมูลเจ้าหน้าที่ ออกจากระบบหรือไม่?')) return;
+      clearSession();
       try { await call('logout', token); } catch (e) {}
       token = '';
       user = null;
@@ -5595,6 +5638,7 @@
       token = 'demo';
       load();
     }
+    resumeSession();
   </script>
 </body>
 
