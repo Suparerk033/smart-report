@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0c2238">
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
-  <title>SMART REPORT V1.0.9.0 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
+  <title>SMART REPORT V1.0.9.2 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -965,7 +965,7 @@
 
     .dock-btn-row {
       display: grid;
-      grid-template-columns: 1fr 1.4fr;
+      grid-template-columns: 1fr 1fr;
       gap: 7px;
     }
 
@@ -2405,13 +2405,18 @@
             <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
 
             <div class="dock-btn-row">
-              <button type="button" id="fastCopyBtn" class="btn-copy-big">
-                📋 คัดลอกข้อความ
-              </button>
               <button type="button" id="fastSendLineBtn" class="btn-line-big">
-                💬 บันทึกและแชร์ LINE
+                ① 💬 ส่งข้อความ
+              </button>
+              <button type="button" id="sendPhotosBtn" class="btn-copy-big" disabled>
+                ② 📷 ส่งรูป
               </button>
             </div>
+            <button type="button" id="sendBothBtn" class="btn-line-big" style="width:100%;margin-top:7px;background:#0f766e;box-shadow:none" disabled>
+              ⚡ ส่งข้อความ แล้วตามด้วยรูป
+            </button>
+            <p id="sendModeHint" class="upload-help" style="margin:5px 0 0"></p>
+            <button type="button" id="fastCopyBtn" class="btn-sm" style="margin-top:4px;min-height:30px">📋 คัดลอกข้อความ</button>
 
             <section id="photoContainer" hidden>
               <div class="row" style="margin-bottom:4px">
@@ -2705,6 +2710,8 @@
     const MAX_PHOTOS = 30;
     let photos = [];
     let processingPhotos = false;
+    let draft = null; // the report whose text was just sent; its photos are sent by button ②
+    let liffConsented = false; // asked once per page load before sending in the user's name
     let activeReport = null;
     let activePhotos = [];
     let history = [];
@@ -2775,7 +2782,7 @@
     function applyUnitConfigToUI() {
       unitName = unitConfig.unitName || 'ร้อย 5 พัน 4';
       $('unitNameLabel').textContent = unitName;
-      document.title = `SMART REPORT V1.0.9.0 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
+      document.title = `SMART REPORT V1.0.9.2 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
 
       if ($('gunTotal')) $('gunTotal').value = unitConfig.gunTotal || 188;
       if ($('gunCheckBtnLabel')) $('gunCheckBtnLabel').textContent = `✅ เช็คปืน ${unitConfig.gunTotal || 188} กระบอก`;
@@ -3645,11 +3652,75 @@
       feed.scrollTop = feed.scrollHeight;
     }
 
+    function liffMode() { try { return !demo && srLiffReady && srLiffInGroup(); } catch (_) { return false; } }
+    function updateSendButtons() {
+      const b = $('sendPhotosBtn'); if (!b) return;
+      const busy = processingPhotos || savingReport, n = photos.length;
+      b.disabled = busy || !n || !(draft && draft.textSent);
+      const bb = $('sendBothBtn'); if (bb) bb.disabled = busy || !n;
+      b.textContent = (draft && draft.photosShared) ? '② 📷 ส่งรูปอีกครั้ง (' + n + ')' : '② 📷 ส่งรูป' + (n ? ' (' + n + ')' : '');
+      $('sendModeHint').textContent = liffMode()
+        ? 'ส่งเข้ากลุ่มที่เปิดหน้านี้ทันที • ⚡ ส่งข้อความแล้วตามด้วยรูปในการกดครั้งเดียว หรือแยกกดทีละปุ่ม ①②'
+        : 'เปิด LINE ให้เลือกกลุ่มและกดส่งเอง • ⚡ เปิด LINE ส่งข้อความก่อน แล้วกลับมากดส่งรูปต่อ';
+    }
+    async function openPhotoFallback(imgs) {
+      autoSentIds.add(draft.id);
+      localShareDraft = { id: draft.id, images: imgs.slice() };
+      await openShare(draft.report, imgs);
+    }
+    async function handleSendPhotos() {
+      if (savingReport || processingPhotos) return;
+      if (!draft || !draft.textSent) return toast('กด ① ส่งข้อความก่อน');
+      if (!photos.length) return toast('ยังไม่ได้แนบรูป');
+      if (demo) return toast('โหมดตัวอย่าง — ไม่ส่งรูปจริง');
+      const imgs = photos.slice();
+      let files = null;
+      // Call navigator.share straight from the click (no awaits before it) so the browser keeps the user activation.
+      if (imgs.length <= 5 && typeof navigator.share === 'function' && !sharePolicyBlocked()) {
+        try { files = imgs.map((p, i) => photoFile(p, i)); } catch (_) { files = null; }
+      }
+      if (files && canNative({ files })) {
+        try {
+          await navigator.share({ files });
+          draft.photosShared = true; updateSendButtons();
+          toast('เปิดเมนูแชร์รูปแล้ว • เลือกกลุ่มเดียวกับข้อความ แล้วกดส่งใน LINE • เสร็จแล้วกด "ลบทั้งหมด" เพื่อล้างรูป');
+        } catch (e) {
+          if (e.name === 'AbortError') toast('ยกเลิกการแชร์รูป'); else await openPhotoFallback(imgs);
+        }
+        return;
+      }
+      await openPhotoFallback(imgs); // more than 5 photos or no file sharing here: batches / save-to-device options
+    }
+
+    // ⚡ one tap: save + send the text, then straight away open the photo share while the tap is still "fresh".
+    async function handleSendBoth() {
+      if (savingReport || processingPhotos) return;
+      if (!photos.length) return toast('ยังไม่ได้แนบรูป — ใช้ปุ่ม ① ส่งข้อความ');
+      await handleFastSend();
+      if (!draft || !draft.textSent) return; // failed, internal-only category, or the share window was opened: continue with ① / ②
+      if (!demo && !liffMode()) { draft.awaitReturn = true; return; } // LINE was opened for the text; ② is highlighted when the user comes back
+      if (navigator.userActivation && !navigator.userActivation.isActive) {
+        const b = $('sendPhotosBtn'); b.classList.add('pulse-step'); setTimeout(() => b.classList.remove('pulse-step'), 6000);
+        return toast('ส่งข้อความแล้ว • เบราว์เซอร์ให้กด ② เองเพื่อส่งรูป');
+      }
+      await handleSendPhotos();
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible' || !draft || !draft.awaitReturn || !photos.length) return;
+      draft.awaitReturn = false;
+      const b = $('sendPhotosBtn'); b.classList.add('pulse-step'); setTimeout(() => b.classList.remove('pulse-step'), 6000);
+      toast('กลับมาแล้ว • กด ② ส่งรูปต่อ เลือกกลุ่มเดียวกับข้อความ');
+    });
+
     async function handleFastSend() {
       if (savingReport || processingPhotos) return;
       if (localShareDraft && !window.confirm('ยังมีรูปชั่วคราวของรายงานก่อนหน้า หากสร้างรายงานใหม่ รูปชุดเดิมจะไม่สามารถเปิดแชร์จากเว็บได้ ต้องการทำต่อหรือไม่?')) return;
       const text = reportText();
       if (!text) return toast('กรุณากรอกข้อความ');
+      if (liffMode() && !restrictedShare({activity:'CAT:'+currentCat}) && !liffConsented) {
+        if (!window.confirm('ส่งข้อความนี้เข้ากลุ่ม LINE ที่เปิดหน้านี้ ในนามบัญชี LINE ของคุณ?\n(ถามครั้งเดียวต่อการเปิดหน้านี้)')) return;
+        liffConsented = true;
+      }
       savingReport = true;
       const snapshot = photos.slice();
       if(restrictedShare({activity:'CAT:'+currentCat}) && snapshot.length && !window.confirm('หมวดนี้บันทึกเฉพาะข้อความภายใน รูปใหม่ไม่บันทึกและไม่เปิดแชร์ LINE ต้องการบันทึกต่อหรือไม่?')) {savingReport=false;return;}
@@ -3659,16 +3730,32 @@
         pendingSave = null;
         if (!history.some(x => x.id === r.id)) history.unshift(r);
         renderChatHistoryFeed();
-        localShareDraft = snapshot.length ? {id:r.id, images:snapshot.slice()} : null;
-        if (snapshot.length) clearPhoto();
-        const autoSent = !!(r.line && r.line.state === 'SENT');
-        if (autoSent) autoSentIds.add(r.id);
-        if (!autoSent || snapshot.length) await openShare(r, snapshot);
-        if (autoSent && snapshot.length) shareStatus('ข้อความถูกส่งเข้ากลุ่ม LINE อัตโนมัติแล้ว • แชร์เฉพาะรูป อย่าส่งข้อความซ้ำ');
-        toast(demo ? 'บันทึกตัวอย่างแล้ว — ไม่มีการส่ง LINE จริง'
-          : autoSent ? '✅ บันทึกและส่งเข้ากลุ่ม LINE แล้ว' + (snapshot.length ? ' • รูปให้แชร์เอง' : '')
-          : (r.line && r.line.state === 'FAILED') ? '⚠️ บันทึกแล้ว แต่ส่ง LINE อัตโนมัติไม่สำเร็จ — ใช้ปุ่มแชร์แทน'
-          : 'บันทึกข้อความแล้ว — ตรวจสอบข้อความและรูปแนบ แล้วกดแชร์');
+        if (restrictedShare({activity:'CAT:'+currentCat})) {
+          localShareDraft = null; draft = null; if (snapshot.length) clearPhoto(); updateSendButtons();
+          toast(demo ? 'บันทึกตัวอย่างแล้ว' : 'บันทึกแล้ว • รายงานนี้ใช้ภายในเท่านั้น ไม่ส่งเข้า LINE');
+          return;
+        }
+        draft = { id: r.id, report: r, photoCount: snapshot.length, textSent: false, photosShared: false };
+        localShareDraft = snapshot.length ? { id: r.id, images: snapshot.slice() } : null; // photos stay on screen for button ②
+        let how;
+        if (r.line && r.line.state === 'SENT') { autoSentIds.add(r.id); draft.textSent = true; how = 'bot'; }
+        else if (demo) { draft.textSent = true; how = 'demo'; }
+        else if (liffMode()) {
+          try { await liff.sendMessages([{ type: 'text', text: String(r.message) }]); draft.textSent = true; autoSentIds.add(r.id); how = 'liff'; }
+          catch (e) { openLineWithText(r.message); draft.textSent = true; how = 'liffFailed'; }
+        } else if (!navigator.userActivation || navigator.userActivation.isActive) {
+          openLineWithText(r.message); draft.textSent = true; how = 'link';
+        } else {
+          how = 'needTap'; // the browser would block a LINE window opened after the wait; open the share window, where ① is one tap
+          await openShare(r, snapshot);
+        }
+        updateSendButtons();
+        const more = snapshot.length ? ' • กด ② ส่งรูปต่อ' : '';
+        toast(how === 'demo' ? 'บันทึกตัวอย่างแล้ว — ไม่มีการส่ง LINE จริง'
+          : (how === 'liff' || how === 'bot') ? '✅ ส่งข้อความเข้ากลุ่มแล้ว' + more
+          : how === 'liffFailed' ? 'ส่งตรงเข้ากลุ่มไม่สำเร็จ จึงเปิด LINE ให้แทน • เลือกกลุ่มและกดส่ง' + more
+          : how === 'needTap' ? 'บันทึกแล้ว • กด "① ส่งข้อความก่อน" ในหน้าต่างที่เปิดขึ้น'
+          : 'เปิด LINE แล้ว • เลือกกลุ่มและกดส่งข้อความ' + more);
       } catch (e) {
         autoClockEnabled = false;
         toast((e.message || 'บันทึกไม่สำเร็จ') + ' — กดบันทึกอีกครั้งเพื่อทำต่อ');
@@ -3680,6 +3767,8 @@
 
     $('fastCopyBtn').onclick = handleFastCopy;
     $('fastSendLineBtn').onclick = handleFastSend;
+    $('sendPhotosBtn').onclick = handleSendPhotos;
+    $('sendBothBtn').onclick = handleSendBoth;
     $('reportForm').onsubmit = e => e.preventDefault();
 
     let catGridExpanded = false;
@@ -4264,6 +4353,7 @@
       $('cameraTopBtn').disabled = busy || photos.length >= MAX_PHOTOS;
       $('removePhoto').disabled = busy;
       $('fastSendLineBtn').disabled = busy;
+      updateSendButtons();
       $('logout').disabled = busy;
       $('photoGrid').querySelectorAll('.remove-image').forEach(b => { b.disabled = busy; });
       $('photoBadgeText').textContent = photos.length + '/' + MAX_PHOTOS;
@@ -4687,7 +4777,7 @@
     function photoFile(src, i) {
       if (!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(src)) throw Error('รูปไม่ถูกต้อง');
       const a = atob(src.split(',')[1]);
-      return new File([Uint8Array.from(a, c => c.charCodeAt(0))], activeReport.id + '-' + String(i + 1).padStart(2,'0') + '.jpg', {type:'image/jpeg'});
+      return new File([Uint8Array.from(a, c => c.charCodeAt(0))], (activeReport && activeReport.id || (draft && draft.id) || 'photo') + '-' + String(i + 1).padStart(2,'0') + '.jpg', {type:'image/jpeg'});
     }
 
     // LIFF direct-share pilot: no private files are uploaded or made public.
@@ -4948,7 +5038,7 @@
     };
     $('shareFilesOnly').onclick=()=>{if(!mayTransfer())return;if(!preparedFiles.length)return shareAlert('ไม่มีรูปแนบ');if(sharePolicyBlocked()||!canNative({files:preparedFiles})){showBrowserFallback('เครื่องนี้ไม่รองรับการแชร์ไฟล์ • บันทึกรูปด้านล่าง');$('browserFallback').scrollIntoView({block:'nearest'});return;}return transferShare({files:preparedFiles.slice()},'รูป '+preparedFiles.length+' รูป (ไม่รวมข้อความ)');};
     let awaitingPhotos = false;
-    function awaitPhotoStep(){ if(preparedFiles.length) awaitingPhotos = true; }
+    function awaitPhotoStep(){ if(preparedFiles.length) awaitingPhotos = true; if(draft&&activeReport&&draft.id===activeReport.id){draft.textSent=true;updateSendButtons();} }
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState !== 'visible' || !awaitingPhotos || !activeReport || !preparedFiles.length) return;
       awaitingPhotos = false;
@@ -5366,7 +5456,7 @@
       if (savedTheme) applyAppTheme(savedTheme, false);
     } catch (e) {}
 
-    srLiffInit();
+    srLiffInit().then(updateSendButtons).catch(() => {});
     if (demo) {
       $('demoBanner').hidden = false;
       $('demoBanner').textContent = 'โหมดทดลอง — ข้อมูลในหน้านี้เท่านั้น ไม่ส่ง LINE จริง';
