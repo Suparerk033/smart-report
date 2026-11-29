@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0c2238">
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
-  <title>SMART REPORT V1.0.9.9 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
+  <title>SMART REPORT V1.0.10.0 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -2792,7 +2792,7 @@
     function applyUnitConfigToUI() {
       unitName = unitConfig.unitName || 'ร้อย 5 พัน 4';
       $('unitNameLabel').textContent = unitName;
-      document.title = `SMART REPORT V1.0.9.9 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
+      document.title = `SMART REPORT V1.0.10.0 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
 
       if ($('gunTotal')) $('gunTotal').value = unitConfig.gunTotal || 188;
       if ($('gunCheckBtnLabel')) $('gunCheckBtnLabel').textContent = `✅ เช็คปืน ${unitConfig.gunTotal || 188} กระบอก`;
@@ -4940,7 +4940,8 @@
 
     // Native file sharing must run directly inside a fresh click, not after an upload RPC.
     let shareEpoch = 0, shareReady = false, shareBusy = false, preparedFiles = [], shareMissing = false;
-    const restrictedShare = r => !r || !['office','welfare','parcel','inspect','routine'].includes(reportCat(r));
+    // Every category can be shared (including categories an Admin adds). Only old reports without a category ("legacy") stay internal.
+    const restrictedShare = r => !r || reportCat(r) === 'legacy';
     const shareStatus = text => { $('shareTransferStatus').textContent = text; };
     function canNative(data) {
       try { return typeof navigator.share === 'function' && (!data.files || (typeof navigator.canShare === 'function' && navigator.canShare(data))); }
