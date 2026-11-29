@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0c2238">
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
-  <title>SMART REPORT V1.0.10.4 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
+  <title>SMART REPORT V1.1.0 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -1702,22 +1702,22 @@
                 <div class="topic-group">
                   <div class="topic-title">🟢 เบิก / 🔴 คืนโทรศัพท์เจ้าหน้าที่</div>
                   <div class="tap-grid">
-                    <button type="button" class="tap-btn active" id="btnPhoneClerkBorrow" data-phone-type="เบิกโทรศัพท์เสมียนประจำวัน" data-phone-num="212">
+                    <button type="button" class="tap-btn active" id="btnPhoneClerkBorrow" data-phone-type="เบิกโทรศัพท์เสมียนประจำวัน" data-phone-num="">
                       <strong>📲 เบิกเสมียนประจำวัน</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneClerkReturn" data-phone-type="คืนโทรศัพท์เสมียน" data-phone-num="209">
+                    <button type="button" class="tap-btn" id="btnPhoneClerkReturn" data-phone-type="คืนโทรศัพท์เสมียน" data-phone-num="">
                       <strong>↩️ คืนโทรศัพท์เสมียน</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneClerkGenBorrow" data-phone-type="เบิกโทรศัพท์เสมียน" data-phone-num="209">
+                    <button type="button" class="tap-btn" id="btnPhoneClerkGenBorrow" data-phone-type="เบิกโทรศัพท์เสมียน" data-phone-num="">
                       <strong>📲 เบิกโทรศัพท์เสมียน</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneBackupBorrow" data-phone-type="เบิกโทรศัพท์สำรอง" data-phone-num="119">
+                    <button type="button" class="tap-btn" id="btnPhoneBackupBorrow" data-phone-type="เบิกโทรศัพท์สำรอง" data-phone-num="">
                       <strong>📲 เบิกเครื่องสำรอง</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneBkkBorrow" data-phone-type="เบิกโทรศัพท์นักเรียน บก.กกฝ" data-phone-num="121">
+                    <button type="button" class="tap-btn" id="btnPhoneBkkBorrow" data-phone-type="เบิกโทรศัพท์นักเรียน บก.กกฝ" data-phone-num="">
                       <strong>📲 เบิก นร. บก.กกฝ</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneBackupReturn" data-phone-type="คืนโทรศัพท์" data-phone-num="119">
+                    <button type="button" class="tap-btn" id="btnPhoneBackupReturn" data-phone-type="คืนโทรศัพท์" data-phone-num="">
                       <strong>↩️ คืนโทรศัพท์ (ระบุเลข)</strong>
                     </button>
                   </div>
@@ -1727,22 +1727,22 @@
                 <div class="topic-group">
                   <div class="topic-title">🔄 สับเปลี่ยนเวรโทรศัพท์เจ้าหน้าที่</div>
                   <div class="tap-grid">
-                    <button type="button" class="tap-btn" id="btnPhoneSwap1" data-phone-swap-mode="return_first" data-ret="209" data-bor="112">
-                      <strong id="phoneSwapBtn1Label">🔄 คืน 209 • เบิก 112</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneSwap1" data-phone-swap-mode="return_first" data-ret="" data-bor="">
+                      <strong id="phoneSwapBtn1Label">🔄 คืน • เบิก</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneSwap2" data-phone-swap-mode="borrow_first" data-bor="212" data-ret="112">
-                      <strong id="phoneSwapBtn2Label">🔄 เบิก 212 • คืน 112</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneSwap2" data-phone-swap-mode="borrow_first" data-bor="" data-ret="">
+                      <strong id="phoneSwapBtn2Label">🔄 เบิก • คืน</strong>
                     </button>
                   </div>
                   <div id="phoneSwapCustomBox" style="margin-top:8px" hidden>
                     <div class="grid-2">
                       <div>
                         <small style="font-weight:700">เลขคนคืน:</small>
-                        <input id="swapReturnNum" type="tel" inputmode="numeric" maxlength="3" value="209" style="min-height:42px;font-weight:700;text-align:center">
+                        <input $1$2 style="min-height:42px;font-weight:700;text-align:center">
                       </div>
                       <div>
                         <small style="font-weight:700">เลขคนเบิก:</small>
-                        <input id="swapBorrowNum" type="tel" inputmode="numeric" maxlength="3" value="112" style="min-height:42px;font-weight:700;text-align:center">
+                        <input $1$2 style="min-height:42px;font-weight:700;text-align:center">
                       </div>
                     </div>
                     <div id="swapClerkQuickChips" class="chip-scroll" style="margin-top:6px"></div>
@@ -1770,7 +1770,7 @@
                     <button type="button" class="tap-btn" id="btnPhoneStudentBorrow" data-phone-type="เบิกโทรศัพท์นักเรียน" data-phone-num="">
                       <strong>📲 เบิกโทรศัพท์นักเรียน</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneBkkReturn" data-phone-type="คืนโทรศัพท์นักเรียน" data-phone-num="121">
+                    <button type="button" class="tap-btn" id="btnPhoneBkkReturn" data-phone-type="คืนโทรศัพท์นักเรียน" data-phone-num="">
                       <strong>↩️ คืนโทรศัพท์นักเรียน</strong>
                     </button>
                   </div>
@@ -2654,25 +2654,25 @@
             <div class="grid-3" style="margin-bottom:6px">
               <div>
                 <small style="font-weight:700">เสมียนประจำวัน:</small>
-                <input id="cfgClerkNum" placeholder="212" style="min-height:40px;text-align:center;font-weight:700">
+                <input id="cfgClerkNum" placeholder="000" style="min-height:40px;text-align:center;font-weight:700">
               </div>
               <div>
                 <small style="font-weight:700">นร. บก.กกฝ:</small>
-                <input id="cfgBkkNum" placeholder="121" style="min-height:40px;text-align:center;font-weight:700">
+                <input id="cfgBkkNum" placeholder="000" style="min-height:40px;text-align:center;font-weight:700">
               </div>
               <div>
                 <small style="font-weight:700">เครื่องสำรอง:</small>
-                <input id="cfgBackupNum" placeholder="119" style="min-height:40px;text-align:center;font-weight:700">
+                <input id="cfgBackupNum" placeholder="000" style="min-height:40px;text-align:center;font-weight:700">
               </div>
             </div>
             <div class="grid-2">
               <div>
                 <small style="font-weight:700">สับเปลี่ยน (คนคืน):</small>
-                <input id="cfgSwapRet" placeholder="209" style="min-height:40px;text-align:center;font-weight:700">
+                <input id="cfgSwapRet" placeholder="000" style="min-height:40px;text-align:center;font-weight:700">
               </div>
               <div>
                 <small style="font-weight:700">สับเปลี่ยน (คนเบิก):</small>
-                <input id="cfgSwapBor" placeholder="112" style="min-height:40px;text-align:center;font-weight:700">
+                <input id="cfgSwapBor" placeholder="000" style="min-height:40px;text-align:center;font-weight:700">
               </div>
             </div>
           </div>
@@ -2773,11 +2773,11 @@
       place1: 'บริเวณสนามตะกร้อ',
       place2: 'บริเวณหน้ากองร้อย',
       place3: 'บริเวณห้องประชุมชั้นสอง',
-      clerkNum: '212',
-      bkkNum: '121',
-      backupNum: '119',
-      swapRet: '209',
-      swapBor: '112'
+      clerkNum: '',
+      bkkNum: '',
+      backupNum: '',
+      swapRet: '',
+      swapBor: ''
     };
     let unitName = unitConfig.unitName;
 
@@ -2812,7 +2812,7 @@
     function applyUnitConfigToUI() {
       unitName = unitConfig.unitName || 'ร้อย 5 พัน 4';
       $('unitNameLabel').textContent = unitName;
-      document.title = `SMART REPORT V1.0.10.4 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
+      document.title = `SMART REPORT V1.1.0 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
 
       if ($('gunTotal')) $('gunTotal').value = unitConfig.gunTotal || 188;
       if ($('gunCheckBtnLabel')) $('gunCheckBtnLabel').textContent = `✅ เช็คปืน ${unitConfig.gunTotal || 188} กระบอก`;
@@ -2821,11 +2821,11 @@
       // Update Phone Defaults & Swap Labels (Admin UnitConfig takes priority, staff roster adds quick chips)
       const staffClerkNums = (DUTY_TEAMS?.phone_staff?.nums || DUTY_TEAMS?.clerk?.nums || '').trim();
       const clerkTokens = staffClerkNums && staffClerkNums !== '001' ? staffClerkNums.split(/\s+/) : [];
-      const effClerk = unitConfig.clerkNum || clerkTokens[0] || '212';
-      const effRet = unitConfig.swapRet || clerkTokens[1] || '209';
-      const effBor = unitConfig.swapBor || clerkTokens[2] || '112';
-      const effBkk = unitConfig.bkkNum || '121';
-      const effBackup = unitConfig.backupNum || '119';
+      const effClerk = unitConfig.clerkNum || clerkTokens[0] || '';
+      const effRet = unitConfig.swapRet || clerkTokens[1] || '';
+      const effBor = unitConfig.swapBor || clerkTokens[2] || '';
+      const effBkk = unitConfig.bkkNum || '';
+      const effBackup = unitConfig.backupNum || '';
 
       if ($('btnPhoneClerkBorrow')) $('btnPhoneClerkBorrow').dataset.phoneNum = effClerk;
       if ($('btnPhoneClerkReturn')) $('btnPhoneClerkReturn').dataset.phoneNum = effRet;
@@ -2958,11 +2958,11 @@
         $('cfgPlace1').value = unitConfig.place1 || 'บริเวณสนามตะกร้อ';
         $('cfgPlace2').value = unitConfig.place2 || 'บริเวณหน้ากองร้อย';
         $('cfgPlace3').value = unitConfig.place3 || 'บริเวณห้องประชุมชั้นสอง';
-        $('cfgClerkNum').value = unitConfig.clerkNum || '212';
-        $('cfgBkkNum').value = unitConfig.bkkNum || '121';
-        $('cfgBackupNum').value = unitConfig.backupNum || '119';
-        $('cfgSwapRet').value = unitConfig.swapRet || '209';
-        $('cfgSwapBor').value = unitConfig.swapBor || '112';
+        $('cfgClerkNum').value = unitConfig.clerkNum || '';
+        $('cfgBkkNum').value = unitConfig.bkkNum || '';
+        $('cfgBackupNum').value = unitConfig.backupNum || '';
+        $('cfgSwapRet').value = unitConfig.swapRet || '';
+        $('cfgSwapBor').value = unitConfig.swapBor || '';
       }
       $('pwMsg').style.color = 'var(--muted)'; $('pwMsg').textContent = 'ต้องมีตัวอักษรอังกฤษและตัวเลข อย่างน้อยอย่างละ 1 ตัว';
       $('unitConfigModal').hidden = false;
@@ -3054,11 +3054,11 @@
         place1: $('cfgPlace1').value.trim() || 'บริเวณสนามตะกร้อ',
         place2: $('cfgPlace2').value.trim() || 'บริเวณหน้ากองร้อย',
         place3: $('cfgPlace3').value.trim() || 'บริเวณห้องประชุมชั้นสอง',
-        clerkNum: normalizeToken($('cfgClerkNum').value) || '212',
-        bkkNum: normalizeToken($('cfgBkkNum').value) || '121',
-        backupNum: normalizeToken($('cfgBackupNum').value) || '119',
-        swapRet: normalizeToken($('cfgSwapRet').value) || '209',
-        swapBor: normalizeToken($('cfgSwapBor').value) || '112'
+        clerkNum: normalizeToken($('cfgClerkNum').value) || '',
+        bkkNum: normalizeToken($('cfgBkkNum').value) || '',
+        backupNum: normalizeToken($('cfgBackupNum').value) || '',
+        swapRet: normalizeToken($('cfgSwapRet').value) || '',
+        swapBor: normalizeToken($('cfgSwapBor').value) || ''
       };
       try {
         localStorage.setItem('sr_unit_config', JSON.stringify(unitConfig));
@@ -3343,8 +3343,8 @@
 
       } else if (currentCat === 'phone') {
         if (phoneSwapMode) {
-          const retN = normalizeToken($('swapReturnNum').value) || '209';
-          const borN = normalizeToken($('swapBorrowNum').value) || '112';
+          const retN = normalizeToken($('swapReturnNum').value) || '';
+          const borN = normalizeToken($('swapBorrowNum').value) || '';
           phoneSwapOverride = phoneSwapMode === 'return_first'
             ? `คืนโทรศัพท์หมายเลข ${retN}\nเบิกโทรศัพท์หมายเลข ${borN}`
             : `เบิกโทรศัพท์เสมียนประจำวัน\nหมายเลข ${borN}\nคืนโทรศัพท์หมายเลข ${retN}`;
@@ -3636,8 +3636,15 @@
         localPhotoCount: snapshot.length,
         message: text
       };
-      const signature = JSON.stringify(d);
-      if (!pendingSave || pendingSave.signature !== signature) pendingSave = { signature, id: uid() };
+      // Same content as the attempt still waiting for a reply -> reuse its request id AND its time (a retry after cancel must not become a second report).
+      const key = JSON.stringify({ ...d, eventTime: '', message: '' });
+      if (pendingSave && pendingSave.key === key) {
+        d.eventTime = pendingSave.eventTime;
+        text = text.replace(/เวลา \d{4}/, 'เวลา ' + pendingSave.eventTime.replace(':', ''));
+        d.message = text;
+      } else {
+        pendingSave = { key, eventTime: d.eventTime, id: uid() };
+      }
       d.requestId = pendingSave.id;
       // Store text and count only; no image content or upload RPC.
       const r = await call('saveReport', token, d);
@@ -3683,7 +3690,7 @@
     }
 
     // Going to LINE can reload this page and lose the attached photos. Keep them on THIS device only (never uploaded) for up to 60 minutes.
-    const PENDING_TTL = 60 * 60 * 1000;
+    const PENDING_TTL = 30 * 60 * 1000;
     function pendingDB() { return new Promise((res, rej) => { const r = indexedDB.open('sr-pending', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
     async function pendingOp(mode, fn) {
       try {
@@ -3797,8 +3804,8 @@
     }
 
     // Remember the login for this browser TAB only (sessionStorage: not shared with other pages on github.io, gone when the tab closes).
-    // The server session lasts 6 h; we stop trusting the saved key after 5.5 h.
-    const SESSION_KEY = 'sr_sess', SESSION_TTL = 5.5 * 60 * 60 * 1000;
+    // The server session lasts 6 h; this page forgets the saved key after 2 h.
+    const SESSION_KEY = 'sr_sess', SESSION_TTL = 2 * 60 * 60 * 1000;
     function saveSession(t) { try { sessionStorage.setItem(SESSION_KEY, JSON.stringify({ t, at: Date.now() })); } catch (_) {} }
     function clearSession() { try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {} }
     function readSession() {
@@ -4348,8 +4355,8 @@
         document.querySelectorAll('#panel-phone .tap-btn').forEach(x => x.classList.remove('active'));
         btn.classList.add('active');
         phoneSwapMode = btn.dataset.phoneSwapMode;
-        $('swapReturnNum').value = btn.dataset.ret || '209';
-        $('swapBorrowNum').value = btn.dataset.bor || '112';
+        $('swapReturnNum').value = btn.dataset.ret || '';
+        $('swapBorrowNum').value = btn.dataset.bor || '';
         if ($('phoneSwapCustomBox')) $('phoneSwapCustomBox').hidden = false;
         $('numbers').value = '';
         $('sharedNumbersBox').hidden = true;
@@ -4557,13 +4564,13 @@
 
     $('sampleParcelBtn').onclick = () => {
       $('parcelLines').value = [
-        '128 - วิกผม',
-        '133 - ครีมล้างหน้า',
-        '101 - ขนม มาม่า นม',
-        '145 - รูป พาวเวอร์แบงค์ แป้ง ยา',
-        '141 - สบู่ โฟมล้างหน้า ยาสีฟัน แป้ง ยาสระผม',
-        '304 - แก้ว ยาสีฟัน สบู่ แมส สายชาร์จ น้ำ',
-        '209 - หนังสือ'
+        '001 - วิกผม',
+        '002 - ครีมล้างหน้า',
+        '003 - ขนม มาม่า นม',
+        '004 - รูป พาวเวอร์แบงค์ แป้ง ยา',
+        '005 - สบู่ โฟมล้างหน้า ยาสีฟัน แป้ง ยาสระผม',
+        '006 - แก้ว ยาสีฟัน สบู่ แมส สายชาร์จ น้ำ',
+        '007 - หนังสือ'
       ].join('\n');
       render();
     };
