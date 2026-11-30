@@ -1607,162 +1607,203 @@
                  STEP 2: COMMAND OPTIONS BY CATEGORY
                  ================================================= -->
 
-            <!-- หมวด 1: 🪖 กิจวัตรประจำวัน (อิงข้อมูลแชทจริง 100%) -->
+            <!-- หมวด 1: 🪖 กิจวัตรประจำวัน (1.1 – 1.10 ตามแม่แบบต้นฉบับ) -->
             <div id="panel-routine" class="card">
               <div class="cat-header">
                 <span class="step-badge"><span class="step-num">2</span> 🪖 กิจวัตรประจำวัน</span>
               </div>
 
               <div class="topic-group">
-                <div class="topic-title">🌅 ช่วงเช้า (ตรวจพล / ธงชาติ / ตาราง)</div>
+                <div class="topic-title">🌅 ช่วงเช้าและระหว่างวัน (1.1 – 1.5)</div>
                 <div class="tap-grid">
-                  <button type="button" class="tap-btn active" data-instant="แถวตรวจบัญชีพลหน้ากองร้อย">
-                    <strong>🌅 แถวตรวจพลหน้า ร้อย.</strong>
+                  <button type="button" class="tap-btn active" data-instant="แถวตรวจบัญชีพลช่วงเช้า">
+                    <strong>🌅 1.1 ตรวจบัญชีพลช่วงเช้า</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-instant="แถวตรวจบัญชีพลช่วงเช้า">
-                    <strong>🌅 แถวตรวจพลช่วงเช้า</strong>
-                  </button>
-                  <button type="button" class="tap-btn" data-instant="แถวตรวจบัญชีกำลังพล หลังสนามตะกร้อ">
-                    <strong>🌅 ตรวจพล หลังสนามตะกร้อ</strong>
-                  </button>
-                  <button type="button" class="tap-btn" data-instant="แถวเคารพธงชาติหน้ากองร้อย">
-                    <strong>🇹🇭 เคารพธงชาติหน้า ร้อย.</strong>
+                  <button type="button" class="tap-btn" data-instant="ตรวจเช็คเเถวกำลังพล">
+                    <strong>📋 1.2 ตรวจเช็คแถวกำลังพล</strong>
                   </button>
                   <button type="button" class="tap-btn" data-instant="แถวยืนตรงเคารพธงชาติ">
-                    <strong>🇹🇭 ยืนตรงเคารพธงชาติ</strong>
+                    <strong>🇹🇭 1.3 เคารพธงชาติ</strong>
                   </button>
-                  <button type="button" class="tap-btn" id="scheduleInstantBtn" data-instant="__SCHEDULE_TODAY__" data-notime="1">
-                    <strong>📅 ตารางปฏิบัติวันนี้</strong>
+                  <button type="button" class="tap-btn" data-instant="แถววิ่งออกกำลังกาย">
+                    <strong>🏃 1.4 ออกกำลังกาย</strong>
                   </button>
+                  <button type="button" class="tap-btn" id="routineEatBtn" data-instant="__ROUTINE_EAT__" data-notime="1" style="grid-column:1 / -1">
+                    <strong>🍛 1.5 รับประทานอาหาร (ระบุจำนวนนาย)</strong>
+                  </button>
+                </div>
+                <div id="routineEatBox" style="margin-top:8px;padding:8px 10px;background:var(--bg);border-radius:10px;border:1px solid var(--line)" hidden>
+                  <div class="chip-bar" style="align-items:center">
+                    <span style="font-weight:700;font-size:13px">จำนวน นร.:</span>
+                    <input id="routineEatCount" type="number" inputmode="numeric" value="100" placeholder="จำนวน" style="width:78px;min-height:36px;padding:4px 6px;font-weight:700;text-align:center;border:2px solid var(--blue)">
+                    <span style="font-size:13px;font-weight:600">นาย</span>
+                    <span id="routineEatChips" style="display:contents"></span>
+                  </div>
                 </div>
               </div>
 
               <div class="topic-group">
-                <div class="topic-title">🌙 ช่วงเย็น / เข้านอน</div>
+                <div class="topic-title">🌙 ช่วงเย็นและเข้านอน (1.6 – 1.10)</div>
                 <div class="tap-grid">
-                  <button type="button" class="tap-btn" data-instant="แถวเช็คยอดบัญชีพล รอบเย็น"><strong>🌙 เช็คยอดพล รอบเย็น</strong></button>
-                  <button type="button" class="tap-btn" data-instant="รวมยอดแถวทุ่ม"><strong>🌙 รวมยอดแถวทุ่ม</strong></button>
-                  <button type="button" class="tap-btn" data-instant="เข้าโรงนอนปิดไฟนอนพักผ่อน" style="grid-column:1 / -1"><strong>🛌 เข้าโรงนอนปิดไฟนอนพักผ่อน</strong></button>
-                </div>
-              </div>
-            </div>
-
-            <!-- หมวด 2: 🧹 ทำความสะอาด & ภาพตรวจรอบกองร้อยกลางคืน (แยกชุด 1 และ ชุด 2 ชัดเจน) -->
-            <div id="panel-inspect" class="card" hidden>
-              <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> 🧹 ความสะอาด & ตรวจดึก</span>
-              </div>
-
-              <div class="topic-group">
-                <div class="topic-title">🧹 ทำความสะอาดพื้นที่</div>
-                <div class="tap-grid">
-                  <button type="button" class="tap-btn active" data-instant="ทำความสะอาดเขตรับผิดชอบบริเวณรอบกองร้อย">
-                    <strong>🧹 ทำความสะอาดเขตรับผิดชอบ</strong>
+                  <button type="button" class="tap-btn" data-instant="อาบน้ำทำงานส่วนตัวเรียบร้อย">
+                    <strong>🚿 1.6 อาบน้ำ</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-instant="นักเรียนเก็บขยะและทำความสะอาดบริเวณ รอบๆ กองร้อย">
-                    <strong>🧹 เก็บขยะรอบๆ กองร้อย</strong>
+                  <button type="button" class="tap-btn" data-instant="ออกกำลังกายเล่นกีฬาพักผ่อนตามอัธยาศัย">
+                    <strong>⚽ 1.7 ออกกำลังกายและพักผ่อน</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-instant="ทำความสะอาดและปรับภูมิทัศน์รอบบริเวณกองร้อย">
-                    <strong>🌿 ปรับภูมิทัศน์รอบกองร้อย</strong>
+                  <button type="button" class="tap-btn" data-instant="รวมแถวทุ่ม">
+                    <strong>🌙 1.8 รวมแถวทุ่ม</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-instant="จัดกิจกรรมจิตอาสาพัฒนาพื้นที่">
-                    <strong>🤝 จิตอาสาพัฒนาพื้นที่</strong>
+                  <button type="button" class="tap-btn" data-instant="รวมยอดแถวทุ่ม">
+                    <strong>📊 1.9 รวมยอดแถวทุ่ม</strong>
                   </button>
-                </div>
-              </div>
-
-              <div class="topic-group">
-                <div class="topic-title">📸 ภาพตรวจความเรียบร้อยกลางคืน (แยกส่งทีละชุด)</div>
-                <div class="tap-grid">
-                  <button type="button" class="tap-btn" data-instant="ภาพบริเวณโรงนอน หน้าโรงนอน และห้องประชุม">
-                    <strong>📸 ชุด 1: โรงนอน / ห้องประชุม</strong>
-                  </button>
-                  <button type="button" class="tap-btn" data-instant="ภาพบริเวณห้องน้ำ ห้องอาบน้ำ และบริเวณโดยรอบกองร้อย">
-                    <strong>📸 ชุด 2: ห้องน้ำ / รอบกองร้อย</strong>
+                  <button type="button" class="tap-btn" data-instant="เข้าโรงนอนปิดไฟนอนพักผ่อน" style="grid-column:1 / -1">
+                    <strong>🛌 1.10 เข้านอน</strong>
                   </button>
                 </div>
               </div>
             </div>
 
-            <!-- หมวด 3: ⏰ รายงานรอบ & รายงานน้ำ -->
+            <!-- หมวด 2: ⏰ รายงานรอบและน้ำ (2.1 – 2.8 ตามแม่แบบต้นฉบับ) -->
             <div id="panel-round" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> ⏰ รายงานรอบ & น้ำ</span>
+                <span class="step-badge"><span class="step-num">2</span> ⏰ รายงานรอบและน้ำ</span>
               </div>
 
               <div class="topic-group">
-                <div class="topic-title">⏰ รายงานรอบประจำวัน (4 รอบ)</div>
+                <div class="topic-title">⏰ รายงานรอบประจำวัน (2.1 – 2.4)</div>
                 <div class="tap-grid">
-                  <button type="button" class="tap-btn center active" data-instant="รายงานรอบ 1 เรียบร้อย" data-notime="1">
-                    <strong>🌅 รายงานรอบ 1 (0700)</strong>
+                  <button type="button" class="tap-btn center active" data-instant="ส่งรายงานรอบที่ 1 เรียบร้อย" data-notime="1">
+                    <strong>🌅 2.1 รายงานรอบที่ 1</strong>
                   </button>
-                  <button type="button" class="tap-btn center" data-instant="รายงานรอบ 2 เรียบร้อย" data-notime="1">
-                    <strong>☀️ รายงานรอบ 2 (1200)</strong>
+                  <button type="button" class="tap-btn center" data-instant="ส่งรายงานรอบที่ 2 เรียบร้อย" data-notime="1">
+                    <strong>☀️ 2.2 รายงานรอบที่ 2</strong>
                   </button>
                   <button type="button" class="tap-btn center" data-instant="รายงานรอบ 3 เรียบร้อย" data-notime="1">
-                    <strong>🌇 รายงานรอบ 3 (1700)</strong>
+                    <strong>🌇 2.3 รายงานรอบที่ 3</strong>
                   </button>
                   <button type="button" class="tap-btn center" data-instant="รายงานรอบ 4 เรียบร้อย" data-notime="1">
-                    <strong>🌙 รายงานรอบ 4 (2100)</strong>
+                    <strong>🌙 2.4 รายงานรอบที่ 4</strong>
                   </button>
                 </div>
               </div>
 
               <div class="topic-group">
-                <div class="topic-title">💧 รายงานน้ำ & รถเข็นน้ำ (แยกเดี่ยว / ส่งคู่)</div>
+                <div class="topic-title">💧 รายงานน้ำ & ส่งพร้อมกัน (2.5 – 2.8)</div>
                 <div class="tap-grid">
-                  <button type="button" class="tap-btn center" data-instant="รายงานน้ำรอบ 1 เรียบร้อย" data-notime="1">
-                    <strong>💧 รายงานน้ำรอบ 1</strong>
+                  <button type="button" class="tap-btn center" data-instant="รายงานน้ำ รอบ 1 (เช้า) เรียบร้อย" data-notime="1">
+                    <strong>💧 2.5 น้ำรอบที่ 1 (เช้า)</strong>
                   </button>
                   <button type="button" class="tap-btn center" data-instant="รายงานน้ำรอบ 2 เรียบร้อย" data-notime="1">
-                    <strong>💧 รายงานน้ำรอบ 2</strong>
+                    <strong>💧 2.6 น้ำรอบที่ 2</strong>
                   </button>
-                  <button type="button" class="tap-btn center" data-instant="รายงานรอบ 1 เรียบร้อย&#10;รายงานน้ำรอบ 1 เรียบร้อย" data-notime="1">
-                    <strong>⚡ คู่เช้า (รอบ 1 และ น้ำ 1)</strong>
+                  <button type="button" class="tap-btn center" data-instant="รายงานน้ำ รอบ 3 เรียบร้อย" data-notime="1">
+                    <strong>💧 2.7 น้ำรอบที่ 3</strong>
                   </button>
-                  <button type="button" class="tap-btn center" data-instant="รายงานรอบ 3 เรียบร้อย&#10;รายงานน้ำรอบ 2 เรียบร้อย" data-notime="1">
-                    <strong>⚡ คู่เย็น (รอบ 3 และ น้ำ 2)</strong>
+                  <button type="button" class="tap-btn center" id="roundWaterComboBtn" data-instant="__ROUND_WATER_COMBO__" data-notime="1">
+                    <strong>⚡ 2.8 รอบและน้ำพร้อมกัน</strong>
                   </button>
-                  <button type="button" class="tap-btn center" data-instant="กลุ่มรถเข็นน้ำถึงกองร้อยเรียบร้อย" style="grid-column:1 / -1">
-                    <strong>🛒 กลุ่มรถเข็นน้ำถึงกองร้อยเรียบร้อย</strong>
-                  </button>
+                </div>
+
+                <div id="roundComboBox" style="margin-top:8px;padding:10px;background:var(--bg);border-radius:10px;border:1px solid var(--line)" hidden>
+                  <div style="margin-bottom:6px">
+                    <small style="font-weight:700;display:block;margin-bottom:4px">เลือกรอบรายงาน (1–4):</small>
+                    <div class="tap-grid-4" id="comboRoundPick">
+                      <button type="button" class="tap-btn center active" data-c-round="1" style="min-height:38px;padding:6px">รอบ 1</button>
+                      <button type="button" class="tap-btn center" data-c-round="2" style="min-height:38px;padding:6px">รอบ 2</button>
+                      <button type="button" class="tap-btn center" data-c-round="3" style="min-height:38px;padding:6px">รอบ 3</button>
+                      <button type="button" class="tap-btn center" data-c-round="4" style="min-height:38px;padding:6px">รอบ 4</button>
+                    </div>
+                  </div>
+                  <div>
+                    <small style="font-weight:700;display:block;margin-bottom:4px">เลือกรอบน้ำ (1–3):</small>
+                    <div class="tap-grid-3" id="comboWaterPick">
+                      <button type="button" class="tap-btn center active" data-c-water="1" style="min-height:38px;padding:6px">น้ำรอบ 1</button>
+                      <button type="button" class="tap-btn center" data-c-water="2" style="min-height:38px;padding:6px">น้ำรอบ 2</button>
+                      <button type="button" class="tap-btn center" data-c-water="3" style="min-height:38px;padding:6px">น้ำรอบ 3</button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- หมวด 4: 🚩 เปลี่ยนธง / ขึ้นธง มว.แพทย์ (สวิตช์เลือกโหมด + ปุ่มสีใหญ่ 5 สี แถวเดียว!) -->
+            <!-- หมวด 3: 🚩 ธงและสภาพอากาศ (3.1 – 3.5 ตามแม่แบบต้นฉบับ) -->
             <div id="panel-flag" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> 🚩 ธงสีตาม มว.แพทย์</span>
+                <span class="step-badge"><span class="step-num">2</span> 🚩 ธงและสภาพอากาศ</span>
               </div>
 
               <div class="sub-tabs" id="flagModeTabs">
-                <button type="button" class="sub-tab-btn active" data-flag-mode="up">🚩 ขึ้นธงสี...เรียบร้อย</button>
-                <button type="button" class="sub-tab-btn" data-flag-mode="change">📢 เปลี่ยนธงตาม มว.แพทย์</button>
+                <button type="button" class="sub-tab-btn active" data-flag-tab="flag">🚩 ขึ้นธง / เปลี่ยนธง (3.1–3.4)</button>
+                <button type="button" class="sub-tab-btn" data-flag-tab="temp">🌡️ รายงานอุณหภูมิ (3.5)</button>
               </div>
 
-              <div class="topic-group">
-                <div class="flag-row" id="flagColorGrid">
-                  <button type="button" class="flag-pill" data-flag-color="แดง" data-instant="ขึ้นธงสีแดงเรียบร้อย">
-                    <span class="dot" style="background:#e53935"></span><span>สีแดง</span>
-                  </button>
-                  <button type="button" class="flag-pill active" data-flag-color="เหลือง" data-instant="ขึ้นธงสีเหลืองเรียบร้อย">
-                    <span class="dot" style="background:#fdd835"></span><span>สีเหลือง</span>
-                  </button>
-                  <button type="button" class="flag-pill" data-flag-color="เขียว" data-instant="ขึ้นธงสีเขียวเรียบร้อย">
-                    <span class="dot" style="background:#43a047"></span><span>สีเขียว</span>
-                  </button>
-                  <button type="button" class="flag-pill" data-flag-color="ดำ" data-instant="ขึ้นธงสีดำเรียบร้อย">
-                    <span class="dot" style="background:#212121"></span><span>สีดำ</span>
-                  </button>
-                  <button type="button" class="flag-pill" data-flag-color="ขาว" data-instant="ขึ้นธงสีขาวเรียบร้อย">
-                    <span class="dot" style="background:#ffffff"></span><span>สีขาว</span>
-                  </button>
+              <div id="flagPaneColor">
+                <div class="topic-group">
+                  <div class="topic-title">🚩 แม่แบบหลักตามต้นฉบับ (3.1 – 3.4)</div>
+                  <div class="tap-grid">
+                    <button type="button" class="tap-btn active" data-instant="ขึ้นธงสีเหลืองเรียบร้อย">
+                      <strong>🟡 3.1 ขึ้นธงเหลือง</strong>
+                    </button>
+                    <button type="button" class="tap-btn" data-instant="ขึ้นธงแดงเรียบร้อย">
+                      <strong>🔴 3.2 ขึ้นธงแดง</strong>
+                    </button>
+                    <button type="button" class="tap-btn" data-instant="เปลี่ยนธงเหลืองตามที่ มว.แพทย์แจ้ง">
+                      <strong>📢 3.3 เปลี่ยนธงเหลือง</strong>
+                    </button>
+                    <button type="button" class="tap-btn" data-instant="เปลี่ยนธงแดง ตาม มว.แพทย์">
+                      <strong>📢 3.4 เปลี่ยนธงแดง</strong>
+                    </button>
+                  </div>
                 </div>
+
+                <div class="topic-group">
+                  <div class="topic-title">🎨 สีธงอื่น ๆ เพิ่มเติม</div>
+                  <div class="flag-row" id="flagColorGrid">
+                    <button type="button" class="flag-pill" data-flag-color="เขียว" data-instant="ขึ้นธงสีเขียวเรียบร้อย">
+                      <span class="dot" style="background:#43a047"></span><span>ขึ้นธงเขียว</span>
+                    </button>
+                    <button type="button" class="flag-pill" data-flag-color="ขาว" data-instant="ขึ้นธงสีขาวเรียบร้อย">
+                      <span class="dot" style="background:#ffffff"></span><span>ขึ้นธงขาว</span>
+                    </button>
+                    <button type="button" class="flag-pill" data-flag-color="ดำ" data-instant="ขึ้นธงสีดำเรียบร้อย">
+                      <span class="dot" style="background:#212121"></span><span>ขึ้นธงดำ</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="flagPaneTemp" class="topic-group amber-bar" hidden>
+                <div class="topic-title">🌡️ 3.5 มว.แพทย์และเวชกรรมป้องกัน ฯ ขอแจ้งอุณหภูมิ</div>
+                <div class="grid-2" style="margin-bottom:8px">
+                  <div>
+                    <small style="font-weight:700">กระเปาะแห้ง Dry Bulb (°C):</small>
+                    <input id="tempDry" type="text" inputmode="decimal" value="32.0" placeholder="เช่น 32.0" style="min-height:40px;font-weight:700;text-align:center">
+                  </div>
+                  <div>
+                    <small style="font-weight:700">กระเปาะเปียก Wet Bulb (°C):</small>
+                    <input id="tempWet" type="text" inputmode="decimal" value="27.0" placeholder="เช่น 27.0" style="min-height:40px;font-weight:700;text-align:center">
+                  </div>
+                  <div>
+                    <small style="font-weight:700">ความชื้นสัมพัทธ์ (%):</small>
+                    <input id="tempHumid" type="text" inputmode="decimal" value="70" placeholder="เช่น 70" style="min-height:40px;font-weight:700;text-align:center">
+                  </div>
+                  <div>
+                    <small style="font-weight:700">ดัชนีความร้อน Heat Index (°C):</small>
+                    <input id="tempHeatIdx" type="text" inputmode="decimal" value="38.5" placeholder="เช่น 38.5" style="min-height:40px;font-weight:700;text-align:center">
+                  </div>
+                </div>
+                <small style="font-weight:700;display:block;margin-bottom:4px">แนวทางการปฏิบัติขณะดำเนินการฝึก ดังนี้ :</small>
+                <div class="chip-bar" style="margin-bottom:6px">
+                  <button type="button" class="chip" data-temp-guide="ฝึกได้ตามปกติ ให้ดื่มน้ำอย่างสม่ำเสมอ">ธงเขียว/ขาว (ฝึกปกติ)</button>
+                  <button type="button" class="chip" data-temp-guide="ฝึกได้แต่ต้องเฝ้าระวังอาการโรคลมร้อน พักในที่ร่มและดื่มน้ำทุกระยะ">ธงเหลือง (เฝ้าระวัง)</button>
+                  <button type="button" class="chip" data-temp-guide="งดการฝึกและออกกำลังกายกลางแจ้ง ให้พักในที่ร่มและดื่มน้ำ">ธงแดง (งดฝึกกลางแจ้ง)</button>
+                </div>
+                <textarea id="tempGuideline" rows="2" placeholder="ระบุข้อความตามประกาศจริง...">ฝึกได้แต่ต้องเฝ้าระวังอาการโรคลมร้อน พักในที่ร่มและดื่มน้ำทุกระยะ</textarea>
               </div>
             </div>
 
-            <!-- หมวด 5: 📱 โทรศัพท์ (แยกส่วน เจ้าหน้าที่ vs พลทหาร ชัดเจน!) -->
+            <!-- หมวด 4: 📱 โทรศัพท์ (4.1 – 4.12 แยกส่วน เจ้าหน้าที่ vs พลทหาร ชัดเจน!) -->
             <div id="panel-phone" class="card" hidden>
               <div class="cat-header">
                 <span class="step-badge"><span class="step-num">2</span> 📱 โทรศัพท์</span>
@@ -1773,51 +1814,74 @@
                 <button type="button" class="sub-tab-btn" data-phone-tab="soldier">🪖 ส่วนพลทหาร / นักเรียน</button>
               </div>
 
-              <!-- ฝั่งที่ 1: เจ้าหน้าที่ / เสมียน / บก.กกฝ / สำรอง / สับเปลี่ยน -->
+              <!-- ฝั่งที่ 1: เจ้าหน้าที่ / เสมียน / จนท.โทรศัพท์ / สับเปลี่ยน (4.1–4.7, 4.10) -->
               <div id="phonePaneStaff">
                 <div class="topic-group">
-                  <div class="topic-title">🟢 เบิก / 🔴 คืนโทรศัพท์เจ้าหน้าที่</div>
+                  <div class="topic-title">🟢 เบิก / 🔴 คืนโทรศัพท์เจ้าหน้าที่ (4.1–4.5, 4.10)</div>
                   <div class="tap-grid">
-                    <button type="button" class="tap-btn active" id="btnPhoneClerkBorrow" data-phone-type="เบิกโทรศัพท์เสมียนประจำวัน" data-phone-num="">
-                      <strong>📲 เบิกเสมียนประจำวัน</strong>
+                    <button type="button" class="tap-btn active" id="btnPhoneClerkBorrow" data-phone-tpl="p4_1" data-phone-type="เบิกโทรศัพท์ประจำวัน" data-phone-num="">
+                      <strong>📲 4.1 เบิกโทรศัพท์ประจำวัน</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneClerkReturn" data-phone-type="คืนโทรศัพท์เสมียน" data-phone-num="">
-                      <strong>↩️ คืนโทรศัพท์เสมียน</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneClerkGenBorrow" data-phone-tpl="p4_2" data-phone-type="เบิกโทรศัพท์เสมียน" data-phone-num="">
+                      <strong>📲 4.2 เบิกโทรศัพท์เสมียน</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneClerkGenBorrow" data-phone-type="เบิกโทรศัพท์เสมียน" data-phone-num="">
-                      <strong>📲 เบิกโทรศัพท์เสมียน</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneClerkMulti" data-phone-tpl="p4_3" data-phone-type="เบิกโทรศัพท์เสมียน" data-phone-num="">
+                      <strong>📲 4.3 เบิกเสมียนหลายเครื่อง</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneBackupBorrow" data-phone-type="เบิกโทรศัพท์สำรอง" data-phone-num="">
-                      <strong>📲 เบิกเครื่องสำรอง</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneClerkReturn" data-phone-tpl="p4_4" data-phone-type="คืนโทรศัพท์เสมียน" data-phone-num="">
+                      <strong>↩️ 4.4 คืนโทรศัพท์เสมียน</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneBkkBorrow" data-phone-type="เบิกโทรศัพท์นักเรียน บก.กกฝ" data-phone-num="">
-                      <strong>📲 เบิก นร. บก.กกฝ</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneBackupReturn" data-phone-tpl="p4_5" data-phone-type="ส่งคืนโทรศัพท์เสมียน" data-phone-num="">
+                      <strong>↩️ 4.5 ส่งคืนโทรศัพท์เสมียน</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneBackupReturn" data-phone-type="คืนโทรศัพท์" data-phone-num="">
-                      <strong>↩️ คืนโทรศัพท์ (ระบุเลข)</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneBackupBorrow" data-phone-tpl="p4_10" data-phone-type="เบิกโทรศัพท์จนท.โทรศัพท์" data-phone-num="">
+                      <strong>📞 4.10 เบิกของ จนท.โทรศัพท์</strong>
                     </button>
                   </div>
                   <div id="phoneQuickNumChips" class="chip-scroll" style="margin-top:7px"></div>
                 </div>
 
+                <!-- กล่องเพิ่มหลายเครื่อง (เฉพาะ 4.3) -->
+                <div id="phoneMultiClerkBox" class="topic-group green-bar" hidden>
+                  <div class="topic-title">📲 4.3 ระบุหมายเลขและวัตถุประสงค์แต่ละเครื่อง</div>
+                  <div style="display:flex;gap:6px;margin-bottom:6px">
+                    <input id="phoneMultiNumIn" type="tel" inputmode="numeric" maxlength="3" placeholder="เลข 3 หลัก" style="width:96px;font-weight:700;text-align:center;border:2px solid var(--blue)">
+                    <input id="phoneMultiObjIn" placeholder="วัตถุประสงค์ เช่น ประจำกองร้อย" style="flex:1">
+                    <button type="button" id="addPhoneMultiRowBtn" class="primary" style="white-space:nowrap">＋ เพิ่ม</button>
+                  </div>
+                  <textarea id="phoneMultiLines" rows="2" placeholder="หมายเลข 001 ประจำกองร้อย&#10;หมายเลข 002 ถ่ายภาพการฝึก"></textarea>
+                </div>
+
+                <!-- กล่องระบุจำนวนเครื่อง (เฉพาะ 4.10) -->
+                <div id="phoneDeviceCountBox" class="topic-group" hidden>
+                  <div class="row" style="background:var(--bg);padding:8px 12px;border-radius:10px;border:1px solid var(--line)">
+                    <span style="font-weight:700;font-size:13.5px">จำนวนเครื่องที่เบิก:</span>
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <button type="button" id="phoneDevMinus" class="btn-sm" style="width:38px;min-height:38px;font-size:18px">−</button>
+                      <input id="phoneDeviceCount" type="number" inputmode="numeric" value="1" min="1" style="width:68px;text-align:center;font-weight:700">
+                      <button type="button" id="phoneDevPlus" class="btn-sm" style="width:38px;min-height:38px;font-size:18px">＋</button>
+                    </div>
+                  </div>
+                </div>
+
                 <div class="topic-group">
-                  <div class="topic-title">🔄 สับเปลี่ยนเวรโทรศัพท์เจ้าหน้าที่</div>
+                  <div class="topic-title">🔄 สับเปลี่ยน / คืนและเบิกโทรศัพท์ (4.6 – 4.7)</div>
                   <div class="tap-grid">
-                    <button type="button" class="tap-btn" id="btnPhoneSwap1" data-phone-swap-mode="return_first" data-ret="" data-bor="">
-                      <strong id="phoneSwapBtn1Label">🔄 คืน • เบิก</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneSwap1" data-phone-swap-mode="swap_daily" data-ret="" data-bor="">
+                      <strong id="phoneSwapBtn1Label">🔄 4.6 สับเปลี่ยนประจำวัน</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneSwap2" data-phone-swap-mode="borrow_first" data-bor="" data-ret="">
-                      <strong id="phoneSwapBtn2Label">🔄 เบิก • คืน</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneSwap2" data-phone-swap-mode="return_borrow" data-bor="" data-ret="">
+                      <strong id="phoneSwapBtn2Label">🔄 4.7 คืนและเบิกโทรศัพท์</strong>
                     </button>
                   </div>
                   <div id="phoneSwapCustomBox" style="margin-top:8px" hidden>
                     <div class="grid-2">
                       <div>
-                        <small style="font-weight:700">เลขคนคืน:</small>
+                        <small style="font-weight:700">คืนหมายเลข:</small>
                         <input id="swapReturnNum" type="tel" inputmode="numeric" maxlength="3" placeholder="000" style="min-height:42px;font-weight:700;text-align:center">
                       </div>
                       <div>
-                        <small style="font-weight:700">เลขคนเบิก:</small>
+                        <small style="font-weight:700">เบิกหมายเลข:</small>
                         <input id="swapBorrowNum" type="tel" inputmode="numeric" maxlength="3" placeholder="000" style="min-height:42px;font-weight:700;text-align:center">
                       </div>
                     </div>
@@ -1826,28 +1890,29 @@
                 </div>
               </div>
 
-              <!-- ฝั่งที่ 2: พลทหาร / นักเรียน -->
+              <!-- ฝั่งที่ 2: พลทหาร / นักเรียน (4.8–4.9, 4.11–4.12) -->
               <div id="phonePaneSoldier" hidden>
                 <div class="topic-group">
-                  <div class="topic-title">📱 มือถือส่วนตัวพลทหาร (ส่วนรวมทั้งกองร้อย)</div>
+                  <div class="topic-title">📲 โทรศัพท์นักเรียนรายบุคคล (4.8 – 4.9)</div>
                   <div class="tap-grid">
-                    <button type="button" class="tap-btn" id="btnPhoneSoldierUse" data-phone-type="กิจกรรมให้พลทหารใช้โทรศัพท์ส่วนตัว" data-phone-num="" data-no-nums="1">
-                      <strong>📱 ให้ใช้มือถือส่วนตัว</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneStudentBorrow" data-phone-tpl="p4_8" data-phone-type="เบิกโทรศัพท์นักเรียน" data-phone-num="">
+                      <strong>📲 4.8 เบิกโทรศัพท์นักเรียน</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneSoldierCollect" data-phone-type="เก็บโทรศัพท์ส่วนตัวพลทหาร" data-phone-num="" data-no-nums="1">
-                      <strong>🔒 เก็บมือถือส่วนตัว</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneBkkReturn" data-phone-tpl="p4_9" data-phone-type="ส่งคืนโทรศัพท์นักเรียน" data-phone-num="">
+                      <strong>↩️ 4.9 ส่งคืนโทรศัพท์นักเรียน</strong>
                     </button>
                   </div>
+                  <button type="button" id="btnPhoneBkkBorrow" hidden></button>
                 </div>
 
                 <div class="topic-group">
-                  <div class="topic-title">📲 เบิก / คืนโทรศัพท์นักเรียน (รายบุคคล)</div>
+                  <div class="topic-title">📱 โทรศัพท์ส่วนตัวส่วนรวม (4.11 – 4.12)</div>
                   <div class="tap-grid">
-                    <button type="button" class="tap-btn" id="btnPhoneStudentBorrow" data-phone-type="เบิกโทรศัพท์นักเรียน" data-phone-num="">
-                      <strong>📲 เบิกโทรศัพท์นักเรียน</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneSoldierCollect" data-phone-tpl="p4_11" data-phone-type="เบิกโทรศัพท์ส่วนตัว ส่งคืน นักเรียน และเจ้าหน้าที่" data-phone-num="" data-no-nums="1">
+                      <strong>📱 4.11 เบิก-ส่งคืนมือถือส่วนตัว</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneBkkReturn" data-phone-type="คืนโทรศัพท์นักเรียน" data-phone-num="">
-                      <strong>↩️ คืนโทรศัพท์นักเรียน</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneSoldierUse" data-phone-tpl="p4_12" data-phone-type="กิจกรรมให้พลทหารใช้โทรศัพท์ส่วนตัว" data-phone-num="" data-no-nums="1">
+                      <strong>📱 4.12 กิจกรรมใช้มือถือส่วนตัว</strong>
                     </button>
                   </div>
                 </div>
@@ -1855,332 +1920,377 @@
 
               <div class="num-slot"></div>
 
-              <div class="topic-group" style="margin-top:8px">
-                <div class="topic-title">📝 ภารกิจ / หมายเหตุเพิ่มเติม (ถ้ามี)</div>
+              <div id="phonePurposeGroup" class="topic-group" style="margin-top:8px">
+                <div class="topic-title">📝 วัตถุประสงค์ / รายละเอียด (ตามแม่แบบ)</div>
                 <div class="chip-scroll" id="phoneNoteChips" style="margin-bottom:6px">
-                  <button type="button" class="chip" data-phone-note="สำหรับประจำที่กองร้อย">ประจำกองร้อย</button>
+                  <button type="button" class="chip" data-phone-note="สำหรับประจำที่กองร้อยช่วงเช้า">ประจำกองร้อยช่วงเช้า</button>
+                  <button type="button" class="chip" data-phone-note="สำหรับประจำที่กองร้อยช่วงบ่าย">ประจำกองร้อยช่วงบ่าย</button>
                   <button type="button" class="chip" data-phone-note="นำไปถ่ายรูป/วิดีโอการฝึก">ถ่ายรูป/วิดีโอฝึก</button>
                   <button type="button" class="chip" data-phone-note="ไปดูแลการอบรม">ดูแลการอบรม</button>
-                  <button type="button" class="chip" data-phone-note="ไปพบแพทย์ / ทำฟัน">พบแพทย์/ทำฟัน</button>
+                  <button type="button" class="chip" data-phone-note="ติดต่อราชการ">ติดต่อราชการ</button>
                   <button type="button" class="chip" data-phone-note="">ล้าง</button>
                 </div>
-                <input id="phoneExtraNote" placeholder="ภารกิจ เช่น สำหรับประจำที่กองร้อยช่วงเช้า / ไปดูแลการอบรม..." style="min-height:40px">
+                <input id="phoneExtraNote" value="สำหรับประจำที่กองร้อยช่วงเช้า" placeholder="วัตถุประสงค์ เช่น สำหรับประจำที่กองร้อยช่วงเช้า..." style="min-height:40px">
               </div>
 
-              <input id="phoneTitle" value="เบิกโทรศัพท์เสมียนประจำวัน" hidden>
+              <input id="phoneTitle" value="เบิกโทรศัพท์ประจำวัน" hidden>
             </div>
 
-            <!-- หมวด 6: 🛠 เวรปฏิบัติงาน (ใส่สถานที่ให้อัตโนมัติ ไม่ต้องมีปุ่มสถานที่คั่น!) -->
+            <!-- หมวด 5: 👥 เจ้าหน้าที่ (ครบ 13 ประเภท + 5 สำนวนต้นฉบับ + จำกัดข้อมูลภายใน) -->
             <div id="panel-duty" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> 👥 เจ้าหน้าที่ปฏิบัติงาน</span>
+                <span class="step-badge"><span class="step-num">2</span> 👥 เจ้าหน้าที่</span>
               </div>
 
               <div class="topic-group">
                 <div class="topic-title">
-                  <span>1. เลือกชุดเจ้าหน้าที่ (ระบุสถานที่อัตโนมัติ)</span>
+                  <span>1. เลือกประเภทเจ้าหน้าที่</span>
                   <button type="button" id="refreshDutyTeams" class="btn-sm">🔄 โหลดล่าสุด</button>
                 </div>
                 <div class="tap-grid" id="dutyTeamGrid"></div>
+                <input id="dutyCustomRoleInput" placeholder="ระบุประเภทเจ้าหน้าที่ (เช่น เจ้าหน้าที่โสตฯ)" style="margin-top:8px;min-height:40px" hidden>
                 <input id="dutyPlaceInput" value="ที่โรงเลี้ยง" hidden>
               </div>
 
               <div class="topic-group">
-                <div class="topic-title">2. กดสถานะ (ไป / กลับ / ทำความสะอาด)</div>
-                <div class="status-3-grid" id="dutyStatusGrid">
-                  <button type="button" class="status-btn go active" data-duty-dir="go">
-                    <span>🟢 ไปปฏิบัติหน้าที่</span>
+                <div class="topic-title">2. เลือกสำนวนข้อความต้นฉบับ</div>
+                <div class="tap-grid" id="dutyStatusGrid">
+                  <button type="button" class="tap-btn active" data-duty-dir="out">
+                    <strong>🟢 ออกไปปฏิบัติหน้าที่</strong>
                   </button>
-                  <button type="button" class="status-btn back" data-duty-dir="back">
-                    <span>🔵 กลับถึงกองร้อย</span>
+                  <button type="button" class="tap-btn" data-duty-dir="go">
+                    <strong>🚶 เดินทางไปปฏิบัติหน้าที่</strong>
                   </button>
-                  <button type="button" class="status-btn clean" data-duty-dir="clean">
-                    <span>🟡 ทำความสะอาด</span>
+                  <button type="button" class="tap-btn" data-duty-dir="back_short">
+                    <strong>↩️ กลับจากปฏิบัติหน้าที่</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-duty-dir="back">
+                    <strong>🏠 กลับจากปฏิบัติหน้าที่ มาถึงกองร้อย</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-duty-dir="clean" style="grid-column:1 / -1">
+                    <strong>🧹 ทำความสะอาดหน้ากองร้อย</strong>
                   </button>
                 </div>
-                <input id="dutyExtraNote" placeholder="หมายเหตุ (ถ้ามี)" style="margin-top:6px;min-height:42px">
+                <input id="dutyExtraNote" placeholder="หมายเหตุเพิ่มเติม (ถ้ามี)" style="margin-top:8px;min-height:40px">
+              </div>
+
+              <div class="num-slot"></div>
+              <div style="margin-top:6px;padding:8px 10px;background:var(--bg);border-radius:10px;border:1px solid var(--line)">
+                <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+                  <input type="checkbox" id="dutyIncludeInternal" style="width:18px;height:18px;min-height:auto">
+                  <span>🔒 แนบจำนวนบุคคล หมายเลข และสถานที่ในข้อความ (เฉพาะรายงานภายในที่ได้รับอนุญาต)</span>
+                </label>
+                <small style="color:var(--muted);display:block;margin-top:3px">* ค่าเริ่มต้นจะบันทึกหมายเลขไว้ในระบบภายในเท่านั้น ไม่แสดงในข้อความแชร์ทั่วไป</small>
               </div>
             </div>
 
-            <!-- SHARED 3-DIGIT NUMBER BOX -->
-            <div id="sharedNumbersBox" class="fast-num-box" hidden>
-              <div class="row" style="margin-bottom:5px;flex-wrap:nowrap">
-                <span style="font-weight:700;font-size:13.5px;color:var(--navy);white-space:nowrap">
-                  🔢 หมายเลข (<strong id="count" style="color:var(--green-dark)">0</strong> นาย)
-                </span>
-                <div style="display:flex;gap:5px">
-                  <button type="button" id="toggleNumpadBtn" class="btn-sm">⌨️ แป้นกด</button>
-                  <button type="button" id="clearNumbers" class="btn-sm" hidden>ล้าง</button>
-                </div>
-              </div>
-
-              <div id="numBadges" class="num-badges" style="margin:5px 0"></div>
-
-              <div class="num-input-row">
-                <input id="kbdNumInput" class="num-kbd-input" type="tel" inputmode="numeric" placeholder="พิมพ์เลข 3 หลัก เช่น 126..." style="min-height:44px">
-                <button type="button" id="padAddShortBtn" class="primary" style="min-height:44px;padding:6px 14px;white-space:nowrap;font-size:14px">＋ เพิ่ม</button>
-              </div>
-
-              <div class="numpad-grid" id="onScreenNumpad" hidden>
-                <button type="button" class="numpad-key" data-digit="1">1</button>
-                <button type="button" class="numpad-key" data-digit="2">2</button>
-                <button type="button" class="numpad-key" data-digit="3">3</button>
-                <button type="button" class="numpad-key" data-digit="4">4</button>
-                <button type="button" class="numpad-key" data-digit="5">5</button>
-                <button type="button" class="numpad-key fn" data-pad-fn="back">⌫ ลบ</button>
-                <button type="button" class="numpad-key" data-digit="6">6</button>
-                <button type="button" class="numpad-key" data-digit="7">7</button>
-                <button type="button" class="numpad-key" data-digit="8">8</button>
-                <button type="button" class="numpad-key" data-digit="9">9</button>
-                <button type="button" class="numpad-key" data-digit="0">0</button>
-                <button type="button" class="numpad-key fn" data-pad-fn="000">000</button>
-              </div>
-
-              <textarea id="numbers" hidden></textarea>
-            </div>
-
-            <!-- หมวด 7: 🚶 แถวเดินทางส่วนรวม (กะทัดรัด กดง่าย) -->
+            <!-- หมวด 6: 🚶 แถวและการเดินทาง (6.1 – 6.4 + จำกัดข้อมูลกำลังพลภายใน) -->
             <div id="panel-formation" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> 🚶 แถวเดินทาง</span>
+                <span class="step-badge"><span class="step-num">2</span> 🚶 แถวและการเดินทาง</span>
               </div>
 
               <div class="topic-group">
-                <div class="topic-title">1. ยอดนักเรียนในแถว</div>
-                <div class="chip-bar" style="align-items:center">
-                  <input id="formCountInput" type="number" inputmode="numeric" value="100" placeholder="ยอด" style="width:74px;min-height:32px;padding:3px 6px;font-weight:700;text-align:center;border:2px solid var(--blue)">
-                  <span id="formCountChips" style="display:contents">
-                    <button type="button" class="chip" data-form-cnt="12">12</button>
-                    <button type="button" class="chip" data-form-cnt="38">38</button>
-                    <button type="button" class="chip" data-form-cnt="39">39</button>
-                    <button type="button" class="chip" data-form-cnt="75">75</button>
-                    <button type="button" class="chip active" data-form-cnt="100">100</button>
-                    <button type="button" class="chip" data-form-cnt="">ไม่ระบุ</button>
-                  </span>
-                </div>
-              </div>
-
-              <div class="topic-group">
-                <div class="topic-title">2. เลือกภารกิจเดินทาง</div>
-                <div class="tap-grid" id="formPresetGroup">
-                  <button type="button" class="tap-btn active" data-form-preset="eat">
-                    <strong>🍛 ทานอาหาร โรงเลี้ยง</strong>
+                <div class="topic-title">🍛 รับประทานอาหาร (6.1 – 6.2)</div>
+                <div class="tap-grid">
+                  <button type="button" class="tap-btn active" data-form-mode="f6_1">
+                    <strong>🍛 6.1 แถวรับประทานอาหาร</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-form-preset="rehab_train">
-                    <strong>🏛️ อบรมฟื้นฟูฯ (อาคารรวม)</strong>
-                  </button>
-                  <button type="button" class="tap-btn" data-form-preset="general_train">
-                    <strong>🏛️ แถวอบรม (อาคารรวม)</strong>
-                  </button>
-                  <button type="button" class="tap-btn" data-form-preset="parade_rehearse">
-                    <strong>🪖 ซ้อมสวนสนาม</strong>
-                  </button>
-                  <button type="button" class="tap-btn" data-form-preset="puntu_shop">
-                    <strong>🛒 ร้านค้าภัณฑุ</strong>
-                  </button>
-                  <button type="button" class="tap-btn" data-form-preset="flag_line">
-                    <strong>🚩 แถวรับธง (ลาน ปคส.)</strong>
-                  </button>
-                  <button type="button" class="tap-btn" data-form-preset="fire_class">
-                    <strong>🚒 เรียนดับไฟใหญ่</strong>
-                  </button>
-                  <button type="button" class="tap-btn" data-form-preset="pr_select">
-                    <strong>📢 คัดเลือกหน่วย</strong>
+                  <button type="button" class="tap-btn" data-form-mode="f6_2">
+                    <strong>↩️ 6.2 กลับจากรับประทานอาหาร</strong>
                   </button>
                 </div>
               </div>
 
               <div class="topic-group">
-                <div class="topic-title">3. กดสถานะการเดินทาง</div>
-                <div class="status-3-grid" id="formDirGroup">
-                  <button type="button" class="status-btn go active" data-form-dir="go">
-                    <span>🟢 เดินทางไป</span>
+                <div class="topic-title">🚶 แถวเข้าร่วมกิจกรรม / กลับจากกิจกรรม (6.3 – 6.4)</div>
+                <div class="tap-grid" style="margin-bottom:8px">
+                  <button type="button" class="tap-btn" data-form-mode="f6_3">
+                    <strong>🟢 6.3 แถวเข้าร่วมกิจกรรม</strong>
                   </button>
-                  <button type="button" class="status-btn clean" data-form-dir="arrive">
-                    <span>📍 ถึงที่หมาย</span>
-                  </button>
-                  <button type="button" class="status-btn back" data-form-dir="back">
-                    <span>🔵 กลับกองร้อย</span>
+                  <button type="button" class="tap-btn" data-form-mode="f6_4">
+                    <strong>🔵 6.4 กลับจากกิจกรรม</strong>
                   </button>
                 </div>
-                <textarea id="formExtraNote" rows="1" placeholder="หมายเหตุ (เช่น จำหน่าย 1 นาย)" style="margin-top:6px;min-height:36px;font-size:13.5px !important"></textarea>
+
+                <div id="formActivityBox" hidden>
+                  <small style="font-weight:700;display:block;margin-bottom:6px">เลือกสำนวนกิจกรรมต้นฉบับ:</small>
+                  <div class="tap-grid" id="formPresetGroup">
+                    <button type="button" class="tap-btn active" data-form-preset="rehab_train">
+                      <strong>🏛️ อบรมฟื้นฟูสมรรถภาพฯ</strong>
+                    </button>
+                    <button type="button" class="tap-btn" data-form-preset="general_train">
+                      <strong>🏛️ แถวเข้ารับการอบรม</strong>
+                    </button>
+                    <button type="button" class="tap-btn" data-form-preset="parade_rehearse">
+                      <strong>🪖 ซักซ้อมสวนสนาม</strong>
+                    </button>
+                    <button type="button" class="tap-btn" data-form-preset="puntu_shop">
+                      <strong>🛒 ร้านค้าสวัสดิการ</strong>
+                    </button>
+                    <button type="button" class="tap-btn" data-form-preset="flag_line">
+                      <strong>🚩 แถวรับธง</strong>
+                    </button>
+                    <button type="button" class="tap-btn" data-form-preset="fire_class">
+                      <strong>🚒 เรียนดับไฟใหญ่</strong>
+                    </button>
+                    <button type="button" class="tap-btn" data-form-preset="pr_select" style="grid-column:1 / -1">
+                      <strong>📢 ประชาสัมพันธ์และคัดเลือกหน่วย</strong>
+                    </button>
+                  </div>
+                  <input id="formCustomAct" placeholder="หรือพิมพ์สำนวนกิจกรรมอื่น ๆ..." style="margin-top:8px;min-height:40px">
+                </div>
+                <div id="formDirGroup" hidden></div>
               </div>
+
+              <details class="cfg-acc" style="margin-top:8px">
+                <summary style="font-size:13px;padding:10px 12px">🔒 รายละเอียดกำลังพล สถานที่ และการเดินทาง (เฉพาะรายงานภายในที่ได้รับอนุญาต)</summary>
+                <div class="cfg-acc-body">
+                  <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+                    <input type="checkbox" id="formIncludeInternal" style="width:18px;height:18px;min-height:auto">
+                    <span>แนบจำนวนกำลังพลและสถานที่ในข้อความรายงานนี้</span>
+                  </label>
+                  <div class="chip-bar" style="align-items:center">
+                    <input id="formCountInput" type="number" inputmode="numeric" value="100" placeholder="ยอด" style="width:74px;min-height:34px;padding:3px 6px;font-weight:700;text-align:center;border:2px solid var(--blue)">
+                    <span id="formCountChips" style="display:contents"></span>
+                  </div>
+                  <textarea id="formExtraNote" rows="1" placeholder="รายละเอียดสถานที่ / การเดินทางเพิ่มเติม (ถ้าได้รับอนุญาต)" style="min-height:36px;font-size:13.5px !important"></textarea>
+                </div>
+              </details>
             </div>
 
-            <!-- หมวด 8: 📚 การฝึก & เรียนวิชา (แยก 2 แท็บย่อย + พับโซนเรียนตามชั่วโมงเพื่อไม่ให้รก!) -->
+            <!-- หมวด 7: 📚 การเรียนและการฝึก (7.1 – 7.4 ตามแม่แบบต้นฉบับ) -->
             <div id="panel-study" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> 📚 การฝึก & เรียนวิชา</span>
+                <span class="step-badge"><span class="step-num">2</span> 📚 การเรียนและการฝึก</span>
               </div>
 
               <div class="sub-tabs" id="studySubTabs">
-                <button type="button" class="sub-tab-btn active" data-study-tab="field">🪖 ชุดฝึก / ท่าทหารราบ</button>
-                <button type="button" class="sub-tab-btn" data-study-tab="other">🎺 พลแตร / กีฬา / เรียน</button>
+                <button type="button" class="sub-tab-btn active" data-study-tab="main">📚 7.1 เรียนวิชา (หลัก)</button>
+                <button type="button" class="sub-tab-btn" data-study-tab="pt_song">💪 7.2–7.3 ร่างกาย/เพลง</button>
+                <button type="button" class="sub-tab-btn" data-study-tab="other">🪖 7.4 ฝึกและกิจกรรมอื่น</button>
+              </div>
+
+              <!-- 7.1 รูปแบบหลักที่ผู้ใช้งานกำหนดเพิ่มเติม -->
+              <div id="studyPaneMain" class="topic-group green-bar">
+                <div class="topic-title">📚 7.1 นักเรียน (จำนวน) นาย • เรียนวิชา... • เดินทางจากกองร้อยถึง...</div>
+                <div id="studyClassBox">
+                  <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center">
+                    <input id="studyCount" type="number" inputmode="numeric" value="100" placeholder="ยอด" style="width:80px;min-height:42px;text-align:center;font-weight:700;border:2px solid var(--blue)">
+                    <input id="studySubject" value="การตีกรรเชียง" style="flex:1;min-height:42px" placeholder="ชื่อวิชา เช่น การตีกรรเชียง">
+                  </div>
+                  <div class="chip-scroll" style="margin-bottom:8px">
+                    <button type="button" class="chip" data-study-subj="การตีกรรเชียง">การตีกรรเชียง</button>
+                    <button type="button" class="chip" data-study-subj="เครื่องมือดับไฟใหญ่">ดับไฟใหญ่</button>
+                    <button type="button" class="chip" data-study-subj="บุคคลท่ามือเปล่า">ท่ามือเปล่า</button>
+                    <button type="button" class="chip" data-study-subj="บุคคลท่าอาวุธ">ท่าอาวุธ</button>
+                    <button type="button" class="chip" data-study-subj="หมู่แถวชิด">หมู่แถวชิด</button>
+                    <button type="button" class="chip" data-study-subj="การเรียนภาคเช้า">เรียนภาคเช้า</button>
+                    <button type="button" class="chip" data-study-subj="การเรียนภาคบ่าย">เรียนภาคบ่าย</button>
+                  </div>
+
+                  <input id="studyDest" value="โรงฝึกกรรเชียง" placeholder="สถานที่ปลายทาง เช่น โรงฝึกกรรเชียง (เว้นว่างถ้าไม่ระบุ)" style="min-height:42px;margin-bottom:6px">
+                  <div class="chip-scroll" style="margin-bottom:8px">
+                    <button type="button" class="chip" data-study-dest="โรงฝึกกรรเชียง">โรงฝึกกรรเชียง</button>
+                    <button type="button" class="chip" data-study-dest="ลาน ปคส.">ลาน ปคส.</button>
+                    <button type="button" class="chip" data-study-dest="อาคารฝึกอบรมรวม">อาคารฝึกอบรมรวม</button>
+                    <button type="button" class="chip" data-study-dest="ลานสวนสนาม">ลานสวนสนาม</button>
+                    <button type="button" class="chip" data-study-dest="หน้ากองร้อย">หน้ากองร้อย</button>
+                    <button type="button" class="chip" data-study-dest="">ไม่ระบุการเดินทาง</button>
+                  </div>
+
+                  <div class="tap-grid-4">
+                    <button type="button" class="tap-btn center active" data-study-hr="" style="min-height:38px;padding:6px">ไม่ระบุ ชม.</button>
+                    <button type="button" class="tap-btn center" data-study-hr="ชั่วโมงที่ 1" style="min-height:38px;padding:6px">ชม. 1</button>
+                    <button type="button" class="tap-btn center" data-study-hr="ชั่วโมงที่ 2" style="min-height:38px;padding:6px">ชม. 2</button>
+                    <button type="button" class="tap-btn center" data-study-hr="ชั่วโมงที่ 3" style="min-height:38px;padding:6px">ชม. 3</button>
+                  </div>
+                  <input id="studyHour" value="" hidden>
+                  <button type="button" id="toggleStudyClassBtn" hidden><span id="studyClassArrow"></span></button>
+                </div>
               </div>
 
               <div id="studyQuickGrid">
-                <div id="studyPaneField" class="topic-group">
-                  <div class="tap-grid">
-                    <button type="button" class="tap-btn" id="study3Set1Btn" data-study-quick="__3SET_1__">
-                      <strong>🔄 3 ชุดฝึก (รอบ 1)</strong>
+                <!-- 7.2 ทดสอบร่างกาย & 7.3 การร้องเพลง -->
+                <div id="studyPanePtSong" class="topic-group" hidden>
+                  <div class="topic-title">💪 7.2 การทดสอบร่างกาย</div>
+                  <div class="tap-grid-3" style="margin-bottom:12px">
+                    <button type="button" class="tap-btn center" data-study-quick="ทดสอบร่างกายครั้งที่ 1">
+                      <strong>💪 ครั้งที่ 1</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="study3Set2Btn" data-study-quick="__3SET_2__">
-                      <strong>🔄 3 ชุดฝึก (สลับรอบ 2)</strong>
+                    <button type="button" class="tap-btn center" data-study-quick="ทดสอบร่างกายครั้งที่ 2">
+                      <strong>💪 ครั้งที่ 2</strong>
+                    </button>
+                    <button type="button" class="tap-btn center" data-study-quick="ทดสอบร่างกายครั้งที่ 3">
+                      <strong>💪 ครั้งที่ 3</strong>
                     </button>
                   </div>
-                  <div class="tap-grid-3" style="margin:6px 0">
-                    <button type="button" class="tap-btn center" data-study-quick="__3SET_P1__"><strong>1️⃣ หมวดฝึก 1</strong></button>
-                    <button type="button" class="tap-btn center" data-study-quick="__3SET_P2__"><strong>2️⃣ หมวดฝึก 2</strong></button>
-                    <button type="button" class="tap-btn center" data-study-quick="__3SET_P3__"><strong>3️⃣ หมวดฝึก 3</strong></button>
+                  <div style="display:flex;gap:6px;align-items:center;margin-bottom:14px">
+                    <span style="font-size:13px;font-weight:700;white-space:nowrap">ระบุครั้งที่เอง:</span>
+                    <input id="studyTestRoundIn" type="number" inputmode="numeric" min="1" placeholder="เช่น 4" style="width:90px;min-height:38px;text-align:center;font-weight:700">
                   </div>
+
+                  <div class="topic-title">🎵 7.3 การร้องเพลง</div>
                   <div class="tap-grid">
+                    <button type="button" class="tap-btn" data-study-quick="ฝึกร้องเพลงทหารเรือ">
+                      <strong>🎵 ฝึกร้องเพลงทหารเรือ</strong>
+                    </button>
+                    <button type="button" class="tap-btn" data-study-quick="__UNIT_SONG__">
+                      <strong>🎵 ซ้อมร้องเพลง/กล่าวคำปฏิญาณ</strong>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 7.4 การเรียนและกิจกรรมอื่น ๆ -->
+                <div id="studyPaneOther" class="topic-group" hidden>
+                  <div class="topic-title">🪖 7.4 การฝึก อบรม ทดสอบ พลแตร พลธง</div>
+                  <div class="tap-grid">
+                    <button type="button" class="tap-btn" data-study-quick="การเรียนภาคเช้า">
+                      <strong>🌅 การเรียนภาคเช้า</strong>
+                    </button>
+                    <button type="button" class="tap-btn" data-study-quick="การเรียนภาคบ่าย">
+                      <strong>☀️ การเรียนภาคบ่าย</strong>
+                    </button>
+                    <button type="button" class="tap-btn" data-study-quick="เข้ารับการอบรมตามหลักสูตร">
+                      <strong>🏛️ การอบรม</strong>
+                    </button>
+                    <button type="button" class="tap-btn" data-study-quick="ทำการทดสอบตามหลักสูตร">
+                      <strong>📝 การทดสอบ</strong>
+                    </button>
                     <button type="button" class="tap-btn" data-study-quick="ฝึกบุคคลท่ามือเปล่า หน้ากองร้อย">
-                      <strong>✊ ฝึกท่ามือเปล่า</strong>
+                      <strong>✊ การฝึกตามหลักสูตร (มือเปล่า)</strong>
                     </button>
                     <button type="button" class="tap-btn" data-study-quick="ฝึกบุคคลท่าอาวุธหน้ากองร้อย">
-                      <strong>🔫 ฝึกท่าอาวุธ</strong>
+                      <strong>🔫 การฝึกตามหลักสูตร (ท่าอาวุธ)</strong>
                     </button>
                     <button type="button" class="tap-btn" data-study-quick="ฝึกหมู่แถวชิด หน้ากองร้อย">
                       <strong>👥 ฝึกหมู่แถวชิด</strong>
                     </button>
-                    <button type="button" class="tap-btn" data-study-quick="ทบทวนการซักซ้อมตรวจสอบทหารราบ บุคคลท่าอาวุธ หน้ากองร้อย">
-                      <strong>🪖 ซ้อมตรวจทหารราบ</strong>
+                    <button type="button" class="tap-btn" data-study-quick="ทบทวนการซักซ้อมตรวจสอบทหารราบ">
+                      <strong>🔄 การฝึกทบทวน</strong>
                     </button>
-                    <button type="button" class="tap-btn" data-study-quick="ซักซ้อมสวนสนามหน้ากองร้อย">
-                      <strong>🪖 ซ้อมสวนสนาม</strong>
-                    </button>
-                    <button type="button" class="tap-btn" data-study-quick="ซ้อมท่าติดดาบสวนสนาม หน้ากองร้อย">
-                      <strong>🗡️ ซ้อมท่าติดดาบ</strong>
-                    </button>
-                  </div>
-                </div>
-
-                <div id="studyPaneOther" class="topic-group" hidden>
-                  <div class="tap-grid">
                     <button type="button" class="tap-btn" data-study-quick="ฝึกพลแตร">
-                      <strong>🎺 ฝึกพลแตร</strong>
+                      <strong>🎺 พลแตร</strong>
                     </button>
-                    <button type="button" class="tap-btn" data-study-quick="ฝึกพลธง ที่สนามตะกร้อ">
-                      <strong>🚩 ฝึกพลธง</strong>
-                    </button>
-                    <button type="button" class="tap-btn" data-study-quick="คัดแยกนักเรียนพลฯ สนใจเข้าร่วมประชาสัมพันธ์หน่วยงาน และคัดเลือกทหารกองประจำการ (ฐท.กท.)">
-                      <strong>📢 คัดแยกเลือกหน่วย</strong>
-                    </button>
-                    <button type="button" class="tap-btn" data-study-quick="__UNIT_SONG__">
-                      <strong>🎵 ซ้อมร้องเพลง/ปฏิญาณ</strong>
-                    </button>
-                    <button type="button" class="tap-btn" data-study-quick="ออกกำลังกาย PT">
-                      <strong>💪 ออกกำลังกาย PT</strong>
-                    </button>
-                    <button type="button" class="tap-btn" data-study-quick="วิ่งและออกกำลังกายหน้ากองร้อย">
-                      <strong>🏃 วิ่งหน้ากองร้อย</strong>
-                    </button>
-                    <button type="button" class="tap-btn" data-study-quick="ออกกำลังกายเล่นกีฬาพักผ่อนตามอัธยาศัย" style="grid-column:1 / -1">
-                      <strong>⚽ กีฬาตามอัธยาศัย</strong>
+                    <button type="button" class="tap-btn" data-study-quick="ฝึกพลธง">
+                      <strong>🚩 พลธง</strong>
                     </button>
                   </div>
-                </div>
-              </div>
 
-              <div class="topic-group">
-                <button type="button" id="toggleStudyClassBtn" class="collapse-toggle-btn">
-                  <span>📚 เรียนวิชาตามชั่วโมง (ชม. 1–3)</span>
-                  <span id="studyClassArrow">▾</span>
-                </button>
-                <div id="studyClassBox" style="margin-top:8px" hidden>
-                  <div style="display:flex;gap:6px;margin-bottom:6px">
-                    <input id="studyCount" type="number" inputmode="numeric" value="75" placeholder="ยอด" style="width:76px;min-height:42px;text-align:center;font-weight:700">
-                    <input id="studySubject" value="เรียนบุคคลท่าอาวุธ" style="flex:1;min-height:42px" placeholder="ชื่อวิชา">
-                  </div>
-                  <div class="chip-scroll" style="margin-bottom:6px">
-                    <button type="button" class="chip" data-study-subj="เรียนบุคคลท่าอาวุธ">ท่าอาวุธ</button>
-                    <button type="button" class="chip" data-study-subj="แถวเรียนวิชาเครื่องมือดับไฟใหญ่">ดับไฟใหญ่</button>
-                    <button type="button" class="chip" data-study-subj="อบรมฟื้นฟูสมรรถภาพผู้เคยใช้ยาเสพติด">อบรมฟื้นฟูฯ</button>
-                  </div>
-                  <div class="tap-grid-4">
-                    <button type="button" class="tap-btn center" data-study-hr="ชั่วโมงที่ 1">ชม. 1</button>
-                    <button type="button" class="tap-btn center" data-study-hr="ชั่วโมงที่ 2">ชม. 2</button>
-                    <button type="button" class="tap-btn center" data-study-hr="ชั่วโมงที่ 3">ชม. 3</button>
-                    <button type="button" class="tap-btn center active" data-study-hr="">ไม่ระบุ</button>
-                  </div>
-                  <input id="studyHour" value="" hidden>
+                  <details class="cfg-acc" style="margin-top:10px">
+                    <summary style="font-size:13px;padding:10px 12px">🔒 แบ่งชุดฝึกภายใน (เฉพาะรายงานภายในที่ได้รับอนุญาต)</summary>
+                    <div class="cfg-acc-body" id="studyPaneField">
+                      <div class="tap-grid">
+                        <button type="button" class="tap-btn" id="study3Set1Btn" data-study-quick="__3SET_1__">
+                          <strong>🔄 3 ชุดฝึก (รอบ 1)</strong>
+                        </button>
+                        <button type="button" class="tap-btn" id="study3Set2Btn" data-study-quick="__3SET_2__">
+                          <strong>🔄 3 ชุดฝึก (สลับรอบ 2)</strong>
+                        </button>
+                      </div>
+                      <div class="tap-grid-3">
+                        <button type="button" class="tap-btn center" data-study-quick="__3SET_P1__"><strong>1️⃣ หมวด 1</strong></button>
+                        <button type="button" class="tap-btn center" data-study-quick="__3SET_P2__"><strong>2️⃣ หมวด 2</strong></button>
+                        <button type="button" class="tap-btn center" data-study-quick="__3SET_P3__"><strong>3️⃣ หมวด 3</strong></button>
+                      </div>
+                    </div>
+                  </details>
                 </div>
               </div>
             </div>
 
-            <!-- หมวด 9: 🔫 คลังอาวุธ -->
+            <!-- หมวด 8: 🔒 คลังอาวุธ (6 หมวดต้นฉบับ + แยกข้อมูลจำนวนอาวุธไว้เฉพาะรายงานภายใน) -->
             <div id="panel-gun" class="card" hidden>
               <div class="cat-header">
                 <span class="step-badge"><span class="step-num">2</span> 🔒 คลังอาวุธ</span>
               </div>
 
               <div class="topic-group">
-                <div class="topic-title">🔓 1. ขั้นตอนเปิด - เช็คยอด - ปิดล็อกคลัง</div>
+                <div class="topic-title">🔓 หมวดรายงานมาตรฐาน (ตามต้นฉบับ)</div>
                 <div class="tap-grid" id="gunStepGroup">
-                  <button type="button" class="tap-btn" data-gun-mode="pre_open"><strong>🚪 ก่อนเปิดคลังอาวุธ</strong></button>
+                  <button type="button" class="tap-btn active" data-gun-mode="pre_open"><strong>🚪 ก่อนเปิดคลังอาวุธ</strong></button>
                   <button type="button" class="tap-btn" data-gun-mode="open"><strong>🔓 เปิดคลังอาวุธ</strong></button>
-                  <button type="button" class="tap-btn" data-gun-mode="check_188"><strong id="gunCheckBtnLabel">✅ เช็คปืน 188 กระบอก</strong></button>
-                  <button type="button" class="tap-btn" data-gun-mode="lock_inner"><strong>🔐 ปิดล็อกคลังชั้นใน</strong></button>
-                  <button type="button" class="tap-btn" data-gun-mode="lock_full"><strong>🔒 ปิดล็อกคลังอาวุธ</strong></button>
-                  <button type="button" class="tap-btn" data-gun-mode="bayonet"><strong>🗡️ เบิกดาบปลายปืน</strong></button>
-                  <button type="button" class="tap-btn" data-gun-mode="oil" style="grid-column:1 / -1"><strong>🛢️ เบิกน้ำมันหล่อลื่น</strong></button>
+                  <button type="button" class="tap-btn" data-gun-mode="inspect_std"><strong>🔍 ตรวจสอบคลังอาวุธ</strong></button>
+                  <button type="button" class="tap-btn" data-gun-mode="withdraw_std"><strong>📦 เบิกอุปกรณ์</strong></button>
+                  <button type="button" class="tap-btn" data-gun-mode="return_std"><strong>↩️ คืนอุปกรณ์</strong></button>
+                  <button type="button" class="tap-btn" data-gun-mode="close_std"><strong>🔒 ปิดคลังอาวุธ</strong></button>
                 </div>
               </div>
 
-              <div class="topic-group green-bar">
-                <div class="topic-title">🔫 2. เบิก / คืนอาวุธปืน (คำนวณยอดอัตโนมัติ)</div>
-                <div class="tap-grid" style="margin-bottom:8px">
-                  <button type="button" class="tap-btn center active" data-gun-mode="withdraw">
-                    <strong>🟢 เบิกอาวุธปืนออกฝึก</strong>
-                  </button>
-                  <button type="button" class="tap-btn center" data-gun-mode="return">
-                    <strong id="gunReturnBtnLabel">🔵 คืนปืน (ครบ 188)</strong>
-                  </button>
+              <details class="cfg-acc">
+                <summary style="font-size:13px;padding:10px 12px">🔒 แม่แบบจำนวนอาวุธและขั้นตอนรักษาความปลอดภัย (เฉพาะช่องทางภายในที่ได้รับอนุญาต)</summary>
+                <div class="cfg-acc-body">
+                  <div class="tap-grid">
+                    <button type="button" class="tap-btn" data-gun-mode="check_188"><strong id="gunCheckBtnLabel">✅ เช็คปืน 188 กระบอก</strong></button>
+                    <button type="button" class="tap-btn" data-gun-mode="lock_inner"><strong>🔐 ปิดล็อกคลังชั้นใน</strong></button>
+                    <button type="button" class="tap-btn" data-gun-mode="bayonet"><strong>🗡️ เบิกดาบปลายปืน</strong></button>
+                    <button type="button" class="tap-btn" data-gun-mode="oil"><strong>🛢️ เบิกน้ำมันหล่อลื่น</strong></button>
+                    <button type="button" class="tap-btn center" data-gun-mode="withdraw"><strong>🟢 เบิกปืน (ระบุยอด)</strong></button>
+                    <button type="button" class="tap-btn center" data-gun-mode="return"><strong id="gunReturnBtnLabel">🔵 คืนปืน (ครบ 188)</strong></button>
+                  </div>
+
+                  <div class="grid-3">
+                    <div>
+                      <small>ปืนคงคลัง</small>
+                      <input id="gunTotal" type="number" inputmode="numeric" value="188" style="font-weight:700">
+                    </div>
+                    <div>
+                      <small style="color:var(--blue);font-weight:700">👉 จำนวนเบิก/คืน</small>
+                      <input id="gunUsed" type="number" inputmode="numeric" value="75" style="font-weight:700;border:2px solid var(--blue);background:var(--blue-soft)">
+                    </div>
+                    <div>
+                      <small>คงเหลือในคลัง</small>
+                      <input id="gunRemain" type="number" readonly value="113" style="font-weight:700;background:var(--green-soft);color:var(--green-dark)">
+                    </div>
+                  </div>
+
+                  <div class="chip-scroll" id="gunQuickChips"></div>
+
+                  <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;min-height:34px">
+                    <input type="checkbox" id="gunWithBayonet" style="width:18px;height:18px;min-height:auto">
+                    <span>แนบ "เข็มขัดสนามกับดาบปลายปืน X ชุด"</span>
+                  </label>
                 </div>
-
-                <div class="grid-3" style="margin-bottom:8px">
-                  <div>
-                    <small>ปืนคงคลัง</small>
-                    <input id="gunTotal" type="number" inputmode="numeric" value="188" style="font-weight:700">
-                  </div>
-                  <div>
-                    <small style="color:var(--blue);font-weight:700">👉 จำนวนเบิก/คืน</small>
-                    <input id="gunUsed" type="number" inputmode="numeric" value="75" style="font-weight:700;border:2px solid var(--blue);background:var(--blue-soft)">
-                  </div>
-                  <div>
-                    <small>คงเหลือในคลัง</small>
-                    <input id="gunRemain" type="number" readonly value="113" style="font-weight:700;background:var(--green-soft);color:var(--green-dark)">
-                  </div>
-                </div>
-
-                <div class="chip-scroll" id="gunQuickChips" style="margin-bottom:8px"></div>
-
-                <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;min-height:36px">
-                  <input type="checkbox" id="gunWithBayonet" style="width:20px;height:20px;min-height:auto">
-                  <span>แนบ "เข็มขัดสนามกับดาบปลายปืน X ชุด"</span>
-                </label>
-              </div>
+              </details>
             </div>
 
-            <!-- หมวด 10: 📦 รายงานพัสดุ -->
+            <!-- หมวด 9: 📦 พัสดุ (ครบทั้ง 9.1 – 9.8 ตามแม่แบบต้นฉบับ) -->
             <div id="panel-parcel" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> 📦 รายงานพัสดุ</span>
+                <span class="step-badge"><span class="step-num">2</span> 📦 พัสดุ</span>
               </div>
 
               <div class="topic-group">
-                <div class="topic-title">เลือกรูปแบบการรายงานพัสดุ</div>
+                <div class="topic-title">เลือกรูปแบบรายงานพัสดุ (9.1 – 9.8)</div>
                 <div class="tap-grid" style="margin-bottom:10px" id="parcelSubGroup">
-                  <button type="button" class="tap-btn center active" data-parcel-mode="count">
-                    <strong>📦 1. รับพัสดุ (ยอดรวม)</strong>
+                  <button type="button" class="tap-btn active" data-parcel-mode="p9_1">
+                    <strong>📦 9.1 รับพัสดุ</strong>
                   </button>
-                  <button type="button" class="tap-btn center" data-parcel-mode="detail">
-                    <strong>📝 2. แจกพัสดุ (รายคน)</strong>
+                  <button type="button" class="tap-btn" data-parcel-mode="p9_2">
+                    <strong>🚚 9.2 พัสดุมาส่ง</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-parcel-mode="p9_3">
+                    <strong>✅ 9.3 รับพัสดุครบ</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-parcel-mode="p9_4">
+                    <strong>✅ 9.4 รับพัสดุเรียบร้อย</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-parcel-mode="p9_5">
+                    <strong>⚠️ 9.5 รับพัสดุไม่ครบ</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-parcel-mode="p9_6">
+                    <strong>📋 9.6 รายการพัสดุ</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-parcel-mode="p9_7">
+                    <strong>⏳ 9.7 รับพัสดุคงค้าง</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-parcel-mode="p9_8">
+                    <strong>📅 9.8 รับพัสดุย้อนหลัง</strong>
                   </button>
                 </div>
 
                 <div class="row" style="background:var(--bg);padding:8px 12px;border-radius:11px;border:1px solid var(--line)">
-                  <span style="font-weight:700">จำนวนพัสดุทั้งหมด (ชิ้น):</span>
+                  <span id="parcelCountLabel" style="font-weight:700">จำนวนพัสดุ (ชิ้น):</span>
                   <div style="display:flex;align-items:center;gap:6px">
                     <button type="button" id="parcelMinus" class="btn-sm" style="width:42px;min-height:42px;font-size:19px">−</button>
                     <input id="parcelCount" type="number" inputmode="numeric" value="19" style="width:76px;text-align:center;font-weight:700">
@@ -2189,6 +2299,40 @@
                 </div>
               </div>
 
+              <!-- เฉพาะ 9.5 รับพัสดุไม่ครบ -->
+              <div id="parcelIncompleteBox" class="topic-group amber-bar" hidden>
+                <div class="topic-title">⚠️ 9.5 จำนวนที่รับจริง & เหตุผลที่ยังไม่ได้รับ</div>
+                <div class="row" style="margin-bottom:8px">
+                  <span style="font-weight:700;font-size:13.5px">จำนวนที่รับแล้ว (ชิ้น):</span>
+                  <input id="parcelReceivedCount" type="number" inputmode="numeric" value="18" style="width:86px;text-align:center;font-weight:700;border:2px solid var(--blue)">
+                </div>
+                <small style="font-weight:700;display:block;margin-bottom:4px">หมายเลขที่ยังไม่ได้รับ (หมายเลข - เหตุผล):</small>
+                <div class="chip-bar" style="margin-bottom:6px">
+                  <button type="button" class="chip" data-pmiss-reason="ไปพบแพทย์">ไปพบแพทย์</button>
+                  <button type="button" class="chip" data-pmiss-reason="อยู่ระหว่างการลา">อยู่ระหว่างการลา</button>
+                  <button type="button" class="chip" data-pmiss-reason="ไปปฏิบัติหน้าที่นอกหน่วย">ปฏิบัติหน้าที่นอกหน่วย</button>
+                </div>
+                <textarea id="parcelMissingLines" rows="2" placeholder="เช่น 105 - ไปพบแพทย์"></textarea>
+              </div>
+
+              <!-- เฉพาะ 9.8 รับพัสดุย้อนหลัง -->
+              <div id="parcelLateBox" class="topic-group amber-bar" hidden>
+                <div class="topic-title">📅 9.8 รายละเอียดรับพัสดุย้อนหลัง</div>
+                <div class="grid-2" style="margin-bottom:8px">
+                  <div>
+                    <small style="font-weight:700">นักเรียนหมายเลข:</small>
+                    <input id="parcelLateNum" type="tel" inputmode="numeric" maxlength="3" placeholder="001" style="min-height:40px;font-weight:700;text-align:center;border:2px solid var(--blue)">
+                  </div>
+                  <div>
+                    <small style="font-weight:700">พัสดุส่งมาวันที่:</small>
+                    <input id="parcelLateDate" placeholder="เช่น 28 พ.ย. 69" style="min-height:40px;font-weight:700;text-align:center">
+                  </div>
+                </div>
+                <small style="font-weight:700;display:block;margin-bottom:4px">รายการสิ่งของ (บรรทัดละรายการ):</small>
+                <textarea id="parcelLateItems" rows="2" placeholder="เช่น ขนมและของใช้ส่วนตัว"></textarea>
+              </div>
+
+              <!-- รายการพัสดุรายคน (ใช้ใน 9.3, 9.4, 9.5, 9.6, 9.7) -->
               <div id="parcelDetailBox" class="topic-group green-bar" hidden>
                 <div class="topic-title">📝 เพิ่มรายการสิ่งของรายหมายเลข</div>
                 <div style="display:flex;gap:6px;margin-bottom:8px">
@@ -2231,7 +2375,7 @@
                 </div>
 
                 <div class="row" style="margin-bottom:6px">
-                  <small>รายการพัสดุแต่ละคน:</small>
+                  <small>รายการพัสดุที่รับแล้ว:</small>
                   <div style="display:flex;gap:6px">
                     <button type="button" id="sampleParcelBtn" class="btn-sm">ใส่ตัวอย่าง</button>
                     <button type="button" id="clearParcelBtn" class="btn-sm">ล้าง</button>
@@ -2241,183 +2385,334 @@
               </div>
             </div>
 
-            <!-- หมวด 10: 🏥 มว.แพทย์และโรงพยาบาล (กดปุ่มแทน Dropdown 100%) -->
+            <!-- หมวด 10: 🏥 การแพทย์ (10.1 – 10.4 + จำกัดสิทธิ์ข้อมูลส่วนบุคคลและอาการ) -->
             <div id="panel-med" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> มว.แพทย์และโรงพยาบาล</span>
+                <span class="step-badge"><span class="step-num">2</span> 🏥 การแพทย์</span>
               </div>
               <div class="topic-group red-bar">
-                <div class="topic-title">ขั้นย่อย 2.1: กดเลือกประเภทรายงาน (ไม่ต้องเปิด Dropdown)</div>
+                <div class="topic-title">เลือกรูปแบบข้อความตามต้นฉบับ (10.1 – 10.4)</div>
                 <div class="tap-grid" data-select-target="medType">
-                  <button type="button" class="tap-btn active" data-opt-val="ไป มว.แพทย์">
-                    <strong>🏥 ไป มว.แพทย์</strong>
+                  <button type="button" class="tap-btn active" data-opt-val="เดินทางไปหมวดแพทย์">
+                    <strong>🏥 เดินทางไปหมวดแพทย์</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-opt-val="เดินทางไป มว.แพทย์">
+                    <strong>🏥 เดินทางไป มว.แพทย์</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-opt-val="ไปตรวจอาการที่ มว.แพทย์">
+                    <strong>🩺 ไปตรวจอาการที่ มว.แพทย์</strong>
                   </button>
                   <button type="button" class="tap-btn" data-opt-val="กลับจาก มว.แพทย์">
                     <strong>↩️ กลับจาก มว.แพทย์</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="ไปโรงพยาบาล">
-                    <strong>🚑 ไปโรงพยาบาล</strong>
+                  <button type="button" class="tap-btn" data-opt-val="เดินทางกลับจาก มว.แพทย์">
+                    <strong>↩️ เดินทางกลับจาก มว.แพทย์</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="กลับจากโรงพยาบาล">
-                    <strong>↩️ กลับจากโรงพยาบาล</strong>
+                  <button type="button" class="tap-btn" data-opt-val="นักเรียนที่ได้รับยาจาก มว.แพทย์">
+                    <strong>💊 นร.ที่ได้รับยาจาก มว.แพทย์</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-opt-val="กลับมาจากกักตัวที่โรงพยาบาล" style="grid-column:1 / -1">
+                    <strong>🚑 กลับมาจากกักตัวที่โรงพยาบาล</strong>
                   </button>
                 </div>
                 <select id="medType" hidden>
-                  <option>ไป มว.แพทย์</option>
+                  <option>เดินทางไปหมวดแพทย์</option>
+                  <option>เดินทางไป มว.แพทย์</option>
+                  <option>ไปตรวจอาการที่ มว.แพทย์</option>
                   <option>กลับจาก มว.แพทย์</option>
-                  <option>ไปโรงพยาบาล</option>
-                  <option>กลับจากโรงพยาบาล</option>
+                  <option>เดินทางกลับจาก มว.แพทย์</option>
+                  <option>นักเรียนที่ได้รับยาจาก มว.แพทย์</option>
+                  <option>กลับมาจากกักตัวที่โรงพยาบาล</option>
                 </select>
               </div>
               <div class="num-slot"></div>
-              <div class="topic-group" style="margin-top:12px">
-                <div class="topic-title">📝 หมายเหตุทั่วไป (ไม่ระบุอาการหรือข้อมูลการรักษา)</div>
-                <div class="chip-bar" style="margin-bottom:8px">
-                  <button type="button" class="chip" data-note-target="medNote" data-note-text="เดินทางไปพบแพทย์ตามนัด">พบแพทย์ตามนัด</button>
-                  <button type="button" class="chip" data-note-target="medNote" data-note-text="รับยาและเดินทางกลับกองร้อยเรียบร้อย">รับยากลับกองร้อย</button>
-                  <button type="button" class="chip" data-note-target="medNote" data-note-text="มีเจ้าหน้าที่ควบคุมดูแลเรียบร้อย">มี จนท. ควบคุม</button>
-                </div>
-                <textarea id="medNote" rows="2" maxlength="2000" placeholder="แตะปุ่มข้อความด่วนด้านบน หรือพิมพ์รายละเอียดเพิ่มเติม..."></textarea>
-                <small style="color:var(--muted);display:block;margin-top:4px">* หมายเลขบันทึกภายใน ไม่รวมในข้อความแชร์ เพื่อคุ้มครองข้อมูลส่วนบุคคล</small>
+              <div class="topic-group" style="margin-top:10px">
+                <div class="topic-title">📝 หมายเหตุทั่วไป (ไม่ระบุหมายเลข อาการ หรือยาที่ได้รับในข้อความแชร์)</div>
+                <textarea id="medNote" rows="2" maxlength="2000" placeholder="เว้นว่างเพื่อใช้สำนวนต้นฉบับ (ข้อมูลหมายเลข อาการ และยา จำกัดเฉพาะรายงานภายใน)"></textarea>
+                <small style="color:var(--muted);display:block;margin-top:4px">* หมายเลขบุคคลบันทึกเฉพาะในฐานข้อมูลภายใน ไม่แสดงในข้อความแชร์กลุ่ม</small>
               </div>
             </div>
 
-            <!-- หมวด 11: 📅 การลา (กดปุ่มแทน Dropdown 100%) -->
+            <!-- หมวด 11: 📅 การลา (11.1 – 11.2 + จำกัดข้อมูลรายบุคคลและกำหนดกลับไว้ภายใน) -->
             <div id="panel-leave" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> การลา</span>
+                <span class="step-badge"><span class="step-num">2</span> 📅 การลา</span>
               </div>
               <div class="topic-group amber-bar">
-                <div class="topic-title">ขั้นย่อย 2.1: กดเลือกสถานะการลา</div>
-                <div class="tap-grid" data-select-target="leaveType">
+                <div class="topic-title">1. เลือกสถานะการลา (11.1 – 11.2)</div>
+                <div class="tap-grid" data-select-target="leaveType" style="margin-bottom:10px">
                   <button type="button" class="tap-btn center active" data-opt-val="เริ่มลา">
-                    <strong>📅 เริ่มลา</strong>
+                    <strong>📅 11.1 แจ้งการลา</strong>
                   </button>
                   <button type="button" class="tap-btn center" data-opt-val="กลับจากลา">
-                    <strong>↩️ กลับจากลา</strong>
+                    <strong>↩️ 11.2 กลับจากลา</strong>
                   </button>
                 </div>
                 <select id="leaveType" hidden>
                   <option>เริ่มลา</option>
                   <option>กลับจากลา</option>
                 </select>
-                <div id="leaveDueWrap" style="margin-top:10px">
-                  <label style="font-size:13.5px;font-weight:700;display:block;margin-bottom:4px">🕒 กำหนดกลับ (ถ้ามี)</label>
-                  <input id="leaveDue" type="datetime-local">
+
+                <div class="topic-title">2. เลือกประเภท / เหตุผลการลา</div>
+                <div class="tap-grid" id="leaveReasonGroup" style="margin-bottom:8px">
+                  <button type="button" class="tap-btn active" data-leave-go="ลาไปรับปริญญา" data-leave-back="รับปริญญา">
+                    <strong>🎓 รับปริญญา</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-leave-go="ลาไปตัดชุดครุย" data-leave-back="ตัดชุดครุย">
+                    <strong>👔 ตัดชุดครุย</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-leave-go="ลาสอบปลายภาค" data-leave-back="สอบปลายภาค">
+                    <strong>📝 สอบปลายภาค</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-leave-go="ลาเยี่ยมครอบครัว" data-leave-back="เยี่ยมครอบครัว">
+                    <strong>🏠 เยี่ยมครอบครัว</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-leave-go="ลากิจส่วนตัว" data-leave-back="ลากิจส่วนตัว" style="grid-column:1 / -1">
+                    <strong>📋 ลากิจส่วนตัว</strong>
+                  </button>
                 </div>
+                <input id="leaveNote" maxlength="2000" placeholder="หรือพิมพ์เหตุผลการลาอื่น ๆ (เช่น ทำธุระราชการ)...">
               </div>
+
               <div class="num-slot"></div>
-              <div class="topic-group" style="margin-top:12px">
-                <div class="topic-title">📝 รายละเอียดเพิ่มเติม (ถ้ามี)</div>
-                <div class="chip-bar" style="margin-bottom:8px">
-                  <button type="button" class="chip" data-note-target="leaveNote" data-note-text="ลากิจส่วนตัว">ลากิจส่วนตัว</button>
-                  <button type="button" class="chip" data-note-target="leaveNote" data-note-text="ลาพักผ่อนตามวงรอบ">ลาพักผ่อน</button>
-                  <button type="button" class="chip" data-note-target="leaveNote" data-note-text="รายงานตัวกลับเข้ากองร้อยครบถ้วนเรียบร้อย">รายงานตัวกลับครบ</button>
-                </div>
-                <textarea id="leaveNote" rows="2" maxlength="2000" placeholder="แตะปุ่มข้อความด่วน หรือพิมพ์รายละเอียด..."></textarea>
-                <small style="color:var(--muted);display:block;margin-top:4px">* หมายเลขจะบันทึกในรายงานภายใน ไม่รวมในข้อความแชร์อัตโนมัติ</small>
+              <div id="leaveDueWrap" style="margin-top:8px;padding:10px;background:var(--bg);border-radius:10px;border:1px solid var(--line)">
+                <label style="font-size:13px;font-weight:700;display:block;margin-bottom:4px">🔒 กำหนดกลับ (บันทึกเฉพาะรายงานภายในตามสิทธิ์ ไม่แสดงในข้อความแชร์)</label>
+                <input id="leaveDue" type="datetime-local">
               </div>
             </div>
 
-            <!-- หมวด 13: ❤️ สวัสดิการและกิจกรรมพิเศษ (กดปุ่มแทน Dropdown 100%) -->
+            <!-- หมวด 12: 🧹 ความสะอาดและพัฒนาพื้นที่ (12.1 – 12.6 ตามแม่แบบต้นฉบับ) -->
+            <div id="panel-inspect" class="card" hidden>
+              <div class="cat-header">
+                <span class="step-badge"><span class="step-num">2</span> 🧹 ความสะอาดและพัฒนาพื้นที่</span>
+              </div>
+
+              <div class="topic-group">
+                <div class="topic-title">🧹 เลือกรูปแบบรายงานความสะอาด (12.1 – 12.6)</div>
+                <div class="tap-grid">
+                  <button type="button" class="tap-btn active" data-instant="ทำความสะอาดเขตพื้นที่รับผิดชอบ">
+                    <strong>🧹 12.1 เขตพื้นที่รับผิดชอบ</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-instant="ทำความสะอาดเขตรับผิดชอบบริเวณรอบกองร้อย">
+                    <strong>🧹 12.2 เขตรับผิดชอบรอบกองร้อย</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-instant="เวรโต๊ะทำความสะอาหน้ากองร้อยเรียบร้อย">
+                    <strong>🧽 12.3 เวรโต๊ะทำความสะอาดหน้า ร้อย.</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-instant="นักเรียนเก็บขยะและทำความสะอาดบริเวณ รอบๆ กองร้อย">
+                    <strong>🗑️ 12.4 เก็บขยะรอบๆ กองร้อย</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-instant="รายงานทำความสะอาดพื้นที่บริเวณรอบกองร้อย">
+                    <strong>📋 12.5 รายงานทำความสะอาดรอบ ร้อย.</strong>
+                  </button>
+                  <button type="button" class="tap-btn" id="inspectHourBtn" data-instant="__INSPECT_HOURLY__">
+                    <strong>⏱️ 12.6 ทำความสะอาดตามชั่วโมง</strong>
+                  </button>
+                </div>
+
+                <div id="inspectHourBox" style="margin-top:8px;padding:10px;background:var(--bg);border-radius:10px;border:1px solid var(--line)" hidden>
+                  <small style="font-weight:700;display:block;margin-bottom:6px">เลือกชั่วโมงที่ปฏิบัติ (รอบกองร้อยและห้องกระซับ):</small>
+                  <div class="tap-grid-4" id="inspectHourPills">
+                    <button type="button" class="tap-btn center active" data-ins-hr="1" style="min-height:38px;padding:6px">ชม.ที่ 1</button>
+                    <button type="button" class="tap-btn center" data-ins-hr="2" style="min-height:38px;padding:6px">ชม.ที่ 2</button>
+                    <button type="button" class="tap-btn center" data-ins-hr="3" style="min-height:38px;padding:6px">ชม.ที่ 3</button>
+                    <button type="button" class="tap-btn center" data-ins-hr="4" style="min-height:38px;padding:6px">ชม.ที่ 4</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- หมวด 13: ❤️ สวัสดิการและกิจกรรม (13.1 – 13.8 ตามแม่แบบต้นฉบับ) -->
             <div id="panel-welfare" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> สวัสดิการและกิจกรรมพิเศษ</span>
+                <span class="step-badge"><span class="step-num">2</span> ❤️ สวัสดิการและกิจกรรม</span>
               </div>
               <div class="topic-group green-bar">
-                <div class="topic-title">กดเลือกกิจกรรมสวัสดิการ</div>
+                <div class="topic-title">กดเลือกกิจกรรมสวัสดิการ (13.1 – 13.8)</div>
                 <div class="tap-grid" data-select-target="welfareType">
-                  <button type="button" class="tap-btn active" data-opt-val="นักเรียนตัดผมหลังสนามตะกร้อ"><strong>💈 ตัดผมหลังสนามตะกร้อ</strong></button>
-                  <button type="button" class="tap-btn" data-opt-val="ซักผ้า"><strong>🧺 ซักผ้า</strong></button>
-                  <button type="button" class="tap-btn" data-opt-val="ตากผ้า"><strong>👕 ตากผ้า</strong></button>
-                  <button type="button" class="tap-btn" data-opt-val="กิจกรรมกีฬา"><strong>⚽ กิจกรรมกีฬา</strong></button>
-                  <button type="button" class="tap-btn" data-opt-val="กิจกรรมนันทนาการ"><strong>🎸 กิจกรรมนันทนาการ</strong></button>
-                  <button type="button" class="tap-btn" data-opt-val="เยี่ยมญาติ"><strong>👨‍👩‍👦 เยี่ยมญาติ</strong></button>
+                  <button type="button" class="tap-btn active" data-opt-val="นักเรียนตัดผมหลังสนามตะกร้อ">
+                    <strong>💈 13.1 ตัดผมหลังสนามตะกร้อ</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-opt-val="นักเรียนเข้าแถวสนามตระก้อ แจ้งรายละเอียดเรื่องการส่งซักผ้า">
+                    <strong>🧺 13.2 แจ้งเรื่องส่งซักผ้า</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-opt-val="กิจกรรมจิตอาสาเขตพื้นที่ได้รับผิดชอบ">
+                    <strong>🤝 13.3 กิจกรรมจิตอาสา</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-opt-val="__WELFARE_VOL_HR__">
+                    <strong>⏱️ 13.4 จิตอาสาตามชั่วโมง</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-opt-val="ออกกำลังกายเล่นกีฬาพักผ่อนตามอัธยาศัย">
+                    <strong>⚽ 13.5 ออกกำลังกาย/เล่นกีฬา</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-opt-val="ทำอาหารเลี้ยงกองร้อยบริเวณสนามตะกร้อ">
+                    <strong>🍲 13.6 ทำอาหารเลี้ยงกองร้อย</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-opt-val="กิจกรรมญาติเยี่ยม" data-notime="1">
+                    <strong>👨‍👩‍👦 13.7 กิจกรรมญาติเยี่ยม</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-opt-val="ร้านค้าสวัสดิการศูนย์ฝึกทหารใหม่" data-notime="1">
+                    <strong>🛒 13.8 ร้านค้าสวัสดิการ</strong>
+                  </button>
                 </div>
                 <select id="welfareType" hidden>
                   <option>นักเรียนตัดผมหลังสนามตะกร้อ</option>
-                  <option>ซักผ้า</option>
-                  <option>ตากผ้า</option>
-                  <option>กิจกรรมกีฬา</option>
-                  <option>กิจกรรมนันทนาการ</option>
-                  <option>เยี่ยมญาติ</option>
+                  <option>นักเรียนเข้าแถวสนามตระก้อ แจ้งรายละเอียดเรื่องการส่งซักผ้า</option>
+                  <option>กิจกรรมจิตอาสาเขตพื้นที่ได้รับผิดชอบ</option>
+                  <option value="__WELFARE_VOL_HR__">กิจกรรมจิตอาสาตามชั่วโมง</option>
+                  <option>ออกกำลังกายเล่นกีฬาพักผ่อนตามอัธยาศัย</option>
+                  <option>ทำอาหารเลี้ยงกองร้อยบริเวณสนามตะกร้อ</option>
+                  <option>กิจกรรมญาติเยี่ยม</option>
+                  <option>ร้านค้าสวัสดิการศูนย์ฝึกทหารใหม่</option>
                 </select>
+
+                <div id="welfareHourBox" style="margin-top:8px;padding:10px;background:var(--bg);border-radius:10px;border:1px solid var(--line)" hidden>
+                  <small style="font-weight:700;display:block;margin-bottom:6px">เลือกชั่วโมงจิตอาสา:</small>
+                  <div class="tap-grid-4" id="welfareHourPills">
+                    <button type="button" class="tap-btn center active" data-wel-hr="1" style="min-height:38px;padding:6px">ชม.ที่ 1</button>
+                    <button type="button" class="tap-btn center" data-wel-hr="2" style="min-height:38px;padding:6px">ชม.ที่ 2</button>
+                    <button type="button" class="tap-btn center" data-wel-hr="3" style="min-height:38px;padding:6px">ชม.ที่ 3</button>
+                    <button type="button" class="tap-btn center" data-wel-hr="4" style="min-height:38px;padding:6px">ชม.ที่ 4</button>
+                  </div>
+                </div>
               </div>
               <div class="topic-group">
                 <div class="topic-title">📝 รายละเอียดเพิ่มเติม (ถ้ามี)</div>
-                <div class="chip-bar" style="margin-bottom:8px">
-                  <button type="button" class="chip" data-note-target="welfareNote" data-note-text="บริเวณหน้ากองร้อย เรียบร้อย">บริเวณหน้ากองร้อย</button>
-                  <button type="button" class="chip" data-note-target="welfareNote" data-note-text="บริเวณโรงนอนและลานซักล้าง">ลานซักล้าง/โรงนอน</button>
-                  <button type="button" class="chip" data-note-target="welfareNote" data-note-text="การปฏิบัติเป็นไปด้วยความเรียบร้อย">ปฏิบัติเรียบร้อย</button>
-                </div>
-                <textarea id="welfareNote" rows="2" maxlength="2000" placeholder="แตะปุ่มข้อความด่วน หรือพิมพ์รายละเอียด..."></textarea>
+                <textarea id="welfareNote" rows="2" maxlength="2000" placeholder="เว้นว่างได้หากต้องการส่งตามแม่แบบต้นฉบับ..."></textarea>
               </div>
             </div>
 
-            <!-- หมวด 14: 📋 งานธุรการและประกาศ (กดปุ่มแทน Dropdown 100%) -->
+            <!-- หมวด 14: 📋 ธุรการและประกาศ (14.1 – 14.8 ตามแม่แบบต้นฉบับ) -->
             <div id="panel-office" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> งานธุรการและประกาศ</span>
+                <span class="step-badge"><span class="step-num">2</span> 📋 ธุรการและประกาศ</span>
               </div>
               <div class="topic-group">
-                <div class="topic-title">ขั้นย่อย 2.1: กดเลือกประเภทงานธุรการ</div>
+                <div class="topic-title">กดเลือกรูปแบบประกาศ / ธุรการ (14.1 – 14.8)</div>
                 <div class="tap-grid" data-select-target="officeType">
-                  <button type="button" class="tap-btn active" data-opt-val="งานเอกสาร"><strong>📄 งานเอกสาร</strong></button>
-                  <button type="button" class="tap-btn" data-opt-val="ตารางปฏิบัติ"><strong>📅 ตารางปฏิบัติ</strong></button>
-                  <button type="button" class="tap-btn" data-opt-val="ประกาศ"><strong>📢 ประกาศ</strong></button>
-                  <button type="button" class="tap-btn" data-opt-val="ประชาสัมพันธ์"><strong>📣 ประชาสัมพันธ์</strong></button>
-                  <button type="button" class="tap-btn" data-opt-val="รายงานการปฏิบัติประจำวัน"><strong>📋 สรุปปฏิบัติประจำวัน</strong></button>
-                  <button type="button" class="tap-btn" data-opt-val="อื่น ๆ"><strong>📝 อื่น ๆ</strong></button>
+                  <button type="button" class="tap-btn active" data-opt-val="o14_1" data-notime="1">
+                    <strong>📅 14.1 ตารางปฏิบัติ</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-opt-val="o14_2" data-notime="1">
+                    <strong>📚 14.2 ตารางเรียน</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-opt-val="o14_3" data-notime="1">
+                    <strong>➕ 14.3 เพิ่มเติมตารางปฏิบัติ</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-opt-val="o14_4" data-notime="1">
+                    <strong>🏫 14.4 ประกาศแผนกศึกษา</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-opt-val="o14_5" data-notime="1">
+                    <strong>🫡 14.5 แจ้งผู้บังคับบัญชา</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-opt-val="o14_6" data-notime="1">
+                    <strong>📣 14.6 แจ้งประชาสัมพันธ์</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-opt-val="o14_7" data-notime="1">
+                    <strong>❌ 14.7 แจ้งยกเลิกกิจกรรม</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-opt-val="o14_8" data-notime="1">
+                    <strong>✅ 14.8 รับทราบครับ</strong>
+                  </button>
                 </div>
                 <select id="officeType" hidden>
-                  <option>งานเอกสาร</option>
-                  <option>ตารางปฏิบัติ</option>
-                  <option>ประกาศ</option>
-                  <option>ประชาสัมพันธ์</option>
-                  <option>รายงานการปฏิบัติประจำวัน</option>
-                  <option>อื่น ๆ</option>
+                  <option value="o14_1">ตารางปฏิบัติ</option>
+                  <option value="o14_2">ตารางเรียน</option>
+                  <option value="o14_3">เพิ่มเติมตารางปฏิบัติ</option>
+                  <option value="o14_4">ประกาศจากแผนกศึกษา</option>
+                  <option value="o14_5">แจ้งผู้บังคับบัญชา</option>
+                  <option value="o14_6">แจ้งประชาสัมพันธ์</option>
+                  <option value="o14_7">แจ้งยกเลิก</option>
+                  <option value="o14_8">ตอบรับ</option>
                 </select>
               </div>
-              <div class="topic-group amber-bar">
-                <div class="topic-title">📝 รายละเอียดเพิ่มเติม (ถ้ามี)</div>
-                <div class="chip-bar" style="margin-bottom:8px">
-                  <button type="button" class="chip" data-note-target="officeNote" data-note-text="ส่งเอกสารธุรการกองร้อยเรียบร้อย">ส่งเอกสารเรียบร้อย</button>
-                  <button type="button" class="chip" data-note-target="officeNote" data-note-text="แจ้งประชาสัมพันธ์ให้กำลังพลรับทราบแล้ว">แจ้งกำลังพลทราบแล้ว</button>
+
+              <div id="officeDateBox" class="topic-group" style="margin-top:8px">
+                <div class="topic-title">📅 ระบุวันที่ในตาราง</div>
+                <div style="display:flex;gap:6px;align-items:center">
+                  <input id="officeDateInput" placeholder="เช่น 30 พ.ย. 69" style="flex:1;min-height:40px;font-weight:700">
+                  <button type="button" class="chip active" id="officeDateTodayBtn">วันนี้</button>
+                  <button type="button" class="chip" id="officeDateTmrBtn">พรุ่งนี้</button>
                 </div>
-                <textarea id="officeNote" rows="2" maxlength="2000" placeholder="แตะปุ่มข้อความด่วน หรือพิมพ์รายละเอียด..."></textarea>
+              </div>
+
+              <div id="officeDetailBox" class="topic-group amber-bar" style="margin-top:8px" hidden>
+                <div class="topic-title" id="officeDetailLabel">📝 รายละเอียดประกาศ</div>
+                <div class="chip-bar" id="officeCancelChips" style="margin-bottom:6px" hidden>
+                  <button type="button" class="chip" data-office-act="แถววิ่งออกกำลังกาย">แถววิ่งออกกำลังกาย</button>
+                  <button type="button" class="chip" data-office-act="การฝึกภาคบ่าย">การฝึกภาคบ่าย</button>
+                  <button type="button" class="chip" data-office-act="รวมแถวทุ่ม">รวมแถวทุ่ม</button>
+                </div>
+                <textarea id="officeNote" rows="2" maxlength="2000" placeholder="พิมพ์รายละเอียด..."></textarea>
               </div>
             </div>
 
-            <!-- หมวด 15: ⚠️ เหตุการณ์ทั่วไปและผิดปกติ (กดปุ่มแทน Dropdown 100%) -->
+            <!-- หมวด 15: ⚠️ เหตุการณ์ผิดปกติ (15.1 – 15.3 + จำกัดข้อมูลส่วนบุคคล) -->
             <div id="panel-incident" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> เหตุการณ์ทั่วไปและผิดปกติ</span>
+                <span class="step-badge"><span class="step-num">2</span> ⚠️ เหตุการณ์ผิดปกติ</span>
               </div>
               <div class="topic-group red-bar">
-                <div class="topic-title">ขั้นย่อย 2.1: กดเลือกประเภทเหตุการณ์</div>
+                <div class="topic-title">เลือกรูปแบบรายงานเหตุการณ์ (15.1 – 15.3)</div>
                 <div class="tap-grid" data-select-target="incidentType">
-                  <button type="button" class="tap-btn active" data-opt-val="เหตุการณ์ทั่วไป"><strong>📌 เหตุการณ์ทั่วไป</strong></button>
-                  <button type="button" class="tap-btn" data-opt-val="อุบัติเหตุ"><strong>🚨 อุบัติเหตุ</strong></button>
-                  <button type="button" class="tap-btn" data-opt-val="ปัญหาที่พบ"><strong>⚠️ ปัญหาที่พบ</strong></button>
-                  <button type="button" class="tap-btn" data-opt-val="ติดตามผล"><strong>🔍 ติดตามผล</strong></button>
-                  <button type="button" class="tap-btn" data-opt-val="ปิดรายการ"><strong>✅ ปิดรายการ / แก้ไขแล้ว</strong></button>
+                  <button type="button" class="tap-btn active" data-opt-val="มีการกลั่นแกล้งเล่นแป้งใส่กัน">
+                    <strong>⚠️ 15.1 มีการกลั่นแกล้งเล่นแป้งใส่กัน</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-opt-val="เรียกมาคุยถึงปัญหา">
+                    <strong>🗣️ 15.2 เรียกมาคุยถึงปัญหา</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-opt-val="__INCIDENT_OTHER__" style="grid-column:1 / -1">
+                    <strong>📝 15.3 เหตุการณ์อื่น ๆ (ระบุรายละเอียด)</strong>
+                  </button>
                 </div>
                 <select id="incidentType" hidden>
-                  <option>เหตุการณ์ทั่วไป</option>
-                  <option>อุบัติเหตุ</option>
-                  <option>ปัญหาที่พบ</option>
-                  <option>ติดตามผล</option>
-                  <option>ปิดรายการ</option>
+                  <option>มีการกลั่นแกล้งเล่นแป้งใส่กัน</option>
+                  <option>เรียกมาคุยถึงปัญหา</option>
+                  <option value="__INCIDENT_OTHER__">เหตุการณ์อื่น ๆ</option>
                 </select>
               </div>
               <div class="topic-group">
-                <div class="topic-title">📝 รายละเอียดเพิ่มเติม (ถ้ามี)</div>
-                <div class="chip-bar" style="margin-bottom:8px">
-                  <button type="button" class="chip" data-note-target="incidentNote" data-note-text="เหตุการณ์ทั่วไปปกติเรียบร้อย">เหตุการณ์ปกติเรียบร้อย</button>
-                  <button type="button" class="chip" data-note-target="incidentNote" data-note-text="ดำเนินการแก้ไขเบื้องต้นเรียบร้อยแล้ว">แก้ไขเบื้องต้นแล้ว</button>
-                </div>
-                <textarea id="incidentNote" rows="2" maxlength="2000" placeholder="แตะปุ่มข้อความด่วน หรือพิมพ์รายละเอียด..."></textarea>
+                <div class="topic-title">📝 รายละเอียดเหตุการณ์ (ห้ามระบุชื่อหรือหมายเลขผู้เกี่ยวข้องในข้อความแชร์)</div>
+                <textarea id="incidentNote" rows="2" maxlength="2000" placeholder="ระบุรายละเอียดเหตุการณ์โดยไม่เปิดเผยข้อมูลส่วนบุคคล..."></textarea>
+                <small style="color:var(--muted);display:block;margin-top:4px">* จำกัดการเข้าถึงข้อมูลผู้เกี่ยวข้องและรายละเอียดส่วนบุคคลตามระเบียบ</small>
               </div>
+            </div>
+
+            <!-- SHARED 3-DIGIT NUMBER BOX -->
+            <div id="sharedNumbersBox" class="fast-num-box" hidden>
+              <div class="row" style="margin-bottom:5px;flex-wrap:nowrap">
+                <span style="font-weight:700;font-size:13.5px;color:var(--navy);white-space:nowrap">
+                  🔢 หมายเลข (<strong id="count" style="color:var(--green-dark)">0</strong> นาย)
+                </span>
+                <div style="display:flex;gap:5px">
+                  <button type="button" id="toggleNumpadBtn" class="btn-sm">⌨️ แป้นกด</button>
+                  <button type="button" id="clearNumbers" class="btn-sm" hidden>ล้าง</button>
+                </div>
+              </div>
+
+              <div id="numBadges" class="num-badges" style="margin:5px 0"></div>
+
+              <div class="num-input-row">
+                <input id="kbdNumInput" class="num-kbd-input" type="tel" inputmode="numeric" placeholder="พิมพ์เลข 3 หลัก เช่น 126..." style="min-height:44px">
+                <button type="button" id="padAddShortBtn" class="primary" style="min-height:44px;padding:6px 14px;white-space:nowrap;font-size:14px">＋ เพิ่ม</button>
+              </div>
+
+              <div class="numpad-grid" id="onScreenNumpad" hidden>
+                <button type="button" class="numpad-key" data-digit="1">1</button>
+                <button type="button" class="numpad-key" data-digit="2">2</button>
+                <button type="button" class="numpad-key" data-digit="3">3</button>
+                <button type="button" class="numpad-key" data-digit="4">4</button>
+                <button type="button" class="numpad-key" data-digit="5">5</button>
+                <button type="button" class="numpad-key fn" data-pad-fn="back">⌫ ลบ</button>
+                <button type="button" class="numpad-key" data-digit="6">6</button>
+                <button type="button" class="numpad-key" data-digit="7">7</button>
+                <button type="button" class="numpad-key" data-digit="8">8</button>
+                <button type="button" class="numpad-key" data-digit="9">9</button>
+                <button type="button" class="numpad-key" data-digit="0">0</button>
+                <button type="button" class="numpad-key fn" data-pad-fn="000">000</button>
+              </div>
+
+              <textarea id="numbers" hidden></textarea>
             </div>
 
             <!-- หมวดเพิ่มเติมที่ Admin สร้างใหม่ (กดปุ่มแทน Dropdown 100%) -->
@@ -2842,14 +3137,22 @@
     let lastReport = null;
     let photoSeq = 0;
 
-    // 10 Clearly Separated Categories:
-    // routine | inspect | round | flag | phone | duty | formation | study | gun | parcel
+    // 15 Authoritative Categories:
     let currentCat = 'routine';
-    let instantText = 'แถวตรวจบัญชีพลหน้ากองร้อย';
-    let dutyTeam = 'phone_staff';
-    let dutyDir = 'go';
-    let formPreset = 'eat';
+    let instantText = 'แถวตรวจบัญชีพลช่วงเช้า';
+    let dutyTeam = 'table';
+    let dutyDir = 'out';
+    let formMode = 'f6_1';
+    let formPreset = 'rehab_train';
     let formDir = 'go';
+    let flagSubTab = 'flag';
+    let comboRoundNum = '1';
+    let comboWaterNum = '1';
+    let inspectHrVal = '1';
+    let welfareHrVal = '1';
+    let leaveReasonGo = 'ลาไปรับปริญญา';
+    let leaveReasonBack = 'รับปริญญา';
+    let phoneTpl = 'p4_1';
     let studyQuickOverride = '';
     let last3SetRound = 1;
     let phoneSwapOverride = '';
@@ -2933,11 +3236,42 @@
         $('btnPhoneSwap1').dataset.bor = effBor;
       }
       if ($('btnPhoneSwap2')) {
-        $('btnPhoneSwap2').dataset.bor = effClerk;
-        $('btnPhoneSwap2').dataset.ret = effBor;
+        $('btnPhoneSwap2').dataset.ret = effRet;
+        $('btnPhoneSwap2').dataset.bor = effBor;
       }
-      if ($('phoneSwapBtn1Label')) $('phoneSwapBtn1Label').textContent = `🔄 คืน ${effRet} • เบิก ${effBor}`;
-      if ($('phoneSwapBtn2Label')) $('phoneSwapBtn2Label').textContent = `🔄 เบิก ${effClerk} • คืน ${effBor}`;
+      if ($('phoneSwapBtn1Label')) {
+        $('phoneSwapBtn1Label').textContent = (effRet || effBor)
+          ? `🔄 4.6 สับเปลี่ยน (${effRet || '...'}→${effBor || '...'})`
+          : '🔄 4.6 สับเปลี่ยนประจำวัน';
+      }
+      if ($('phoneSwapBtn2Label')) {
+        $('phoneSwapBtn2Label').textContent = (effRet || effBor)
+          ? `🔄 4.7 คืน ${effRet || '...'} • เบิก ${effBor || '...'}`
+          : '🔄 4.7 คืนและเบิกโทรศัพท์';
+      }
+
+      if ($('routineEatCount')) $('routineEatCount').value = unitConfig.fullCount || 100;
+      if ($('studyCount')) $('studyCount').value = unitConfig.fullCount || 100;
+
+      // Dynamic Routine Meal Count Chips (1.5)
+      const rEatBox = $('routineEatChips');
+      if (rEatBox) {
+        rEatBox.replaceChildren();
+        const rCounts = String(unitConfig.formCounts || '12 38 39 75 100').split(/[\s,;]+/).filter(x => /^\d+$/.test(x));
+        const fullS = String(unitConfig.fullCount || 100);
+        if (!rCounts.includes(fullS)) rCounts.push(fullS);
+        rCounts.forEach(cnt => {
+          const ch = elem('button', cnt, 'chip' + ($('routineEatCount')?.value === cnt ? ' active' : ''));
+          ch.type = 'button';
+          ch.onclick = () => {
+            rEatBox.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+            ch.classList.add('active');
+            $('routineEatCount').value = cnt;
+            render();
+          };
+          rEatBox.append(ch);
+        });
+      }
 
       const allPhoneNums = [...new Set([effClerk, effRet, effBor, effBkk, effBackup, ...clerkTokens].filter(x => /^\d{3}$/.test(x)))];
 
@@ -3198,24 +3532,28 @@
       const k = String(key || '').toLowerCase();
       const r = String(roleName || '');
       if (k === 'table' || k === 'islam' || r.includes('เวรโต๊ะ')) return 'ที่โรงเลี้ยง';
-      if (k === 'skr' || r.includes('ศกร')) return 'ที่ ศกร.';
-      if (k === 'pala' || r.includes('พลาธิการ')) return 'ที่พลาธิการ';
-      if (k === 'grass' || r.includes('ตัดหญ้า')) return 'บริเวณเขตรับผิดชอบ';
-      if (k === 'trans' || r.includes('ขนส่ง')) return 'ที่หมวดขนส่ง';
-      if (k === 'phone_staff' || r.includes('โทรศัพท์')) return 'ที่กองร้อย';
       if (k === 'clerk' || r.includes('เสมียน')) return 'ที่ห้องธุรการกองร้อย';
+      if (k === 'phone_staff' || r.includes('โทรศัพท์')) return 'ที่กองร้อย';
+      if (k === 'pala' || r.includes('พลาธิการ')) return 'ที่พลาธิการ';
+      if (k === 'skr' || r.includes('ศกร')) return 'ที่ ศกร.';
+      if (k === 'agri' || r.includes('เกษตร')) return 'บริเวณแปลงเกษตร';
+      if (k === 'trans' || r.includes('ขนส่ง')) return 'ที่หมวดขนส่ง';
+      if (k === 'grass' || r.includes('ตัดหญ้า')) return 'บริเวณเขตรับผิดชอบ';
+      if (k === 'carpenter' || r.includes('ช่างไม้')) return 'บริเวณงานช่างไม้';
+      if (k === 'traffic' || r.includes('จราจร')) return 'จุดปฏิบัติหน้าที่จราจร';
+      if (k === 'bkk' || r.includes('บก.กกฝ')) return 'ที่ บก.กกฝ.';
       return '';
     }
 
     function syncDutyPlaceUI(placeVal) {
       if ($('dutyPlaceInput')) $('dutyPlaceInput').value = placeVal;
     }
-    let gunMode = 'withdraw';
-    let parcelMode = 'count';
+    let gunMode = 'pre_open';
+    let parcelMode = 'p9_1';
     let isManualEdit = false;
     let autoClockEnabled = true;
 
-    const BASE_CATS = [{"id":"routine","name":"กิจวัตรประจำวัน","icon":"🪖","color":"#2563eb","active":true,"templates":"","summaryMode":"always"},{"id":"round","name":"รายงานรอบและน้ำ","icon":"⏰","color":"#0284c7","active":true,"templates":"","summaryMode":"always"},{"id":"flag","name":"ธงและสภาพอากาศ","icon":"🚩","color":"#d97706","active":true,"templates":"","summaryMode":"always"},{"id":"phone","name":"โทรศัพท์","icon":"📱","color":"#7c3aed","active":true,"templates":"","summaryMode":"off"},{"id":"duty","name":"เจ้าหน้าที่ปฏิบัติงาน","icon":"👥","color":"#2563eb","active":true,"templates":"","summaryMode":"always"},{"id":"formation","name":"แถวและการเดินทาง","icon":"🚶","color":"#0891b2","active":true,"templates":"","summaryMode":"off"},{"id":"study","name":"การเรียนและการฝึก","icon":"📚","color":"#4f46e5","active":true,"templates":"","summaryMode":"when_data"},{"id":"gun","name":"คลังอาวุธ","icon":"🔒","color":"#475569","active":true,"templates":"","summaryMode":"off"},{"id":"parcel","name":"พัสดุ","icon":"📦","color":"#b45309","active":true,"templates":"","summaryMode":"when_data"},{"id":"med","name":"มว.แพทย์และโรงพยาบาล","icon":"🏥","color":"#dc2626","active":true,"templates":"","summaryMode":"always"},{"id":"leave","name":"การลา","icon":"📅","color":"#9333ea","active":true,"templates":"","summaryMode":"when_data"},{"id":"inspect","name":"ความสะอาดและพัฒนาพื้นที่","icon":"🧹","color":"#059669","active":true,"templates":"","summaryMode":"always"},{"id":"welfare","name":"สวัสดิการและกิจกรรมพิเศษ","icon":"❤️","color":"#db2777","active":true,"templates":"","summaryMode":"when_data"},{"id":"office","name":"งานธุรการและประกาศ","icon":"📋","color":"#0369a1","active":true,"templates":"","summaryMode":"when_data"},{"id":"incident","name":"เหตุการณ์ทั่วไปและผิดปกติ","icon":"⚠️","color":"#ea580c","active":true,"templates":"","summaryMode":"when_data"}];
+    const BASE_CATS = [{"id":"routine","name":"กิจวัตรประจำวัน","icon":"🪖","color":"#2563eb","active":true,"templates":"","summaryMode":"always"},{"id":"round","name":"รายงานรอบและน้ำ","icon":"⏰","color":"#0284c7","active":true,"templates":"","summaryMode":"always"},{"id":"flag","name":"ธงและสภาพอากาศ","icon":"🚩","color":"#d97706","active":true,"templates":"","summaryMode":"always"},{"id":"phone","name":"โทรศัพท์","icon":"📱","color":"#7c3aed","active":true,"templates":"","summaryMode":"off"},{"id":"duty","name":"เจ้าหน้าที่","icon":"👥","color":"#2563eb","active":true,"templates":"","summaryMode":"always"},{"id":"formation","name":"แถวและการเดินทาง","icon":"🚶","color":"#0891b2","active":true,"templates":"","summaryMode":"off"},{"id":"study","name":"การเรียนและการฝึก","icon":"📚","color":"#4f46e5","active":true,"templates":"","summaryMode":"when_data"},{"id":"gun","name":"คลังอาวุธ","icon":"🔒","color":"#475569","active":true,"templates":"","summaryMode":"off"},{"id":"parcel","name":"พัสดุ","icon":"📦","color":"#b45309","active":true,"templates":"","summaryMode":"when_data"},{"id":"med","name":"การแพทย์","icon":"🏥","color":"#dc2626","active":true,"templates":"","summaryMode":"always"},{"id":"leave","name":"การลา","icon":"📅","color":"#9333ea","active":true,"templates":"","summaryMode":"when_data"},{"id":"inspect","name":"ความสะอาดและพัฒนาพื้นที่","icon":"🧹","color":"#059669","active":true,"templates":"","summaryMode":"always"},{"id":"welfare","name":"สวัสดิการและกิจกรรม","icon":"❤️","color":"#db2777","active":true,"templates":"","summaryMode":"when_data"},{"id":"office","name":"ธุรการและประกาศ","icon":"📋","color":"#0369a1","active":true,"templates":"","summaryMode":"when_data"},{"id":"incident","name":"เหตุการณ์ผิดปกติ","icon":"⚠️","color":"#ea580c","active":true,"templates":"","summaryMode":"when_data"}];
     const ALL_CATS = [...BASE_CATS.map(c=>c.id),'custom'];
     let categoryConfig = {revision:0,items:BASE_CATS};
     let categoryDraft = null, categoryBusy=false, categoryDirty=false;
@@ -3240,10 +3578,10 @@
       hourCycle: 'h23'
     }).format(new Date());
 
-    const thaiShortDate = () => {
+    const thaiShortDate = (offsetDays = 0) => {
       const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
-      const now = new Date();
-      return `${now.getDate()} ${months[now.getMonth()]} ${String(now.getFullYear() + 543).slice(-2)}`;
+      const d = new Date(Date.now() + offsetDays * 86400000);
+      return `${d.getDate()} ${months[d.getMonth()]} ${String(d.getFullYear() + 543).slice(-2)}`;
     };
 
     const stamp = () => new Intl.DateTimeFormat('sv-SE', {
@@ -3397,7 +3735,14 @@
       render();
     };
 
-    // Build exact military command output by category
+    function cleanDutyRoleTitle(rawRole) {
+      const s = String(rawRole || '').replace(/^นักเรียน\s*/, '').trim();
+      if (!s) return 'เจ้าหน้าที่';
+      if (/^(เจ้าหน้าที่|จนท\.?|เวร)/.test(s)) return s;
+      return 'เจ้าหน้าที่' + s;
+    }
+
+    // Build exact military command output by category (1–15 Master Template Spec)
     function buildCommandMessage() {
       const rawNums = [...new Set(ids().map(normalizeToken))];
       const numStr = rawNums.join(' ');
@@ -3413,117 +3758,326 @@
         return enforceDernThang(lines.join('\n'));
       }
 
-      if (['med','leave','welfare','office','incident'].includes(currentCat) || !ALL_CATS.includes(currentCat)) {
-        const key=ALL_CATS.includes(currentCat)?currentCat:'custom';
-        const type=$(key+'Type').value;
-        const customCat = categoryConfig.items.find(c=>c.id===currentCat);
-        if (['med','leave'].includes(key) && numCount) {
-          lines.push(`นักเรียน ${numCount} นาย`);
-          if (numStr) lines.push(`หมายเลข ${numStr}`);
-        }
-        lines.push(key==='custom' ? (customCat ? customCat.name+' — ' : '')+type : type);
-        if (key==='leave' && $('leaveDue').value && type==='เริ่มลา') {
-          lines.push('กำหนดกลับ ' + $('leaveDue').value.replace('T', ' เวลา '));
-        }
-        const note=$(key+'Note').value.trim(); if(note) lines.push(note);
-        if(timeLine) lines.push(timeLine);
-      } else if (currentCat === 'routine' || currentCat === 'inspect' || currentCat === 'round' || currentCat === 'flag') {
-        const resolvedInstant = instantText === '__SCHEDULE_TODAY__'
-          ? `ตารางปฏิบัติวันที่ ${thaiShortDate()}`
-          : instantText;
-        lines.push(resolvedInstant);
+      if (currentCat === 'med') {
+        // หมวด 10: การแพทย์ — ข้อมูลหมายเลข อาการ ยา และรายละเอียดการรักษา จำกัดเฉพาะรายงานภายใน
+        const type = $('medType').value || 'เดินทางไปหมวดแพทย์';
+        lines.push(type);
+        const note = $('medNote').value.trim();
+        if (note) lines.push(note);
         if (timeLine) lines.push(timeLine);
 
-      } else if (currentCat === 'phone') {
-        if (phoneSwapMode) {
-          const retN = normalizeToken($('swapReturnNum').value) || '';
-          const borN = normalizeToken($('swapBorrowNum').value) || '';
-          phoneSwapOverride = phoneSwapMode === 'return_first'
-            ? `คืนโทรศัพท์หมายเลข ${retN}\nเบิกโทรศัพท์หมายเลข ${borN}`
-            : `เบิกโทรศัพท์เสมียนประจำวัน\nหมายเลข ${borN}\nคืนโทรศัพท์หมายเลข ${retN}`;
-          lines.push(phoneSwapOverride);
+      } else if (currentCat === 'leave') {
+        // หมวด 11: การลา — รายละเอียดรายบุคคล วันที่เริ่มลา และกำหนดกลับ ใช้ในรายงานภายในตามสิทธิ์
+        const type = $('leaveType').value || 'เริ่มลา';
+        const customReason = $('leaveNote').value.trim();
+        if (type === 'กลับจากลา') {
+          const cleanR = customReason ? customReason.replace(/^ลา(ไป)?\s*/, '') : (leaveReasonBack || 'ลากิจส่วนตัว');
+          lines.push(`กลับจากลา - ${cleanR}`);
         } else {
-          const title = $('phoneTitle').value.trim() || 'เบิกโทรศัพท์เสมียนประจำวัน';
-          lines.push(title);
-          if (numStr) lines.push(`หมายเลข ${numStr}`);
-        }
-        const pNote = ($('phoneExtraNote')?.value || '').trim();
-        if (pNote) lines.push(pNote);
-        if (timeLine) lines.push(timeLine);
-
-      } else if (currentCat === 'duty') {
-        const extra = $('dutyExtraNote').value.trim();
-        const teamInfo = DUTY_TEAMS[dutyTeam] || { role: 'นักเรียนเจ้าหน้าที่', place: '' };
-        const headerLine = numCount > 0 ? `${teamInfo.role} ${numCount} นาย` : teamInfo.role;
-        lines.push(headerLine);
-        if (numStr) lines.push(`หมายเลข ${numStr}`);
-        if (extra) lines.push(extra);
-
-        const place = ($('dutyPlaceInput') ? $('dutyPlaceInput').value : (teamInfo.place || '')).trim();
-        if (dutyTeam === 'med') {
-          if (dutyDir === 'go') lines.push('เดินทางจากกองร้อย ไป มว.แพทย์');
-          else if (dutyDir === 'back') lines.push('เดินทางกลับจาก มว.แพทย์ มาถึงกองร้อย');
-          else lines.push('ทำความสะอาดบริเวณหน้ากองร้อย');
-        } else {
-          if (dutyDir === 'go') {
-            lines.push(place
-              ? `เดินทางไปปฏิบัติหน้าที่${place.startsWith('ที่') ? place : ' ' + place}`
-              : 'เดินทางออกไปปฏิบัติหน้าที่');
-          } else if (dutyDir === 'back') {
-            lines.push(place
-              ? `เดินทางกลับจากปฏิบัติหน้าที่${place.startsWith('ที่') ? place : ' ' + place} มาถึงกองร้อย`
-              : 'เดินทางกลับจากปฏิบัติหน้าที่ มาถึงกองร้อย');
+          if (customReason) {
+            lines.push(customReason.startsWith('ลา') ? customReason : `ลาไป ${customReason}`);
           } else {
-            lines.push('ทำความสะอาดบริเวณหน้ากองร้อย');
+            lines.push(leaveReasonGo || 'ลาไปรับปริญญา');
           }
         }
         if (timeLine) lines.push(timeLine);
 
-      } else if (currentCat === 'formation') {
-        const cnt = $('formCountInput').value.trim();
-        const prefixLine = (cnt && Number(cnt) > 0) ? `นักเรียน ${cnt} นาย` : `นักเรียน${unitName}`;
-        lines.push(prefixLine);
-
-        if (formPreset === 'eat') {
-          if (formDir === 'go') lines.push('แถวหน้ากองร้อย เดินทางไปรับประทานอาหาร ที่โรงเลี้ยง');
-          else if (formDir === 'arrive') lines.push('เดินทางถึงโรงเลี้ยง รับประทานอาหาร');
-          else lines.push('แถวหน้ากองร้อย หลังเดินทางกลับจากไปรับประทานอาหาร ที่โรงเลี้ยง');
-        } else if (formPreset === 'rehab_train') {
-          if (formDir === 'go') lines.push('เดินทางไปอบรมฟื้นฟูสมรรถภาพผู้เคยใช้ยาเสพติด ที่อาคารฝึกอบรมรวม');
-          else if (formDir === 'arrive') lines.push('มาถึงอาคารอบรมรวมเพื่อ อบรมฟื้นฟูสมรรถภาพผู้เคยใช้ยาเสพติด (กรมแพทย์ ฯ)');
-          else lines.push('เดินทางกลับจากอบรมฟื้นฟูสมรรถภาพผู้เคยใช้ยาเสพติด ที่อาคารฝึกอบรมรวม มาถึงกองร้อย');
-        } else if (formPreset === 'general_train') {
-          if (formDir === 'go') lines.push('แถวหน้ากองร้อย เดินทางไปอบรม ที่อาคารฝึกอบรมรวม');
-          else if (formDir === 'arrive') lines.push('เดินทางถึงอาคารฝึกอบรมรวม เข้ารับการอบรม');
-          else lines.push('เดินทางกลับจากการอบรม ที่อาคารฝึกอบรมรวม มาถึงกองร้อย');
-        } else if (formPreset === 'parade_rehearse') {
-          if (formDir === 'go') lines.push('แถวหน้ากองร้อย เดินทางไปร่วมซักซ้อมขั้นตอนสวนสนาม ที่ลานสวนสนาม');
-          else if (formDir === 'arrive') lines.push('เดินทางถึงลานสวนสนาม เตรียมเข้าร่วมซักซ้อมขั้นตอนการสวนสนาม');
-          else lines.push('เดินทางจากลานสวนสนาม กลับถึงกองร้อย หลังเสร็จสิ้นการซักซ้อมสวนสนาม');
-        } else if (formPreset === 'puntu_shop') {
-          if (formDir === 'go') lines.push('แถวหน้ากองร้อย เดินทางไปร้านค้าศูนย์ฝึกทหารใหม่ ภัณฑุ');
-          else if (formDir === 'arrive') lines.push('แถวหน้าร้านค้าศูนย์ฝึกทหารใหม่ ภัณฑุ');
-          else lines.push('แถวหน้ากองร้อย หลังเดินทางกลับจากไปร้านค้าศูนย์ฝึกทหารใหม่ ภัณฑุ');
-        } else if (formPreset === 'flag_line') {
-          lines.push('แถวนักเรียนพลฯ แถวรับธง');
-          if (formDir === 'go') lines.push('เดินทางจากลานสวนสนามไปลาน ปคส.');
-          else if (formDir === 'arrive') lines.push('เดินทางจากลานสวนสนามถึงลาน ปคส.');
-          else lines.push('เดินทางจากลานสวนสนาม กลับถึงกองร้อย');
-        } else if (formPreset === 'fire_class') {
-          lines.push('แถวเรียนวิชาเครื่องมือดับไฟใหญ่');
-          if (formDir === 'go') lines.push('เดินทางจากลานสวนสนามไปลาน ปคส.');
-          else if (formDir === 'arrive') lines.push('เดินทางจากลานสวนสนามถึงลาน ปคส.');
-          else lines.push('เดินทางกลับจากเรียน มาถึงกองร้อย');
-        } else if (formPreset === 'pr_select') {
-          if (formDir === 'go') lines.push('เดินทางไปเข้าร่วมการประชาสัมพันธ์และคัดเลือกหน่วย');
-          else if (formDir === 'arrive') lines.push('ร่วมประชาสัมพันธ์หน่วยและคัดเลือกบรรจุ');
-          else lines.push('เดินทางกลับจากประชาสัมพันธ์หน่วยและคัดเลือกบรรจุ มาถึงกองร้อย');
+      } else if (currentCat === 'welfare') {
+        // หมวด 13: สวัสดิการและกิจกรรม (13.1 – 13.8)
+        const type = $('welfareType').value;
+        if (type === '__WELFARE_VOL_HR__') {
+          lines.push(`กิจกรรมจิตอาสาเขตพื้นที่ได้รับผิดชอบ ชั่วโมงที่ ${welfareHrVal || '1'}`);
+        } else {
+          lines.push(type);
         }
-        const fExtra = ($('formExtraNote')?.value || '').trim();
-        if (fExtra) lines.push(fExtra);
+        const note = $('welfareNote').value.trim();
+        if (note) lines.push(note);
+        if (timeLine) lines.push(timeLine);
+
+      } else if (currentCat === 'office') {
+        // หมวด 14: ธุรการและประกาศ (14.1 – 14.8)
+        const type = $('officeType').value || 'o14_1';
+        const oDate = ($('officeDateInput')?.value || '').trim() || thaiShortDate(0);
+        const oNote = ($('officeNote')?.value || '').trim();
+        if (type === 'o14_1') {
+          lines.push(`ตารางปฏิบัติวันที่ ${oDate}`);
+        } else if (type === 'o14_2') {
+          lines.push(`ตารางเรียนวันที่ ${oDate}`);
+        } else if (type === 'o14_3') {
+          lines.push(`เพิ่มเติม ตารางปฏิบัติวันที่ ${oDate}`);
+          lines.push('');
+          lines.push(oNote || '(รายละเอียดเพิ่มเติม)');
+        } else if (type === 'o14_4') {
+          lines.push('แผนกศึกษา ขอแจ้งตารางการอบรม');
+          lines.push('');
+          lines.push(oNote || '(รายละเอียดประกาศ)');
+        } else if (type === 'o14_5') {
+          lines.push('ขออนุญาตนำเรียนผู้บังคับบัญชา');
+          lines.push('');
+          lines.push(oNote || '(รายละเอียดที่ได้รับอนุญาต)');
+        } else if (type === 'o14_6') {
+          lines.push('ขออนุญาตแจ้งครับ');
+          lines.push('');
+          lines.push(oNote || '(รายละเอียด)');
+          lines.push('');
+          lines.push('ขอบคุณครับ');
+        } else if (type === 'o14_7') {
+          lines.push(`${oNote || '(ชื่อกิจกรรม)'} ยกเลิกครับ`);
+        } else if (type === 'o14_8') {
+          lines.push('รับทราบครับ');
+        } else {
+          lines.push(type);
+          if (oNote) lines.push(oNote);
+        }
+        if (timeLine) lines.push(timeLine);
+
+      } else if (currentCat === 'incident') {
+        // หมวด 15: เหตุการณ์ผิดปกติ (15.1 – 15.3)
+        const type = $('incidentType').value;
+        const note = $('incidentNote').value.trim();
+        if (type === '__INCIDENT_OTHER__') {
+          lines.push(note || '(รายละเอียดเหตุการณ์)');
+        } else {
+          lines.push(type);
+          if (note) lines.push(note);
+        }
+        if (timeLine) lines.push(timeLine);
+
+      } else if (!ALL_CATS.includes(currentCat)) {
+        const type = $('customType').value;
+        const customCat = categoryConfig.items.find(c => c.id === currentCat);
+        lines.push((customCat ? customCat.name + ' — ' : '') + type);
+        const note = $('customNote').value.trim();
+        if (note) lines.push(note);
+        if (timeLine) lines.push(timeLine);
+
+      } else if (currentCat === 'routine') {
+        // หมวด 1: กิจวัตรประจำวัน (1.1 – 1.10)
+        if (instantText === '__ROUTINE_EAT__') {
+          const cnt = ($('routineEatCount')?.value || '').trim() || String(unitConfig.fullCount || 100);
+          lines.push(`นร.รับประทานอาหารจำนวน${cnt}นาย`);
+        } else {
+          lines.push(instantText);
+        }
+        if (timeLine) lines.push(timeLine);
+
+      } else if (currentCat === 'round') {
+        // หมวด 2: รายงานรอบและน้ำ (2.1 – 2.8)
+        if (instantText === '__ROUND_WATER_COMBO__') {
+          lines.push(`รายงานรอบ ${comboRoundNum || '1'} เรียบร้อย`);
+          lines.push(`รายงานน้ำรอบ ${comboWaterNum || '1'} เรียบร้อย`);
+        } else {
+          lines.push(instantText);
+        }
+        if (timeLine) lines.push(timeLine);
+
+      } else if (currentCat === 'flag') {
+        // หมวด 3: ธงและสภาพอากาศ (3.1 – 3.5)
+        if (flagSubTab === 'temp') {
+          const dry = ($('tempDry')?.value || '').trim() || '-';
+          const wet = ($('tempWet')?.value || '').trim() || '-';
+          const hum = ($('tempHumid')?.value || '').trim() || '-';
+          const hi = ($('tempHeatIdx')?.value || '').trim() || '-';
+          const guide = ($('tempGuideline')?.value || '').trim() || '-';
+          lines.push('มว.แพทย์และเวชกรรมป้องกัน ฯ ขอแจ้งอุณหภูมิ');
+          lines.push('');
+          lines.push(`อุณหภูมิกระเปาะแห้ง (Dry Bulb) : ${dry} °C`);
+          lines.push('');
+          lines.push(`อุณหภูมิกระเปาะเปียก (Wet Bulb) : ${wet} °C`);
+          lines.push('');
+          lines.push(`ความชื้นสัมพัทธ์ (Relative humidity) : ${hum} เปอร์เซ็นต์`);
+          lines.push('');
+          lines.push(`ดัชนีความร้อน (Heat Index) : ${hi} °C`);
+          lines.push('');
+          lines.push(`แนวทางการปฏิบัติขณะดำเนินการฝึก ดังนี้ : ${guide}`);
+          if (timeLine) {
+            lines.push('');
+            lines.push(timeLine);
+          }
+        } else {
+          lines.push(instantText);
+          if (timeLine) lines.push(timeLine);
+        }
+
+      } else if (currentCat === 'inspect') {
+        // หมวด 12: ความสะอาดและพัฒนาพื้นที่ (12.1 – 12.6)
+        if (instantText === '__INSPECT_HOURLY__') {
+          lines.push(`รายงานทำความสะอาดพื้นที่บริเวณรอบกองร้อยและห้องกระซับ ชั่วโมงที่ ${inspectHrVal || '1'}`);
+        } else {
+          lines.push(instantText);
+        }
+        if (timeLine) lines.push(timeLine);
+
+      } else if (currentCat === 'phone') {
+        // หมวด 4: โทรศัพท์ (4.1 – 4.12)
+        const pNote = ($('phoneExtraNote')?.value || '').trim();
+        if (phoneSwapMode) {
+          const retN = normalizeToken($('swapReturnNum').value) || '(หมายเลข)';
+          const borN = normalizeToken($('swapBorrowNum').value) || '(หมายเลข)';
+          if (phoneSwapMode === 'swap_daily') {
+            phoneSwapOverride = `สับเปลี่ยนโทรศัพท์ประจำวัน\nคืนหมายเลข ${retN} เบิกหมายเลข ${borN}`;
+            lines.push(phoneSwapOverride);
+            if (timeLine) {
+              lines.push('');
+              lines.push(timeLine);
+            }
+          } else {
+            phoneSwapOverride = `คืนโทรศัพท์หมายเลข ${retN}\nเบิกโทรศัพท์หมายเลข ${borN}`;
+            lines.push(phoneSwapOverride);
+            if (timeLine) lines.push(timeLine);
+          }
+        } else if (phoneTpl === 'p4_1') {
+          lines.push(`เบิกโทรศัพท์ประจำวันหมายเลข ${numStr || '(หมายเลข)'}`);
+          lines.push(pNote || 'สำหรับประจำที่กองร้อยช่วงเช้า');
+          if (timeLine) lines.push(timeLine);
+        } else if (phoneTpl === 'p4_2') {
+          lines.push('เบิกโทรศัพท์เสมียน');
+          lines.push('');
+          lines.push(`หมายเลข ${numStr || '(หมายเลข)'}${pNote ? ' ' + pNote : ''}`);
+          if (timeLine) {
+            lines.push('');
+            lines.push(timeLine);
+          }
+        } else if (phoneTpl === 'p4_3') {
+          lines.push('เบิกโทรศัพท์เสมียน');
+          lines.push('');
+          const multiRaw = ($('phoneMultiLines')?.value || '').split('\n').map(x => x.trim()).filter(Boolean);
+          if (multiRaw.length > 0) {
+            multiRaw.forEach(r => lines.push(r.startsWith('หมายเลข') ? r : `หมายเลข ${r}`));
+          } else if (rawNums.length > 0) {
+            rawNums.forEach(n => lines.push(`หมายเลข ${n}${pNote ? ' ' + pNote : ''}`));
+          } else {
+            lines.push(`หมายเลข (หมายเลข) ${pNote || '(วัตถุประสงค์)'}`);
+            lines.push(`หมายเลข (หมายเลข) ${pNote || '(วัตถุประสงค์)'}`);
+          }
+          if (timeLine) {
+            lines.push('');
+            lines.push(timeLine);
+          }
+        } else if (phoneTpl === 'p4_4') {
+          lines.push('คืนโทรศัพท์เสมียน');
+          lines.push(`หมายเลข ${numStr || '(หมายเลข)'}`);
+          if (timeLine) lines.push(timeLine);
+        } else if (phoneTpl === 'p4_5') {
+          lines.push('ส่งคืนโทรศัพท์เสมียน');
+          lines.push(`หมายเลข ${numStr || '(หมายเลข)'}`);
+          if (timeLine) lines.push(timeLine);
+        } else if (phoneTpl === 'p4_8') {
+          lines.push('เบิกโทรศัพท์นักเรียน');
+          lines.push(`หมายเลข ${numStr || '(หมายเลข)'}`);
+          if (timeLine) lines.push(timeLine);
+        } else if (phoneTpl === 'p4_9') {
+          lines.push('ส่งคืนโทรศัพท์นักเรียน');
+          lines.push(`หมายเลข ${numStr || '(หมายเลข)'}`);
+          if (timeLine) lines.push(timeLine);
+        } else if (phoneTpl === 'p4_10') {
+          const devCnt = ($('phoneDeviceCount')?.value || '').trim() || String(Math.max(1, numCount));
+          lines.push(`เบิกโทรศัพท์จนท.โทรศัพท์ ${numStr || '(หมายเลข)'}`);
+          lines.push(`จำนวน ${devCnt} เครื่อง`);
+          if (timeLine) lines.push(timeLine);
+        } else if (phoneTpl === 'p4_11') {
+          lines.push('เบิกโทรศัพท์ส่วนตัว ส่งคืน นักเรียน และเจ้าหน้าที่');
+          if (timeLine) lines.push(timeLine);
+        } else if (phoneTpl === 'p4_12') {
+          lines.push('กิจกรรมให้พลทหารใช้โทรศัพท์ส่วนตัว');
+          if (timeLine) lines.push(timeLine);
+        } else {
+          const title = $('phoneTitle').value.trim() || 'เบิกโทรศัพท์ประจำวัน';
+          lines.push(title);
+          if (numStr) lines.push(`หมายเลข ${numStr}`);
+          if (pNote) lines.push(pNote);
+          if (timeLine) lines.push(timeLine);
+        }
+
+      } else if (currentCat === 'duty') {
+        // หมวด 5: เจ้าหน้าที่ — สำนวนต้นฉบับ + จำกัดจำนวน/หมายเลขไว้เฉพาะรายงานภายในที่ได้รับอนุญาต
+        const extra = $('dutyExtraNote').value.trim();
+        const teamInfo = DUTY_TEAMS[dutyTeam] || { role: 'เจ้าหน้าที่', place: '' };
+        const customRole = dutyTeam === 'other_staff' ? ($('dutyCustomRoleInput')?.value || '').trim() : '';
+        const roleDisplay = cleanDutyRoleTitle(customRole || teamInfo.role);
+        const includeInternal = !!$('dutyIncludeInternal')?.checked;
+
+        if (includeInternal) {
+          lines.push(numCount > 0 ? `${roleDisplay} ${numCount} นาย` : roleDisplay);
+          if (numStr) lines.push(`หมายเลข ${numStr}`);
+        } else {
+          lines.push(roleDisplay);
+        }
+
+        const place = ($('dutyPlaceInput') ? $('dutyPlaceInput').value : (teamInfo.place || '')).trim();
+        let phrase = 'ออกไปปฏิบัติหน้าที่';
+        if (dutyDir === 'out') phrase = 'ออกไปปฏิบัติหน้าที่';
+        else if (dutyDir === 'go') phrase = 'เดินทางไปปฏิบัติหน้าที่';
+        else if (dutyDir === 'back_short') phrase = 'กลับจากปฏิบัติหน้าที่';
+        else if (dutyDir === 'back') phrase = 'กลับจากปฏิบัติหน้าที่ มาถึงกองร้อย';
+        else if (dutyDir === 'clean') phrase = 'ทำความสะอาดหน้ากองร้อย';
+
+        if (includeInternal && place && (dutyDir === 'out' || dutyDir === 'go')) {
+          phrase += place.startsWith('ที่') || place.startsWith('บริเวณ') || place.startsWith('จุด') ? ` ${place}` : ` ${place}`;
+        }
+        lines.push(phrase);
+        if (extra) lines.push(extra);
+        if (timeLine) lines.push(timeLine);
+
+      } else if (currentCat === 'formation') {
+        // หมวด 6: แถวและการเดินทาง (6.1 – 6.4) — จำกัดจำนวนกำลังพลและสถานที่ไว้เฉพาะรายงานภายใน
+        const includeInternal = !!$('formIncludeInternal')?.checked;
+        const cnt = $('formCountInput').value.trim();
+        if (includeInternal && cnt && Number(cnt) > 0) {
+          lines.push(`นักเรียน ${cnt} นาย`);
+        }
+
+        const customAct = ($('formCustomAct')?.value || '').trim();
+        if (formMode === 'f6_1') {
+          lines.push('แถวไปรับประทานอาหารที่โรงเลี้ยง');
+        } else if (formMode === 'f6_2') {
+          lines.push('แถวหน้ากองร้อยกลับจากรับประทานอาหารโรงเลี้ยง');
+        } else if (formMode === 'f6_3') {
+          if (customAct) {
+            lines.push(customAct);
+          } else if (formPreset === 'rehab_train') {
+            lines.push('แถวเดินทางไปอบรมฟื้นฟูสมรรถภาพผู้เคยใช้ยาเสพติด');
+          } else if (formPreset === 'general_train') {
+            lines.push('แถวหน้ากองร้อย เดินทางไปเข้ารับการอบรม');
+          } else if (formPreset === 'parade_rehearse') {
+            lines.push('แถวหน้ากองร้อย เดินทางไปร่วมซักซ้อมขั้นตอนสวนสนาม');
+          } else if (formPreset === 'puntu_shop') {
+            lines.push('แถวหน้ากองร้อย เดินทางไปร้านค้าสวัสดิการศูนย์ฝึกทหารใหม่');
+          } else if (formPreset === 'flag_line') {
+            lines.push('แถวนักเรียนพลฯ แถวรับธง');
+          } else if (formPreset === 'fire_class') {
+            lines.push('แถวเรียนวิชาเครื่องมือดับไฟใหญ่');
+          } else {
+            lines.push('แถวเดินทางไปเข้าร่วมการประชาสัมพันธ์และคัดเลือกหน่วย');
+          }
+        } else if (formMode === 'f6_4') {
+          if (customAct) {
+            lines.push(customAct.startsWith('กลับ') || customAct.startsWith('แถว') ? customAct : `แถวหน้ากองร้อยกลับจาก${customAct}`);
+          } else if (formPreset === 'rehab_train') {
+            lines.push('แถวหน้ากองร้อยกลับจากอบรมฟื้นฟูสมรรถภาพผู้เคยใช้ยาเสพติด');
+          } else if (formPreset === 'general_train') {
+            lines.push('แถวหน้ากองร้อยกลับจากการอบรม');
+          } else if (formPreset === 'parade_rehearse') {
+            lines.push('แถวหน้ากองร้อยกลับจากการซักซ้อมขั้นตอนสวนสนาม');
+          } else if (formPreset === 'puntu_shop') {
+            lines.push('แถวหน้ากองร้อยกลับจากร้านค้าสวัสดิการศูนย์ฝึกทหารใหม่');
+          } else if (formPreset === 'flag_line') {
+            lines.push('แถวหน้ากองร้อยกลับจากแถวรับธง');
+          } else if (formPreset === 'fire_class') {
+            lines.push('แถวหน้ากองร้อยกลับจากเรียนวิชาเครื่องมือดับไฟใหญ่');
+          } else {
+            lines.push('แถวหน้ากองร้อยกลับจากการประชาสัมพันธ์และคัดเลือกหน่วย');
+          }
+        }
+
+        if (includeInternal) {
+          const fExtra = ($('formExtraNote')?.value || '').trim();
+          if (fExtra) lines.push(fExtra);
+        }
         if (timeLine) lines.push(timeLine);
 
       } else if (currentCat === 'study') {
+        // หมวด 7: การเรียนและการฝึก (7.1 – 7.4)
         const p1 = unitConfig.place1 || 'บริเวณสนามตะกร้อ';
         const p2 = unitConfig.place2 || 'บริเวณหน้ากองร้อย';
         const p3 = unitConfig.place3 || 'บริเวณห้องประชุมชั้นสอง';
@@ -3547,15 +4101,23 @@
           }
         } else {
           const cnt = $('studyCount').value.trim();
-          const subj = $('studySubject').value.trim();
+          const rawSubj = $('studySubject').value.trim();
+          const dest = ($('studyDest')?.value || '').trim();
           const hr = $('studyHour').value.trim();
           if (cnt && Number(cnt) > 0) lines.push(`นักเรียน ${cnt} นาย`);
-          if (subj) lines.push(subj);
+          if (rawSubj) {
+            const subjLine = /^(เรียน|การเรียน|อบรม|การอบรม|ฝึก|การฝึก|ทดสอบ)/.test(rawSubj) ? rawSubj : `เรียนวิชา${rawSubj}`;
+            lines.push(subjLine);
+          }
+          if (dest) {
+            lines.push(dest.startsWith('เดินทาง') ? dest : `เดินทางจากกองร้อยถึง${dest}`);
+          }
           if (hr) lines.push(hr);
         }
         if (timeLine) lines.push(timeLine);
 
       } else if (currentCat === 'gun') {
+        // หมวด 8: คลังอาวุธ (6 หมวดต้นฉบับ + แม่แบบภายในที่ได้รับอนุญาต)
         const total = Number($('gunTotal').value || 188);
         const used = Number($('gunUsed').value || 0);
         const remain = Math.max(0, total - used);
@@ -3568,6 +4130,14 @@
           lines.push('ก่อนเปิดคลังอาวุธ');
         } else if (gunMode === 'open') {
           lines.push('เปิดคลังอาวุธ');
+        } else if (gunMode === 'inspect_std') {
+          lines.push('ตรวจสอบคลังอาวุธ');
+        } else if (gunMode === 'withdraw_std') {
+          lines.push('เบิกอุปกรณ์');
+        } else if (gunMode === 'return_std') {
+          lines.push('คืนอุปกรณ์');
+        } else if (gunMode === 'close_std' || gunMode === 'lock_full') {
+          lines.push('ปิดคลังอาวุธ');
         } else if (gunMode === 'check_188') {
           lines.push('เช็คจำนวนอาวุธปืนในคลังอาวุธ');
           lines.push(`คงคลัง ${total} กระบอก`);
@@ -3575,14 +4145,10 @@
           lines.push('');
         } else if (gunMode === 'lock_inner') {
           lines.push('ปิดล็อกคลังอาวุธ 1 ชั้น ระหว่างเบิกใช้อาวุธปืน');
-        } else if (gunMode === 'lock_full') {
-          lines.push('ปิดล็อกคลังอาวุธ');
         } else if (gunMode === 'bayonet') {
           lines.push('เบิกดาบปลายปืนจากตู้ล็อกเกอร์ในคลังอาวุธ');
         } else if (gunMode === 'oil') {
           lines.push('เบิกน้ำมันหล่อลื่น');
-        } else if (gunMode === 'bayonet_oil') {
-          lines.push('เบิกดาบปลายปืนและน้ำมันหล่อลื่นจากคลังอาวุธ');
         } else if (gunMode === 'return') {
           lines.push('นักเรียนคืนปืนเข้าคลัง');
           lines.push('');
@@ -3610,19 +4176,67 @@
         if (timeLine) lines.push(timeLine);
 
       } else if (currentCat === 'parcel') {
+        // หมวด 9: พัสดุ (9.1 – 9.8 ตามแม่แบบต้นฉบับ)
         const rawLines = $('parcelLines').value.split('\n').map(x => x.trim()).filter(Boolean);
-        if (parcelMode === 'detail' && rawLines.length > 0) {
+        if (['p9_3', 'p9_4', 'p9_6', 'p9_7'].includes(parcelMode) && rawLines.length > 0) {
           $('parcelCount').value = rawLines.length;
         }
         const pCount = $('parcelCount').value.trim() || '0';
-        if (parcelMode === 'detail' && rawLines.length > 0) {
+        const dashLines = rawLines.length > 0 ? rawLines : ['(หมายเลข) - (รายการสิ่งของ)'];
+        const spaceLines = rawLines.length > 0
+          ? rawLines.map(l => l.replace(/\s*-\s*/, ' '))
+          : ['(หมายเลข) (รายการสิ่งของ)'];
+
+        if (parcelMode === 'p9_1') {
+          lines.push(`รับพัสดุ ${pCount} ชิ้น`);
+        } else if (parcelMode === 'p9_2') {
+          lines.push(`พัสดุมาส่งจำนวน ${pCount} ชิ้น`);
+        } else if (parcelMode === 'p9_3') {
           lines.push(`พัสดุทั้งหมด ${pCount} ชิ้น`);
           lines.push(`รับครบ ${pCount} ชิ้น`);
           lines.push('');
-          rawLines.forEach(l => lines.push(l));
+          dashLines.forEach(l => lines.push(l));
           lines.push('');
-        } else {
+        } else if (parcelMode === 'p9_4') {
+          lines.push(`พัสดุจำนวน ${pCount} ชิ้น`);
+          lines.push(`รับเรียบร้อยจำนวน ${pCount} ชิ้น`);
+          lines.push('');
+          dashLines.forEach(l => lines.push(l));
+          lines.push('');
+        } else if (parcelMode === 'p9_5') {
+          const recCnt = ($('parcelReceivedCount')?.value || '').trim() || '0';
+          const missRaw = ($('parcelMissingLines')?.value || '').split('\n').map(x => x.trim()).filter(Boolean);
+          lines.push(`พัสดุทั้งหมด ${pCount} ชิ้น`);
+          lines.push(`รับ ${recCnt} ชิ้น`);
+          lines.push('');
+          (missRaw.length > 0 ? missRaw : ['(หมายเลข) - (เหตุผลที่ยังไม่ได้รับ)']).forEach(m => lines.push(m));
+          lines.push('');
+          dashLines.forEach(l => lines.push(l));
+          lines.push('');
+        } else if (parcelMode === 'p9_6') {
+          lines.push(`พัสดุจำนวน ${pCount} ชิ้น`);
+          lines.push('');
+          spaceLines.forEach(l => lines.push(l));
+          lines.push('');
+        } else if (parcelMode === 'p9_7') {
+          lines.push(`นักเรียน ${pCount} นาย`);
+          lines.push('รับพัสดุคงค้าง');
+          dashLines.forEach(l => lines.push(l));
+        } else if (parcelMode === 'p9_8') {
+          const lateNum = normalizeToken($('parcelLateNum')?.value || '') || '(หมายเลข)';
+          const lateDate = ($('parcelLateDate')?.value || '').trim() || '(วันที่)';
+          const lateItems = ($('parcelLateItems')?.value || '').split('\n').map(x => x.trim()).filter(Boolean);
+          lines.push(`นักเรียนหมายเลข ${lateNum}`);
           lines.push(`รับพัสดุ ${pCount} ชิ้น`);
+          lines.push('');
+          if (lateItems.length > 0) {
+            lateItems.forEach(it => lines.push(it.startsWith('-') ? it : `- ${it}`));
+          } else {
+            lines.push('- (รายการสิ่งของ)');
+          }
+          lines.push('');
+          lines.push(`เนื่องจาก พัสดุส่งมาวันที่ ${lateDate} แต่ไม่ได้เข้ารับ`);
+          lines.push('');
         }
         if (timeLine) lines.push(timeLine);
       }
@@ -3938,7 +4552,8 @@
       const hasWork = photos.length > 0 || isManualEdit || !!extraTemplateOverride || val('numbers') || val('kbdNumInput') || val('leaveDue') || val('dutyExtraNote') || val('phoneExtraNote') || val('parcelLines') || NOTE_KEYS.some(k => val(k + 'Note'));
       if (hasWork && !window.confirm('ล้างข้อความที่พิมพ์/แก้ไว้ และรูปที่แนบไว้ทั้งหมด?\n(รายงานที่ส่งหรือบันทึกไปแล้วไม่ถูกลบ)')) return;
       NOTE_KEYS.forEach(k => { const el = $(k + 'Note'); if (el) el.value = ''; });
-      ['leaveDue', 'dutyExtraNote', 'phoneExtraNote', 'parcelLines', 'numbers', 'kbdNumInput', 'manualMessage'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+      ['leaveDue', 'dutyExtraNote', 'phoneExtraNote', 'phoneMultiLines', 'parcelLines', 'parcelMissingLines', 'parcelLateNum', 'parcelLateItems', 'formCustomAct', 'dutyCustomRoleInput', 'numbers', 'kbdNumInput', 'manualMessage'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+      if (phoneTpl === 'p4_1' && $('phoneExtraNote')) $('phoneExtraNote').value = 'สำหรับประจำที่กองร้อยช่วงเช้า';
       clearPhoto(); draft = null; localShareDraft = null; pendingSave = null;
       setCategory(currentCat); // resets manual-edit / extra-template state and re-selects the current preset
       if (autoClockEnabled) $('eventTime').value = thaiTime();
@@ -4149,6 +4764,32 @@
       $('toggleCatGridModeBtn').textContent = catGridExpanded ? '▴ ย่อแถบหมวด' : '⊞ กางหมวดทั้งหมด';
     };
 
+    const SHORT_CAT_NAMES = {
+      routine: 'กิจวัตร',
+      round: 'รอบ/น้ำ',
+      flag: 'ธง/อากาศ',
+      phone: 'โทรศัพท์',
+      duty: 'เจ้าหน้าที่',
+      formation: 'แถว/เดินทาง',
+      study: 'เรียน/ฝึก',
+      gun: 'คลังอาวุธ',
+      parcel: 'พัสดุ',
+      med: 'การแพทย์',
+      leave: 'การลา',
+      inspect: 'ความสะอาด',
+      welfare: 'สวัสดิการ',
+      office: 'ธุรการ',
+      incident: 'เหตุผิดปกติ'
+    };
+    const KNOWN_STD_CAT_NAMES = new Set([
+      ...BASE_CATS.map(c => c.name),
+      'เจ้าหน้าที่ปฏิบัติงาน',
+      'มว.แพทย์และโรงพยาบาล',
+      'สวัสดิการและกิจกรรมพิเศษ',
+      'งานธุรการและประกาศ',
+      'เหตุการณ์ทั่วไปและผิดปกติ'
+    ]);
+
     function setCategory(cat, fromUserTap = false) {
       if(!categoryConfig.items.some(c=>c.id===cat&&c.active)) return;
       const previous=currentCat;
@@ -4177,7 +4818,7 @@
 
       const cfg=categoryConfig.items.find(c=>c.id===cat);
       if (cfg) {
-        const shortName = (cfg.name === DEFAULT_CAT_NAMES[cfg.id] && SHORT_CAT_NAMES[cfg.id]) ? SHORT_CAT_NAMES[cfg.id] : cfg.name;
+        const shortName = (KNOWN_STD_CAT_NAMES.has(cfg.name) && SHORT_CAT_NAMES[cfg.id]) ? SHORT_CAT_NAMES[cfg.id] : cfg.name;
         const badgeText = `${cfg.icon} ${shortName}`;
         if ($('kbdActiveCatLabel')) $('kbdActiveCatLabel').textContent = badgeText;
         if ($('chatBubbleCatBadge')) $('chatBubbleCatBadge').textContent = badgeText;
@@ -4191,8 +4832,8 @@
         panel.append($('sharedNumbersBox'));
       }
 
-      const activePhoneBtn = cat === 'phone' ? document.querySelector('#panel-phone .tap-btn.active') : null;
-      const phoneNeedsNums = cat === 'phone' && !phoneSwapMode && !phoneSwapOverride && activePhoneBtn?.dataset?.noNums !== '1';
+      const activePhoneBtn = cat === 'phone' ? document.querySelector('#panel-phone [data-phone-type].active') : null;
+      const phoneNeedsNums = cat === 'phone' && !phoneSwapMode && !phoneSwapOverride && phoneTpl !== 'p4_3' && activePhoneBtn?.dataset?.noNums !== '1';
       $('sharedNumbersBox').hidden = !(['duty','med','leave'].includes(cat) || phoneNeedsNums);
 
       const catHeader = panel.querySelector('.cat-header');
@@ -4202,41 +4843,65 @@
       drawExtraTemplates(cfg, panel);
 
       if (cat === 'routine') {
-        const activeBtn = document.querySelector('#panel-routine .tap-btn.active') || document.querySelector('#panel-routine .tap-btn');
+        const activeBtn = document.querySelector('#panel-routine [data-instant].active') || document.querySelector('#panel-routine [data-instant]');
         if (activeBtn) {
           activeBtn.classList.add('active');
           instantText = activeBtn.dataset.instant;
           $('showTimeLine').checked = !activeBtn.dataset.notime;
+          if ($('routineEatBox')) $('routineEatBox').hidden = instantText !== '__ROUTINE_EAT__';
         }
       } else if (cat === 'inspect') {
-        const activeBtn = document.querySelector('#panel-inspect .tap-btn.active') || document.querySelector('#panel-inspect .tap-btn');
+        const activeBtn = document.querySelector('#panel-inspect [data-instant].active') || document.querySelector('#panel-inspect [data-instant]');
         if (activeBtn) {
           activeBtn.classList.add('active');
           instantText = activeBtn.dataset.instant;
+          if ($('inspectHourBox')) $('inspectHourBox').hidden = instantText !== '__INSPECT_HOURLY__';
         }
         $('showTimeLine').checked = true;
       } else if (cat === 'round') {
-        const activeBtn = document.querySelector('#panel-round .tap-btn.active') || document.querySelector('#panel-round .tap-btn');
+        const activeBtn = document.querySelector('#panel-round [data-instant].active') || document.querySelector('#panel-round [data-instant]');
         if (activeBtn) {
           activeBtn.classList.add('active');
           instantText = activeBtn.dataset.instant;
+          if ($('roundComboBox')) $('roundComboBox').hidden = instantText !== '__ROUND_WATER_COMBO__';
         }
         $('showTimeLine').checked = false;
       } else if (cat === 'flag') {
-        const activeBtn = document.querySelector('#panel-flag .flag-pill.active') || document.querySelector('#panel-flag .flag-pill');
-        if (activeBtn) {
-          activeBtn.classList.add('active');
-          instantText = activeBtn.dataset.instant;
+        if (flagSubTab === 'temp') {
+          $('showTimeLine').checked = false;
+        } else {
+          const activeBtn = document.querySelector('#flagPaneColor [data-instant].active') || document.querySelector('#flagPaneColor [data-instant]');
+          if (activeBtn) {
+            activeBtn.classList.add('active');
+            instantText = activeBtn.dataset.instant;
+          }
+          $('showTimeLine').checked = true;
         }
-        $('showTimeLine').checked = true;
       } else if (cat === 'duty') {
-        $('numbers').value = DUTY_TEAMS[dutyTeam]?.nums || '';
+        $('numbers').value = DUTY_TEAMS[dutyTeam]?.nums || '001';
         syncDutyPlaceUI(DUTY_TEAMS[dutyTeam]?.place || '');
+        if ($('dutyCustomRoleInput')) $('dutyCustomRoleInput').hidden = dutyTeam !== 'other_staff';
         $('showTimeLine').checked = true;
       } else if (cat === 'phone') {
-        const activePhone = document.querySelector('#panel-phone [data-phone-type].active');
-        if (activePhone) {
-          $('numbers').value = activePhone.dataset.phoneNum || '';
+        if (!phoneSwapMode && activePhoneBtn) {
+          $('numbers').value = activePhoneBtn.dataset.phoneNum || '';
+        }
+        $('showTimeLine').checked = true;
+      } else if (cat === 'formation') {
+        $('showTimeLine').checked = false;
+      } else if (cat === 'leave') {
+        $('showTimeLine').checked = false;
+      } else if (cat === 'welfare') {
+        const activeWel = document.querySelector('#panel-welfare [data-select-target="welfareType"] .tap-btn.active');
+        $('showTimeLine').checked = !activeWel?.dataset?.notime;
+      } else if (cat === 'office') {
+        if ($('officeDateInput') && !$('officeDateInput').value.trim()) {
+          $('officeDateInput').value = thaiShortDate(0);
+        }
+        $('showTimeLine').checked = false;
+      } else if (cat === 'parcel') {
+        if ($('parcelLateDate') && !$('parcelLateDate').value.trim()) {
+          $('parcelLateDate').value = thaiShortDate(-1);
         }
         $('showTimeLine').checked = true;
       } else {
@@ -4246,61 +4911,20 @@
       render();
     }
 
-    const SHORT_CAT_NAMES = {
-      routine: 'กิจวัตร',
-      round: 'รอบ/น้ำ',
-      flag: 'ธงสี',
-      phone: 'โทรศัพท์',
-      duty: 'จนท.เวร',
-      formation: 'เดินทาง',
-      study: 'การฝึก',
-      gun: 'คลังปืน',
-      parcel: 'พัสดุ',
-      med: 'มว.แพทย์',
-      leave: 'การลา',
-      inspect: 'ความสะอาด',
-      welfare: 'สวัสดิการ',
-      office: 'งานธุรการ',
-      incident: 'เหตุการณ์'
-    };
-    const DEFAULT_CAT_NAMES = Object.fromEntries(BASE_CATS.map(c => [c.id, c.name]));
-    const PRIMARY_CAT_SET = new Set(['routine', 'round', 'flag', 'phone', 'duty', 'formation', 'study', 'gun', 'parcel']);
-    let showExtraCats = false;
-
     function drawCategoryMenu() {
       const grid=$('catGrid'); grid.replaceChildren();
       const active=categoryConfig.items.filter(c=>c.active);
 
-      const primaryList = active.filter(c => PRIMARY_CAT_SET.has(c.id));
-      const extraList = active.filter(c => !PRIMARY_CAT_SET.has(c.id));
-      if (extraList.some(c => c.id === currentCat)) showExtraCats = true;
-
-      const makeCatBtn = (c) => {
+      active.forEach(c => {
         const b=elem('button',undefined,'mode-tab');
         b.type='button';
         b.dataset.cat=c.id;
         b.style.borderBottomColor = c.color;
-        const shortLabel = (c.name === DEFAULT_CAT_NAMES[c.id] && SHORT_CAT_NAMES[c.id]) ? SHORT_CAT_NAMES[c.id] : c.name;
+        const shortLabel = (KNOWN_STD_CAT_NAMES.has(c.name) && SHORT_CAT_NAMES[c.id]) ? SHORT_CAT_NAMES[c.id] : c.name;
         b.append(elem('span',c.icon,'ico'),elem('span',shortLabel));
         b.onclick=()=>setCategory(c.id, true);
-        return b;
-      };
-
-      primaryList.forEach(c => grid.append(makeCatBtn(c)));
-
-      if (extraList.length > 0) {
-        if (showExtraCats) {
-          extraList.forEach(c => grid.append(makeCatBtn(c)));
-        }
-        const moreBtn = elem('button', undefined, 'mode-tab more-toggle');
-        moreBtn.type = 'button';
-        moreBtn.append(elem('span', showExtraCats ? '▴' : '➕', 'ico'), elem('span', showExtraCats ? 'ซ่อนหมวดเพิ่มเติม' : `หมวดอื่นๆ (${extraList.length})`));
-        moreBtn.onclick = () => {
-          showExtraCats = !showExtraCats;
-          drawCategoryMenu();
-        };
-        grid.append(moreBtn);
-      }
+        grid.append(b);
+      });
 
       const filter=$('historyCat'), prev=filter.value;
       filter.replaceChildren(
@@ -4362,6 +4986,22 @@
       });
     }
 
+    function syncOfficeSubUI(val) {
+      if ($('officeDateBox')) $('officeDateBox').hidden = !['o14_1', 'o14_2', 'o14_3'].includes(val);
+      if ($('officeDetailBox')) $('officeDetailBox').hidden = !['o14_3', 'o14_4', 'o14_5', 'o14_6', 'o14_7'].includes(val);
+      if ($('officeCancelChips')) $('officeCancelChips').hidden = val !== 'o14_7';
+      if ($('officeDetailLabel')) {
+        const labels = {
+          o14_3: '📝 รายละเอียดเพิ่มเติมของตารางปฏิบัติ',
+          o14_4: '📝 รายละเอียดประกาศจากแผนกศึกษา',
+          o14_5: '📝 รายละเอียดที่ได้รับอนุญาตนำเรียน',
+          o14_6: '📝 รายละเอียดประชาสัมพันธ์',
+          o14_7: '📝 ชื่อกิจกรรมที่ยกเลิก'
+        };
+        $('officeDetailLabel').textContent = labels[val] || '📝 รายละเอียด';
+      }
+    }
+
     // Bind 1-Tap Buttons for Categories 10–15 (Replacing all Dropdowns!)
     document.querySelectorAll('[data-select-target]').forEach(group => {
       const targetId = group.dataset.selectTarget;
@@ -4370,22 +5010,78 @@
         btn.onclick = () => {
           group.querySelectorAll('.tap-btn').forEach(x => x.classList.remove('active'));
           btn.classList.add('active');
+          const val = btn.dataset.optVal;
           if (selectEl) {
-            const val = btn.dataset.optVal;
             if (![...selectEl.options].some(o => o.value === val)) {
               selectEl.append(new Option(val, val));
             }
             selectEl.value = val;
           }
-          if (targetId === 'leaveType' && $('leaveDueWrap')) {
-            $('leaveDueWrap').hidden = btn.dataset.optVal !== 'เริ่มลา';
+          if (targetId === 'leaveType') {
+            if ($('leaveDueWrap')) $('leaveDueWrap').hidden = val !== 'เริ่มลา';
+            $('showTimeLine').checked = false;
+          } else if (targetId === 'welfareType') {
+            if ($('welfareHourBox')) $('welfareHourBox').hidden = val !== '__WELFARE_VOL_HR__';
+            $('showTimeLine').checked = !btn.dataset.notime;
+          } else if (targetId === 'officeType') {
+            syncOfficeSubUI(val);
+            $('showTimeLine').checked = false;
+          } else if (targetId === 'incidentType' || targetId === 'medType') {
+            $('showTimeLine').checked = true;
           }
           render();
         };
       });
     });
 
-    // Bind Quick Note Chips for Categories 10–15
+    // Leave Reason 1-Tap Buttons (Cat 11)
+    document.querySelectorAll('#leaveReasonGroup [data-leave-go]').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#leaveReasonGroup .tap-btn').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        leaveReasonGo = btn.dataset.leaveGo;
+        leaveReasonBack = btn.dataset.leaveBack;
+        if ($('leaveNote')) $('leaveNote').value = '';
+        render();
+      };
+    });
+
+    // Welfare Hourly Pills (13.4)
+    document.querySelectorAll('#welfareHourPills [data-wel-hr]').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#welfareHourPills .tap-btn').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        welfareHrVal = btn.dataset.welHr;
+        render();
+      };
+    });
+
+    // Office Date & Cancel Chips (14.1–14.7)
+    if ($('officeDateInput')) $('officeDateInput').value = thaiShortDate(0);
+    if ($('officeDateTodayBtn')) {
+      $('officeDateTodayBtn').onclick = () => {
+        $('officeDateInput').value = thaiShortDate(0);
+        $('officeDateTodayBtn').classList.add('active');
+        $('officeDateTmrBtn')?.classList.remove('active');
+        render();
+      };
+    }
+    if ($('officeDateTmrBtn')) {
+      $('officeDateTmrBtn').onclick = () => {
+        $('officeDateInput').value = thaiShortDate(1);
+        $('officeDateTmrBtn').classList.add('active');
+        $('officeDateTodayBtn')?.classList.remove('active');
+        render();
+      };
+    }
+    document.querySelectorAll('#officeCancelChips [data-office-act]').forEach(ch => {
+      ch.onclick = () => {
+        $('officeNote').value = ch.dataset.officeAct;
+        render();
+      };
+    });
+
+    // Bind Quick Note Chips
     document.querySelectorAll('[data-note-target]').forEach(chip => {
       chip.onclick = () => {
         const noteEl = $(chip.dataset.noteTarget);
@@ -4397,7 +5093,6 @@
       };
     });
 
-
     // Clear extraTemplateOverride when any standard button/input outside #extraTemplates is tapped
     document.querySelector('.workspace-controls').addEventListener('click', e => {
       if (e.target.closest('button') && !e.target.closest('#extraTemplates') && !e.target.closest('#step1Card')) {
@@ -4408,22 +5103,50 @@
       }
     }, true);
 
-    // Bind Flag Mode Switcher (ขึ้นธงสี...เรียบร้อย vs เปลี่ยนธง...ตามที่ มว.แพทย์แจ้ง)
-    document.querySelectorAll('#flagModeTabs [data-flag-mode]').forEach(mBtn => {
+    // Category 3: 🚩 ธงและสภาพอากาศ (สลับแท็บ ธงสี 3.1–3.4 vs รายงานอุณหภูมิ 3.5)
+    document.querySelectorAll('#flagModeTabs [data-flag-tab]').forEach(mBtn => {
       mBtn.onclick = () => {
-        const mode = mBtn.dataset.flagMode;
-        document.querySelectorAll('#flagModeTabs .sub-tab-btn').forEach(x => x.classList.toggle('active', x.dataset.flagMode === mode));
-        document.querySelectorAll('#flagColorGrid .flag-pill').forEach(pill => {
-          const col = pill.dataset.flagColor;
-          pill.dataset.instant = mode === 'change'
-            ? `เปลี่ยนธง${col}ตามที่ มว.แพทย์แจ้ง`
-            : `ขึ้นธงสี${col}เรียบร้อย`;
-        });
-        const activePill = document.querySelector('#flagColorGrid .flag-pill.active') || document.querySelector('#flagColorGrid .flag-pill');
-        if (activePill) {
-          instantText = activePill.dataset.instant;
-          render();
-        }
+        flagSubTab = mBtn.dataset.flagTab;
+        document.querySelectorAll('#flagModeTabs .sub-tab-btn').forEach(x => x.classList.toggle('active', x.dataset.flagTab === flagSubTab));
+        $('flagPaneColor').hidden = flagSubTab !== 'flag';
+        $('flagPaneTemp').hidden = flagSubTab !== 'temp';
+        $('showTimeLine').checked = flagSubTab !== 'temp';
+        render();
+      };
+    });
+
+    document.querySelectorAll('[data-temp-guide]').forEach(ch => {
+      ch.onclick = () => {
+        $('tempGuideline').value = ch.dataset.tempGuide;
+        render();
+      };
+    });
+
+    // Category 2: ⏰ รอบและน้ำพร้อมกัน (2.8)
+    document.querySelectorAll('#comboRoundPick [data-c-round]').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('#comboRoundPick .tap-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        comboRoundNum = b.dataset.cRound;
+        render();
+      };
+    });
+    document.querySelectorAll('#comboWaterPick [data-c-water]').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('#comboWaterPick .tap-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        comboWaterNum = b.dataset.cWater;
+        render();
+      };
+    });
+
+    // Category 12: 🧹 ทำความสะอาดตามชั่วโมง (12.6)
+    document.querySelectorAll('#inspectHourPills [data-ins-hr]').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('#inspectHourPills .tap-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        inspectHrVal = b.dataset.insHr;
+        render();
       };
     });
 
@@ -4432,11 +5155,21 @@
       const panelEl = $('panel-' + panelName);
       panelEl.querySelectorAll('[data-instant]').forEach(btn => {
         btn.onclick = async () => {
-          panelEl.querySelectorAll('.tap-btn, .flag-pill').forEach(x => x.classList.remove('active'));
+          const scopeEl = panelName === 'flag' ? $('flagPaneColor') : panelEl;
+          scopeEl.querySelectorAll('[data-instant]').forEach(x => x.classList.remove('active'));
           btn.classList.add('active');
           if (autoClockEnabled) $('eventTime').value = thaiTime();
           instantText = btn.dataset.instant;
           $('showTimeLine').checked = !btn.dataset.notime;
+          if (panelName === 'routine' && $('routineEatBox')) {
+            $('routineEatBox').hidden = instantText !== '__ROUTINE_EAT__';
+          }
+          if (panelName === 'round' && $('roundComboBox')) {
+            $('roundComboBox').hidden = instantText !== '__ROUND_WATER_COMBO__';
+          }
+          if (panelName === 'inspect' && $('inspectHourBox')) {
+            $('inspectHourBox').hidden = instantText !== '__INSPECT_HOURLY__';
+          }
           render();
           const text = buildCommandMessage();
           await copyText(text);
@@ -4445,7 +5178,20 @@
       });
     });
 
-    // Category 5: 📱 โทรศัพท์ (แยกแท็บ ส่วนเจ้าหน้าที่ vs ส่วนพลทหาร)
+    // Category 4: 📱 โทรศัพท์ (4.1 – 4.12 แยกแท็บ ส่วนเจ้าหน้าที่ vs ส่วนพลทหาร)
+    function syncPhoneSubUI() {
+      const showPurpose = !phoneSwapMode && ['p4_1', 'p4_2'].includes(phoneTpl);
+      if ($('phonePurposeGroup')) $('phonePurposeGroup').hidden = !showPurpose;
+      if ($('phoneMultiClerkBox')) $('phoneMultiClerkBox').hidden = !(!phoneSwapMode && phoneTpl === 'p4_3');
+      if ($('phoneDeviceCountBox')) $('phoneDeviceCountBox').hidden = !(!phoneSwapMode && phoneTpl === 'p4_10');
+    }
+
+    function syncMultiClerkNumbers() {
+      const matches = ($('phoneMultiLines')?.value || '').match(/\b\d{1,3}\b/g) || [];
+      const valid3 = [...new Set(matches.map(normalizeToken).filter(x => /^\d{3}$/.test(x)))];
+      $('numbers').value = valid3.join(' ');
+    }
+
     document.querySelectorAll('#phoneSubTabs [data-phone-tab]').forEach(tabBtn => {
       tabBtn.onclick = () => {
         const t = tabBtn.dataset.phoneTab;
@@ -4464,13 +5210,56 @@
         btn.classList.add('active');
         phoneSwapOverride = '';
         phoneSwapMode = '';
+        phoneTpl = btn.dataset.phoneTpl || 'p4_1';
         if ($('phoneSwapCustomBox')) $('phoneSwapCustomBox').hidden = true;
         $('phoneTitle').value = btn.dataset.phoneType;
-        $('numbers').value = btn.dataset.phoneNum || '';
-        $('sharedNumbersBox').hidden = btn.dataset.noNums === '1';
+        if (phoneTpl === 'p4_1' && !$('phoneExtraNote').value.trim()) {
+          $('phoneExtraNote').value = 'สำหรับประจำที่กองร้อยช่วงเช้า';
+        }
+        if (phoneTpl === 'p4_3') {
+          syncMultiClerkNumbers();
+          $('sharedNumbersBox').hidden = true;
+        } else {
+          $('numbers').value = btn.dataset.phoneNum || '';
+          $('sharedNumbersBox').hidden = btn.dataset.noNums === '1';
+        }
+        syncPhoneSubUI();
         render();
       };
     });
+
+    if ($('addPhoneMultiRowBtn')) {
+      $('addPhoneMultiRowBtn').onclick = () => {
+        const num = normalizeToken($('phoneMultiNumIn').value);
+        const obj = $('phoneMultiObjIn').value.trim();
+        if (!num && !obj) return;
+        const rowStr = `หมายเลข ${num || '(หมายเลข)'}${obj ? ' ' + obj : ''}`;
+        const cur = $('phoneMultiLines').value.trim();
+        $('phoneMultiLines').value = cur ? `${cur}\n${rowStr}` : rowStr;
+        $('phoneMultiNumIn').value = '';
+        $('phoneMultiObjIn').value = '';
+        syncMultiClerkNumbers();
+        render();
+      };
+    }
+    if ($('phoneMultiLines')) {
+      $('phoneMultiLines').addEventListener('input', () => {
+        syncMultiClerkNumbers();
+        render();
+      });
+    }
+    if ($('phoneDevMinus')) {
+      $('phoneDevMinus').onclick = () => {
+        $('phoneDeviceCount').value = Math.max(1, Number($('phoneDeviceCount').value || 1) - 1);
+        render();
+      };
+    }
+    if ($('phoneDevPlus')) {
+      $('phoneDevPlus').onclick = () => {
+        $('phoneDeviceCount').value = Number($('phoneDeviceCount').value || 1) + 1;
+        render();
+      };
+    }
 
     document.querySelectorAll('#panel-phone [data-phone-swap-mode]').forEach(btn => {
       btn.onclick = () => {
@@ -4482,6 +5271,7 @@
         if ($('phoneSwapCustomBox')) $('phoneSwapCustomBox').hidden = false;
         $('numbers').value = '';
         $('sharedNumbersBox').hidden = true;
+        syncPhoneSubUI();
         render();
       };
     });
@@ -4493,7 +5283,7 @@
       };
     });
 
-    // Category 6: 🛠 เวรปฏิบัติงาน (ไม่มีคำอธิบายเล็กบนปุ่ม + เลือกสถานที่ปฏิบัติหน้าที่อัตโนมัติ)
+    // Category 5: 👥 เจ้าหน้าที่ (ครบ 13 ประเภท + 5 สำนวนต้นฉบับ)
     function renderDutyTeams() {
       const grid = $('dutyTeamGrid');
       grid.replaceChildren();
@@ -4503,14 +5293,14 @@
         b.dataset.dutyTeam = key;
         b.className = 'tap-btn' + (dutyTeam === key ? ' active' : '');
         const title = document.createElement('strong');
-        const n = info.nums ? info.nums.split(/\s+/).length : 0;
-        title.textContent = info.role.replace(/^นักเรียน /, '') + ' (' + n + ' นาย)';
+        title.textContent = info.role.replace(/^นักเรียน\s*/, '').replace(/^จนท\.\s*/, '');
         b.append(title);
         b.onclick = () => {
           dutyTeam = key;
-          $('numbers').value = info.nums;
+          $('numbers').value = info.nums || '001';
           $('kbdNumInput').value = '';
           $('dutyExtraNote').value = '';
+          if ($('dutyCustomRoleInput')) $('dutyCustomRoleInput').hidden = key !== 'other_staff';
           syncDutyPlaceUI(info.place || '');
           renderDutyTeams();
           render();
@@ -4521,47 +5311,59 @@
 
     document.querySelectorAll('#dutyStatusGrid [data-duty-dir]').forEach(btn => {
       btn.onclick = () => {
-        document.querySelectorAll('#dutyStatusGrid .status-btn').forEach(x => x.classList.remove('active'));
+        document.querySelectorAll('#dutyStatusGrid [data-duty-dir]').forEach(x => x.classList.remove('active'));
         btn.classList.add('active');
         dutyDir = btn.dataset.dutyDir;
         render();
       };
     });
 
-    // Category 7: 🚶 แถวเดินทางส่วนรวม
+    if ($('dutyIncludeInternal')) $('dutyIncludeInternal').onchange = render;
+
+    // Category 6: 🚶 แถวและการเดินทาง (6.1 – 6.4)
+    document.querySelectorAll('#panel-formation [data-form-mode]').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('#panel-formation [data-form-mode]').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        formMode = b.dataset.formMode;
+        if ($('formActivityBox')) $('formActivityBox').hidden = !['f6_3', 'f6_4'].includes(formMode);
+        render();
+      };
+    });
+
     document.querySelectorAll('#formPresetGroup .tap-btn').forEach(b => {
       b.onclick = () => {
         document.querySelectorAll('#formPresetGroup .tap-btn').forEach(x => x.classList.remove('active'));
         b.classList.add('active');
         formPreset = b.dataset.formPreset;
+        if ($('formCustomAct')) $('formCustomAct').value = '';
         render();
       };
     });
 
-    document.querySelectorAll('#formDirGroup .status-btn').forEach(b => {
-      b.onclick = () => {
-        document.querySelectorAll('#formDirGroup .status-btn').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        formDir = b.dataset.formDir;
-        render();
-      };
-    });
+    if ($('formIncludeInternal')) $('formIncludeInternal').onchange = render;
 
-    // Category 8: 📚 การฝึก & เรียนวิชา (Sub-tabs & collapsible hourly class)
+    // Category 7: 📚 การเรียนและการฝึก (7.1 – 7.4)
     document.querySelectorAll('#studySubTabs [data-study-tab]').forEach(btn => {
       btn.onclick = () => {
         const t = btn.dataset.studyTab;
         document.querySelectorAll('#studySubTabs .sub-tab-btn').forEach(x => x.classList.toggle('active', x.dataset.studyTab === t));
-        $('studyPaneField').hidden = t !== 'field';
+        $('studyPaneMain').hidden = t !== 'main';
+        $('studyPanePtSong').hidden = t !== 'pt_song';
         $('studyPaneOther').hidden = t !== 'other';
+        if (t === 'main') {
+          studyQuickOverride = '';
+          document.querySelectorAll('#studyQuickGrid .tap-btn').forEach(x => x.classList.remove('active'));
+        } else if (t === 'pt_song') {
+          const firstPt = $('studyPanePtSong').querySelector('[data-study-quick]');
+          if (firstPt && !studyQuickOverride) firstPt.click();
+        } else if (t === 'other') {
+          const firstOth = $('studyPaneOther').querySelector('[data-study-quick]');
+          if (firstOth && !studyQuickOverride) firstOth.click();
+        }
+        render();
       };
     });
-
-    $('toggleStudyClassBtn').onclick = () => {
-      const nextHidden = !$('studyClassBox').hidden;
-      $('studyClassBox').hidden = nextHidden;
-      $('studyClassArrow').textContent = nextHidden ? '▾' : '▴';
-    };
 
     document.querySelectorAll('[data-study-subj]').forEach(ch => {
       ch.onclick = () => {
@@ -4572,7 +5374,33 @@
       };
     });
 
-    // Category 8: 📚 การฝึก & เรียนวิชา
+    document.querySelectorAll('[data-study-dest]').forEach(ch => {
+      ch.onclick = () => {
+        studyQuickOverride = '';
+        document.querySelectorAll('#studyQuickGrid .tap-btn').forEach(x => x.classList.remove('active'));
+        $('studyDest').value = ch.dataset.studyDest;
+        render();
+      };
+    });
+
+    if ($('studyDest')) {
+      $('studyDest').addEventListener('input', () => {
+        studyQuickOverride = '';
+        render();
+      });
+    }
+
+    if ($('studyTestRoundIn')) {
+      $('studyTestRoundIn').addEventListener('input', () => {
+        const v = $('studyTestRoundIn').value.trim();
+        if (v) {
+          document.querySelectorAll('#studyQuickGrid .tap-btn').forEach(x => x.classList.remove('active'));
+          studyQuickOverride = `ทดสอบร่างกายครั้งที่ ${v}`;
+          render();
+        }
+      });
+    }
+
     document.querySelectorAll('#studyQuickGrid [data-study-quick]').forEach(b => {
       b.onclick = async () => {
         document.querySelectorAll('#studyQuickGrid .tap-btn').forEach(x => x.classList.remove('active'));
@@ -4604,7 +5432,7 @@
       render();
     });
 
-    // Category 9: 🔫 คลังอาวุธ
+    // Category 8: 🔒 คลังอาวุธ
     document.querySelectorAll('#panel-gun [data-gun-mode]').forEach(b => {
       b.onclick = () => {
         document.querySelectorAll('#panel-gun [data-gun-mode]').forEach(x => x.classList.remove('active'));
@@ -4614,29 +5442,38 @@
       };
     });
 
-    document.querySelectorAll('[data-gun-used]').forEach(b => {
-      b.onclick = () => {
-        $('gunUsed').value = b.dataset.gunUsed;
-        if (gunMode !== 'withdraw' && gunMode !== 'return') {
-          gunMode = 'withdraw';
-          document.querySelectorAll('#panel-gun [data-gun-mode]').forEach(x => {
-            x.classList.toggle('active', x.dataset.gunMode === 'withdraw');
-          });
-        }
-        render();
-      };
-    });
-
     $('gunWithBayonet').onchange = render;
 
-    // Category 10: 📦 พัสดุ
+    // Category 9: 📦 พัสดุ (9.1 – 9.8)
+    function syncParcelSubUI() {
+      const needsDetail = ['p9_3', 'p9_4', 'p9_5', 'p9_6', 'p9_7'].includes(parcelMode);
+      $('parcelDetailBox').hidden = !needsDetail;
+      if ($('parcelIncompleteBox')) $('parcelIncompleteBox').hidden = parcelMode !== 'p9_5';
+      if ($('parcelLateBox')) $('parcelLateBox').hidden = parcelMode !== 'p9_8';
+      if ($('parcelCountLabel')) {
+        $('parcelCountLabel').textContent = parcelMode === 'p9_7' ? 'จำนวนนักเรียน (นาย):' : 'จำนวนพัสดุ (ชิ้น):';
+      }
+      if (parcelMode === 'p9_8' && $('parcelLateDate') && !$('parcelLateDate').value.trim()) {
+        $('parcelLateDate').value = thaiShortDate(-1);
+      }
+    }
+
     document.querySelectorAll('#parcelSubGroup .tap-btn').forEach(b => {
       b.onclick = () => {
         parcelMode = b.dataset.parcelMode;
         document.querySelectorAll('#parcelSubGroup .tap-btn').forEach(x => {
           x.classList.toggle('active', x.dataset.parcelMode === parcelMode);
         });
-        $('parcelDetailBox').hidden = parcelMode !== 'detail';
+        syncParcelSubUI();
+        render();
+      };
+    });
+
+    document.querySelectorAll('[data-pmiss-reason]').forEach(ch => {
+      ch.onclick = () => {
+        const cur = $('parcelMissingLines').value.trim();
+        const reason = ch.dataset.pmissReason;
+        $('parcelMissingLines').value = cur ? `${cur}\n001 - ${reason}` : `001 - ${reason}`;
         render();
       };
     });
@@ -4668,7 +5505,8 @@
       const num = normalizeToken($('parcelNumIn').value);
       const item = $('parcelItemIn').value.trim();
       if (!num && !item) return;
-      const line = num && item ? `${num} - ${item}` : [num, item].filter(Boolean).join(' ');
+      const sep = parcelMode === 'p9_6' ? ' ' : ' - ';
+      const line = num && item ? `${num}${sep}${item}` : [num, item].filter(Boolean).join(' ');
       const cur = $('parcelLines').value.trim();
       $('parcelLines').value = cur ? (cur + '\n' + line) : line;
       $('parcelNumIn').value = '';
@@ -4685,14 +5523,11 @@
     });
 
     $('sampleParcelBtn').onclick = () => {
+      const sep = parcelMode === 'p9_6' ? ' ' : ' - ';
       $('parcelLines').value = [
-        '001 - วิกผม',
-        '002 - ครีมล้างหน้า',
-        '003 - ขนม มาม่า นม',
-        '004 - รูป พาวเวอร์แบงค์ แป้ง ยา',
-        '005 - สบู่ โฟมล้างหน้า ยาสีฟัน แป้ง ยาสระผม',
-        '006 - แก้ว ยาสีฟัน สบู่ แมส สายชาร์จ น้ำ',
-        '007 - หนังสือ'
+        `001${sep}ของใช้ส่วนตัว`,
+        `002${sep}ครีมล้างหน้า`,
+        `003${sep}ขนม มาม่า นม`
       ].join('\n');
       render();
     };
@@ -5113,7 +5948,7 @@
         const b = elem('button', '📲 คัดลอก / ส่ง LINE', 'btn-sm');
         b.onclick = () => openShare(r);
         c.append(row, elem('p', r.message, 'preview'));
-        if(['med','leave'].includes(reportCat(r)) && r.numbers) {const detail=elem('p','ข้อมูลภายใน — หมายเลข '+r.numbers+(reportCat(r)==='leave'&&r.note?' • กำหนดกลับ '+r.note.replace('T',' '):'')); c.append(detail);}
+        if(['duty','med','leave'].includes(reportCat(r)) && r.numbers) {const detail=elem('p','ข้อมูลภายใน — หมายเลข '+r.numbers+(reportCat(r)==='leave'&&r.note?' • กำหนดกลับ '+r.note.replace('T',' '):'')); c.append(detail);}
         if(r.localPhotoCount) c.append(elem('small', 'รูปแนบชั่วคราว '+r.localPhotoCount+' รูป • ไม่ได้เก็บใน Drive'));
         c.append(b);
         list.append(c);
@@ -5490,27 +6325,34 @@
     let staffData = null;
     let staffBusy = false;
     let staffDirty = false;
+    const STANDARD_DUTY_GROUPS = [
+      { id: 'table', name: 'เวรโต๊ะ', nums: '001 002 003 004 005', active: true },
+      { id: 'islam', name: 'เวรโต๊ะอิสลาม', nums: '001', active: true },
+      { id: 'clerk', name: 'เสมียน', nums: '001 002', active: true },
+      { id: 'phone_staff', name: 'โทรศัพท์', nums: '001', active: true },
+      { id: 'pala', name: 'พลาธิการ', nums: '001 002 003', active: true },
+      { id: 'skr', name: 'ศกร.', nums: '001 002 003 004', active: true },
+      { id: 'agri', name: 'เกษตร', nums: '001 002', active: true },
+      { id: 'trans', name: 'ขนส่ง', nums: '001', active: true },
+      { id: 'grass', name: 'ตัดหญ้า', nums: '001 002', active: true },
+      { id: 'carpenter', name: 'ช่างไม้', nums: '001', active: true },
+      { id: 'traffic', name: 'จราจร', nums: '001', active: true },
+      { id: 'bkk', name: 'บก.กกฝ.', nums: '001', active: true },
+      { id: 'other_staff', name: 'เจ้าหน้าที่อื่น ๆ', nums: '001', active: true }
+    ];
+
     let demoStaff = {
       revision: 0,
       updatedAt: '',
       updatedBy: '',
-      groups: [
-        { id: 'table', name: 'จนท. เวรโต๊ะ', nums: '001 002 003 004 005', active: true },
-        { id: 'islam', name: 'จนท. เวรโต๊ะอิสลาม', nums: '001', active: true },
-        { id: 'skr', name: 'จนท. ศกร.', nums: '001 002 003 004', active: true },
-        { id: 'pala', name: 'จนท. พลาธิการ', nums: '001 002 003', active: true },
-        { id: 'grass', name: 'จนท. ตัดหญ้า', nums: '001 002', active: true },
-        { id: 'trans', name: 'จนท. ขนส่ง', nums: '001', active: true },
-        { id: 'phone_staff', name: 'เจ้าหน้าที่โทรศัพท์', nums: '001', active: true },
-        { id: 'clerk', name: 'เจ้าหน้าที่เสมียน', nums: '001 002', active: true }
-      ]
+      groups: JSON.parse(JSON.stringify(STANDARD_DUTY_GROUPS))
     };
 
     function demoDutyRoster() {
       const o = {};
       demoStaff.groups.filter(g => g.active).forEach(g => {
         const { cleanName, customPlace } = splitGroupNameAndPlace(g.name);
-        o[g.id] = { role: 'นักเรียน ' + cleanName, nums: g.nums, place: inferDutyPlace(g.id, cleanName, customPlace) };
+        o[g.id] = { role: cleanName, nums: g.nums, place: inferDutyPlace(g.id, cleanName, customPlace) };
       });
       o.med = { role: 'นักเรียน', nums: '', place: 'มว.แพทย์' };
       return o;
@@ -5525,6 +6367,13 @@
             return [k, { ...info, role: cleanName, place: inferDutyPlace(k, cleanName, customPlace || info.place) }];
           })
       );
+      // Ensure all 13 standard staff types from the Master Spec are available
+      const existingRoles = Object.values(DUTY_TEAMS).map(v => String(v.role || '').replace(/^(นักเรียน|เจ้าหน้าที่|จนท\.?)\s*/g, '').trim());
+      STANDARD_DUTY_GROUPS.forEach(sg => {
+        if (!DUTY_TEAMS[sg.id] && !existingRoles.some(r => r && (r === sg.name || r.includes(sg.name) || sg.name.includes(r)))) {
+          DUTY_TEAMS[sg.id] = { role: sg.name, nums: sg.nums, place: inferDutyPlace(sg.id, sg.name, '') };
+        }
+      });
       if (!Object.hasOwn(DUTY_TEAMS, dutyTeam)) dutyTeam = Object.keys(DUTY_TEAMS)[0] || '';
       if (DUTY_TEAMS[dutyTeam]) syncDutyPlaceUI(DUTY_TEAMS[dutyTeam].place || '');
       renderDutyTeams();
