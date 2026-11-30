@@ -961,32 +961,14 @@
     .upload-help {
       display: block;
       color: #f0f9ff;
-      font-size: 11.5px;
+      font-size: 12px;
       margin: 4px 0;
-    }
-
-    /* Auto-collapse multi-step photo buttons & hints when NO photos are attached! */
-    #step3Dock:not(.has-photos) #photoProgress,
-    #step3Dock:not(.has-photos) #sendPhotosBtn,
-    #step3Dock:not(.has-photos) #sendBothBtn,
-    #step3Dock:not(.has-photos) #sendModeHint {
-      display: none !important;
-    }
-
-    #step3Dock.has-photos #fastCopyBtn {
-      grid-column: 1 / -1;
-      min-height: 36px;
-      font-size: 13px;
     }
 
     .dock-btn-row {
       display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 8px;
-    }
-
-    #step3Dock.has-photos .dock-btn-row {
       grid-template-columns: 1fr 1fr;
+      gap: 7px;
     }
 
     /* Clean Collapsible Accordion for Settings & Modals */
@@ -2754,7 +2736,7 @@
               <textarea id="manualMessage" class="preview-edit" hidden></textarea>
             </div>
 
-            <!-- Compact Composer Toolbar (Time + Photo + Edit + Clear) -->
+            <!-- Compact Composer Toolbar (Time + Photo + Edit) -->
             <div class="dock-top">
               <div class="clock-pill">
                 <input id="eventTime" type="time" required>
@@ -2762,16 +2744,13 @@
               </div>
 
               <div class="dock-right-tools">
-                <label style="font-size:12px;display:flex;align-items:center;gap:3px;cursor:pointer;color:#f0f9ff;white-space:nowrap">
-                  <input type="checkbox" id="showTimeLine" checked style="width:15px;height:15px;min-height:auto">
+                <label style="font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer;color:#f0f9ff;white-space:nowrap">
+                  <input type="checkbox" id="showTimeLine" checked style="width:16px;height:16px;min-height:auto">
                   <span>เวลา</span>
                 </label>
                 <button type="button" id="cameraTopBtn" class="upload-main">📷 <span id="photoBadgeText">0/30</span></button>
-                <button type="button" id="toggleEditBtn" class="btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;border:0;min-height:30px;padding:3px 8px;font-size:12px;white-space:nowrap">
+                <button type="button" id="toggleEditBtn" class="btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;border:0;min-height:30px;padding:3px 9px;font-size:12.5px;white-space:nowrap">
                   ✏️ แก้
-                </button>
-                <button type="button" id="clearComposeBtn" class="btn-sm" title="ล้างข้อความและรูป" style="background:rgba(255,255,255,0.14);color:#fff;border:0;min-height:30px;padding:3px 7px;font-size:12px;white-space:nowrap">
-                  🗑️
                 </button>
               </div>
             </div>
@@ -2780,20 +2759,19 @@
             <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
 
             <div class="dock-btn-row">
-              <button type="button" id="fastCopyBtn" class="btn-copy-big">
-                📋 คัดลอกข้อความ
-              </button>
               <button type="button" id="fastSendLineBtn" class="btn-line-big">
-                💬 ส่งเข้า LINE
+                ① 💬 ส่งข้อความ
               </button>
               <button type="button" id="sendPhotosBtn" class="btn-copy-big" disabled>
                 ② 📷 ส่งรูป
               </button>
             </div>
-            <button type="button" id="sendBothBtn" class="btn-line-big" style="width:100%;margin-top:8px;background:#0f766e;box-shadow:none" disabled>
+            <button type="button" id="sendBothBtn" class="btn-line-big" style="width:100%;margin-top:7px;background:#0f766e;box-shadow:none" disabled>
               ⚡ ส่งข้อความ แล้วตามด้วยรูป
             </button>
             <p id="sendModeHint" class="upload-help" style="margin:5px 0 0"></p>
+            <button type="button" id="fastCopyBtn" class="btn-sm" style="margin-top:4px;min-height:30px">📋 คัดลอกข้อความ</button>
+            <button type="button" id="clearComposeBtn" class="btn-sm" style="margin:4px 0 0 6px;min-height:30px">🗑️ ล้างข้อความและรูป</button>
 
             <section id="photoContainer" hidden>
               <div class="row" style="margin-bottom:4px">
@@ -4611,7 +4589,7 @@
     // ⚡ one tap: save + send the text, then straight away open the photo share while the tap is still "fresh".
     async function handleSendBoth() {
       if (savingReport || processingPhotos) return;
-      if (!photos.length) return toast('ยังไม่ได้แนบรูป — ใช้ปุ่มส่งข้อความ');
+      if (!photos.length) return toast('ยังไม่ได้แนบรูป — ใช้ปุ่ม ① ส่งข้อความ');
       if (!demo && !liffMode() && isIOS() && !restrictedShare({ activity: 'CAT:' + currentCat }) && typeof navigator.share === 'function' && !sharePolicyBlocked()) {
         const text = reportText();
         if (!text) return toast('กรุณากรอกข้อความ');
@@ -5556,9 +5534,6 @@
     // Multi-image attachment (V1.0.3: up to 30 photos)
     function updatePhotoControls() {
       const busy = processingPhotos || savingReport;
-      const hasPic = photos.length > 0 || processingPhotos;
-      $('step3Dock').classList.toggle('has-photos', hasPic);
-      $('fastSendLineBtn').textContent = hasPic ? '① 💬 ส่งข้อความ' : '💬 ส่งเข้า LINE';
       $('cameraTopBtn').disabled = busy || photos.length >= MAX_PHOTOS;
       $('removePhoto').disabled = busy;
       $('fastSendLineBtn').disabled = busy;
