@@ -1225,7 +1225,7 @@
 
     #toast {
       position: fixed;
-      bottom: calc(18px + var(--safe-bottom));
+      bottom: calc(78px + var(--safe-bottom));
       left: 50%;
       transform: translateX(-50%);
       background: #069c56;
@@ -3857,7 +3857,7 @@
       const bb = $('sendBothBtn'); if (bb) bb.disabled = busy || !n;
       const fb = $('photoFollowBar');
       if (fb) {
-        const show = !!(draft && draft.followPrompt && draft.textSent && !draft.photosShared && n > 0 && !busy);
+        const show = !!(draft && draft.textSent && !draft.photosShared && n > 0 && !busy && draft.followPrompt !== false);
         fb.hidden = !show;
         if (show) fb.textContent = '📷 แตะที่นี่เพื่อส่งรูป ' + n + ' รูป ต่อจากข้อความ';
       }
@@ -3972,7 +3972,7 @@
           pendingSave = null; draft = null; localShareDraft = null; clearPhoto();
           toast(withText ? '✅ ส่งข้อความและรูปไปที่ LINE แล้ว • ตรวจในกลุ่มว่าครบ' : '✅ ส่งรูปแล้ว • ข้อความถูกคัดลอกไว้ ในแชทกดค้างช่องพิมพ์ → วาง → ส่ง');
         } else {
-          draft = { id: r.id, report: r, photoCount: snapshot.length, textSent: false, photosShared: false };
+          draft = { id: r.id, report: r, photoCount: snapshot.length, textSent: false, photosShared: false, followPrompt: snapshot.length > 0 };
           localShareDraft = { id: r.id, images: snapshot.slice() };
           toast(shareErr.name === 'AbortError' ? 'ยกเลิกการแชร์ • บันทึกรายงานไว้แล้ว กด ⚡ อีกครั้งเพื่อส่ง (ไม่สร้างรายงานซ้ำ)' : 'แชร์ไม่สำเร็จ (' + (shareErr.name || 'Error') + ') • ใช้ปุ่ม ① ② แทน');
         }
@@ -3982,10 +3982,21 @@
       } finally { savingReport = false; updatePhotoControls(); }
     }
 
+    function highlightFollowPhotoBtns() {
+      ['sendPhotosBtn', 'photoFollowBar'].forEach(id => {
+        const el = $(id);
+        if (!el || el.hidden) return;
+        el.classList.remove('pulse-step');
+        void el.offsetWidth;
+        el.classList.add('pulse-step');
+        setTimeout(() => el.classList.remove('pulse-step'), 6000);
+      });
+    }
+
     // ⚡ one tap: save + send the text, then straight away open the photo share while the tap is still "fresh".
     async function handleSendBoth() {
       if (savingReport || processingPhotos) return;
-      if (!photos.length) return toast('ยังไม่ได้แนบรูป — ใช้ปุ่ม ① ส่งข้อความ');
+      if (!photos.length) return toast('ยังไม่ได้แนบรูป — ใช้ปุ่มส่งข้อความ');
       if (!demo && !liffMode() && isIOS() && !restrictedShare({ activity: 'CAT:' + currentCat }) && typeof navigator.share === 'function' && !sharePolicyBlocked()) {
         const text = reportText();
         if (!text) return toast('กรุณากรอกข้อความ');
@@ -4008,19 +4019,34 @@
       }
       await handleFastSend();
       if (!draft || !draft.textSent) return; // failed, internal-only category, or the share window was opened: continue with ① / ②
-      if (!demo && !liffMode()) { draft.awaitReturn = true; return; } // LINE was opened for the text; ② is highlighted when the user comes back
+      draft.followPrompt = true;
+      updateSendButtons();
+      highlightFollowPhotoBtns();
+
+      const stayedOnPage = demo || liffMode() || autoSentIds.has(draft.id);
+      if (!stayedOnPage) {
+        draft.awaitReturn = true;
+        return; // External LINE app was opened for text; follow-up photo bar is ALREADY visible when user returns!
+      }
+      if (demo) {
+        return toast('✅ บันทึกข้อความตัวอย่างแล้ว • กดปุ่มสีเขียวด้านล่างเพื่อทดสอบส่งรูปต่อ');
+      }
       if (navigator.userActivation && !navigator.userActivation.isActive) {
-        const b = $('sendPhotosBtn'); b.classList.add('pulse-step'); setTimeout(() => b.classList.remove('pulse-step'), 6000);
-        return toast('ส่งข้อความแล้ว • เบราว์เซอร์ให้กด ② เองเพื่อส่งรูป');
+        return toast('✅ ส่งข้อความแล้ว • แตะปุ่มสีเขียวด้านล่างเพื่อส่งรูปต่อ');
       }
       await handleSendPhotos();
     }
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState !== 'visible' || !draft || !draft.awaitReturn || !photos.length) return;
-      draft.awaitReturn = false; draft.followPrompt = true; updateSendButtons();
-      const b = $('sendPhotosBtn'); b.classList.add('pulse-step'); setTimeout(() => b.classList.remove('pulse-step'), 6000);
+
+    function onReturnForPhotos() {
+      if (document.visibilityState === 'hidden' || !draft || !draft.awaitReturn || !photos.length || draft.photosShared) return;
+      draft.awaitReturn = false;
+      draft.followPrompt = true;
+      updateSendButtons();
+      highlightFollowPhotoBtns();
       toast('กลับมาแล้ว • แตะแถบสีเขียวด้านล่างเพื่อส่งรูปต่อ เลือกกลุ่มเดียวกับข้อความ');
-    });
+    }
+    document.addEventListener('visibilitychange', onReturnForPhotos);
+    window.addEventListener('focus', onReturnForPhotos);
 
     // iPhone: ① shares the TEXT with the native share sheet (one tap), then ② shares the photos (one tap). Report is saved alongside.
     async function sendTextFirstNative(text) {
@@ -4078,7 +4104,7 @@
           toast(demo ? 'บันทึกตัวอย่างแล้ว' : 'บันทึกแล้ว • รายงานนี้ใช้ภายในเท่านั้น ไม่ส่งเข้า LINE');
           return;
         }
-        draft = { id: r.id, report: r, photoCount: snapshot.length, textSent: false, photosShared: false };
+        draft = { id: r.id, report: r, photoCount: snapshot.length, textSent: false, photosShared: false, followPrompt: snapshot.length > 0 };
         localShareDraft = snapshot.length ? { id: r.id, images: snapshot.slice() } : null; // photos stay on screen for button ②
         if (snapshot.length) await persistDraft(); else await pendingClear();
         let how;
