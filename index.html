@@ -220,28 +220,26 @@
     }
 
     /* =====================================================
-       DESIGN #3: LINE CHAT ROOM (TOP) + QUICK-KEYBOARD (BOTTOM)
+       DESIGN #3: LINE CHAT ROOM (TOP) + SPACIOUS QUICK-KEYBOARD (BOTTOM)
        ===================================================== */
     @media (max-width: 899px) {
       main {
-        padding: 6px 6px calc(18px + var(--safe-bottom));
+        padding: 10px 10px calc(24px + var(--safe-bottom));
       }
 
       .live-dock {
         position: sticky;
-        top: 0;
+        top: 6px;
         z-index: 25;
       }
 
       .workspace-controls {
-        gap: 0 !important;
+        gap: 10px !important;
       }
 
       .workspace-controls > .card:not([hidden]) {
-        border-top-left-radius: 0;
-        border-top-right-radius: 0;
-        border-top: 0;
-        padding: 12px 10px 16px;
+        border-radius: 16px;
+        padding: 15px 13px 18px;
       }
     }
 
@@ -255,13 +253,13 @@
     main {
       max-width: 1280px;
       margin: auto;
-      padding: 10px 10px calc(24px + var(--safe-bottom));
+      padding: 12px 12px calc(28px + var(--safe-bottom));
     }
 
     .workspace-layout {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 12px;
     }
 
     .live-dock {
@@ -269,13 +267,13 @@
       flex-shrink: 0;
     }
 
-    /* Thumb-Zone Horizontal Category Strip (Like LINE Sticker Tab Bar above the keyboard!) */
+    /* Thumb-Zone Horizontal Category Strip (Spacious & Rounded) */
     .step-1-card {
       background: var(--navy);
-      padding: 6px 8px;
-      border-radius: 14px 14px 0 0;
+      padding: 9px 11px;
+      border-radius: 15px;
       border: 1.5px solid #234b73;
-      border-bottom: 2px solid var(--blue);
+      box-shadow: 0 3px 10px rgba(12, 34, 56, 0.12);
       flex-shrink: 0;
     }
 
@@ -407,14 +405,14 @@
     }
 
     /* =====================================================
-       COMPACT CATEGORY CARD & CLEAN SUB-GROUP DIVIDERS
+       SPACIOUS CATEGORY CARD & BREATHABLE SUB-GROUPS
        ===================================================== */
     .card {
       background: var(--card);
       border: 1.5px solid var(--line);
-      border-radius: 14px;
-      padding: 12px;
-      box-shadow: 0 2px 8px rgba(15, 33, 51, 0.04);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(15, 33, 51, 0.05);
     }
 
     .cat-header {
@@ -427,9 +425,9 @@
         align-items: center;
         justify-content: space-between;
         border-bottom: 1.5px solid #e6eef6;
-        padding-bottom: 7px;
-        margin-bottom: 9px;
-        gap: 6px;
+        padding-bottom: 9px;
+        margin-bottom: 12px;
+        gap: 8px;
       }
     }
 
@@ -446,18 +444,18 @@
       display: none !important;
     }
 
-    /* Lightweight Sub-Group Divider (No heavy nested box-inside-box!) */
+    /* Breathable Sub-Group Divider */
     .topic-group {
       background: transparent;
       border: 0;
       border-radius: 0;
       padding: 0;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
     .topic-group + .topic-group {
       border-top: 1px dashed #d8e3ee;
-      padding-top: 10px;
+      padding-top: 14px;
     }
 
     .topic-group:last-child {
@@ -468,38 +466,38 @@
       font-size: 13px;
       font-weight: 700;
       color: var(--ink-sub);
-      margin: 0 0 7px;
+      margin: 0 0 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
     }
 
-    /* Comfortable 2-Column Grid for Thumb-Friendly Command Buttons */
+    /* Spacious 2-Column Grid for Thumb-Friendly Command Buttons */
     .cmd-list,
     .tap-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 7px;
+      gap: 9px;
     }
 
     .tap-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
+      gap: 8px;
     }
 
     .tap-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
+      gap: 8px;
     }
 
     .tap-btn {
       background: #f8fafc;
-      border: 1.5px solid #cbd8e6;
-      border-radius: 11px;
-      padding: 9px 10px;
+      border: 1.5px solid #cfdbe8;
+      border-radius: 12px;
+      padding: 10px 12px;
       text-align: left;
       font-size: 14px;
       font-weight: 600;
@@ -509,8 +507,9 @@
       flex-direction: column;
       justify-content: center;
       gap: 0;
-      line-height: 1.28;
+      line-height: 1.3;
       min-width: 0;
+      box-shadow: 0 1px 2px rgba(15, 33, 51, 0.03);
     }
 
     .tap-btn strong {
@@ -960,13 +959,90 @@
     }
 
     .upload-help {
-      display: block; color: #f0f9ff; font-size: 12px; margin: 4px 0;
+      display: block;
+      color: #f0f9ff;
+      font-size: 11.5px;
+      margin: 4px 0;
+    }
+
+    /* Auto-collapse multi-step photo buttons & hints when NO photos are attached! */
+    #step3Dock:not(.has-photos) #photoProgress,
+    #step3Dock:not(.has-photos) #sendPhotosBtn,
+    #step3Dock:not(.has-photos) #sendBothBtn,
+    #step3Dock:not(.has-photos) #sendModeHint {
+      display: none !important;
+    }
+
+    #step3Dock.has-photos #fastCopyBtn {
+      grid-column: 1 / -1;
+      min-height: 36px;
+      font-size: 13px;
     }
 
     .dock-btn-row {
       display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 8px;
+    }
+
+    #step3Dock.has-photos .dock-btn-row {
       grid-template-columns: 1fr 1fr;
-      gap: 7px;
+    }
+
+    /* Clean Collapsible Accordion for Settings & Modals */
+    details.cfg-acc {
+      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    details.cfg-acc > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+    }
+
+    details.cfg-acc > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.cfg-acc > summary::after {
+      content: '▾';
+      font-size: 14px;
+      color: var(--muted);
+      transition: transform 0.15s;
+    }
+
+    details.cfg-acc[open] > summary {
+      border-bottom: 1px dashed var(--line);
+    }
+
+    details.cfg-acc[open] > summary::after {
+      transform: rotate(180deg);
+    }
+
+    details.cfg-acc .cfg-acc-body {
+      padding: 12px 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    [data-theme="dark"] details.cfg-acc {
+      background: #0b1524;
+      border-color: #23354d;
+    }
+
+    [data-theme="dark"] details.cfg-acc > summary {
+      color: #e2e8f0;
     }
 
     .btn-copy-big {
@@ -1738,11 +1814,11 @@
                     <div class="grid-2">
                       <div>
                         <small style="font-weight:700">เลขคนคืน:</small>
-                        <input $1$2 style="min-height:42px;font-weight:700;text-align:center">
+                        <input id="swapReturnNum" type="tel" inputmode="numeric" maxlength="3" placeholder="000" style="min-height:42px;font-weight:700;text-align:center">
                       </div>
                       <div>
                         <small style="font-weight:700">เลขคนเบิก:</small>
-                        <input $1$2 style="min-height:42px;font-weight:700;text-align:center">
+                        <input id="swapBorrowNum" type="tel" inputmode="numeric" maxlength="3" placeholder="000" style="min-height:42px;font-weight:700;text-align:center">
                       </div>
                     </div>
                     <div id="swapClerkQuickChips" class="chip-scroll" style="margin-top:6px"></div>
@@ -2383,7 +2459,7 @@
               <textarea id="manualMessage" class="preview-edit" hidden></textarea>
             </div>
 
-            <!-- Compact Composer Toolbar (Time + Photo + Edit) -->
+            <!-- Compact Composer Toolbar (Time + Photo + Edit + Clear) -->
             <div class="dock-top">
               <div class="clock-pill">
                 <input id="eventTime" type="time" required>
@@ -2391,13 +2467,16 @@
               </div>
 
               <div class="dock-right-tools">
-                <label style="font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer;color:#f0f9ff;white-space:nowrap">
-                  <input type="checkbox" id="showTimeLine" checked style="width:16px;height:16px;min-height:auto">
+                <label style="font-size:12px;display:flex;align-items:center;gap:3px;cursor:pointer;color:#f0f9ff;white-space:nowrap">
+                  <input type="checkbox" id="showTimeLine" checked style="width:15px;height:15px;min-height:auto">
                   <span>เวลา</span>
                 </label>
                 <button type="button" id="cameraTopBtn" class="upload-main">📷 <span id="photoBadgeText">0/30</span></button>
-                <button type="button" id="toggleEditBtn" class="btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;border:0;min-height:30px;padding:3px 9px;font-size:12.5px;white-space:nowrap">
+                <button type="button" id="toggleEditBtn" class="btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;border:0;min-height:30px;padding:3px 8px;font-size:12px;white-space:nowrap">
                   ✏️ แก้
+                </button>
+                <button type="button" id="clearComposeBtn" class="btn-sm" title="ล้างข้อความและรูป" style="background:rgba(255,255,255,0.14);color:#fff;border:0;min-height:30px;padding:3px 7px;font-size:12px;white-space:nowrap">
+                  🗑️
                 </button>
               </div>
             </div>
@@ -2406,19 +2485,20 @@
             <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
 
             <div class="dock-btn-row">
+              <button type="button" id="fastCopyBtn" class="btn-copy-big">
+                📋 คัดลอกข้อความ
+              </button>
               <button type="button" id="fastSendLineBtn" class="btn-line-big">
-                ① 💬 ส่งข้อความ
+                💬 ส่งเข้า LINE
               </button>
               <button type="button" id="sendPhotosBtn" class="btn-copy-big" disabled>
                 ② 📷 ส่งรูป
               </button>
             </div>
-            <button type="button" id="sendBothBtn" class="btn-line-big" style="width:100%;margin-top:7px;background:#0f766e;box-shadow:none" disabled>
+            <button type="button" id="sendBothBtn" class="btn-line-big" style="width:100%;margin-top:8px;background:#0f766e;box-shadow:none" disabled>
               ⚡ ส่งข้อความ แล้วตามด้วยรูป
             </button>
             <p id="sendModeHint" class="upload-help" style="margin:5px 0 0"></p>
-            <button type="button" id="fastCopyBtn" class="btn-sm" style="margin-top:4px;min-height:30px">📋 คัดลอกข้อความ</button>
-            <button type="button" id="clearComposeBtn" class="btn-sm" style="margin:4px 0 0 6px;min-height:30px">🗑️ ล้างข้อความและรูป</button>
 
             <section id="photoContainer" hidden>
               <div class="row" style="margin-bottom:4px">
@@ -2520,9 +2600,9 @@
       <p id="shareTransferStatus" role="status" aria-live="polite" style="font-size:13px;white-space:pre-wrap;margin:8px 0"></p>
       <button type="button" id="confirm" class="primary" style="width:100%;margin-bottom:8px">✓ ยืนยันว่าส่งเข้ากลุ่ม LINE แล้ว</button>
 
-      <details style="margin:12px 0"><summary style="cursor:pointer;font-weight:600">ตัวเลือก LIFF (ทดลอง / ใช้ URL ภาพ)</summary>
-      <section id="liffSharePanel" class="cfg-box" hidden style="margin:8px 0;display:grid;gap:8px">
-        <strong>ส่งตรงผ่าน LINE LIFF (ทดลอง)</strong>
+      <details class="cfg-acc" style="margin:10px 0"><summary>🔗 ตัวเลือกส่งตรงผ่าน LINE LIFF (ทดลอง)</summary>
+      <div class="cfg-acc-body">
+      <section id="liffSharePanel" hidden style="display:grid;gap:8px">
         <p id="liffConnection" role="status" style="margin:0;font-size:13px">กำลังตรวจสอบการเชื่อมต่อ LINE</p>
         <p id="liffPhotoHint" style="margin:0;font-size:13px"></p>
         <div id="liffUrlsWrap" hidden>
@@ -2535,6 +2615,7 @@
         <p id="liffSendState" role="status" aria-live="polite" style="margin:0;white-space:pre-wrap;font-size:13px"></p>
         <small>ไม่อัปโหลดภาพจากเครื่องขึ้น Drive • ถ้าไม่มี URL ใช้ปุ่มแชร์ข้อความพร้อมรูปด้านล่าง • ไม่ส่งซ้ำอัตโนมัติ</small>
       </section>
+      </div>
       </details>
       <p id="sharePhotoStatus" aria-live="polite" style="font-size:12.5px;margin:4px 0"></p>
       <div id="sharePhoto" class="attachment-grid" hidden></div>
@@ -2561,145 +2642,156 @@
           </div>
         </div>
 
-        <div class="cfg-box" id="pwBox">
-          <strong style="display:block;margin-bottom:7px;color:var(--navy)">🔑 เปลี่ยนรหัสผ่านของฉัน</strong>
-          <form id="pwForm" style="display:grid;gap:8px">
-            <input id="pwOld" type="password" autocomplete="current-password" placeholder="รหัสผ่านปัจจุบัน" required maxlength="128">
-            <input id="pwNew" type="password" autocomplete="new-password" placeholder="รหัสผ่านใหม่ (8 ตัวขึ้นไป)" required minlength="8" maxlength="128">
-            <input id="pwNew2" type="password" autocomplete="new-password" placeholder="พิมพ์รหัสผ่านใหม่อีกครั้ง" required maxlength="128">
-            <button type="submit" class="primary" id="pwSave">บันทึกรหัสผ่านใหม่</button>
-            <p id="pwMsg" role="status" style="margin:0;font-size:13px"></p>
-          </form>
-        </div>
+        <details class="cfg-acc" id="pwBox">
+          <summary>🔑 เปลี่ยนรหัสผ่านของฉัน</summary>
+          <div class="cfg-acc-body">
+            <form id="pwForm" style="display:grid;gap:8px">
+              <input id="pwOld" type="password" autocomplete="current-password" placeholder="รหัสผ่านปัจจุบัน" required maxlength="128">
+              <input id="pwNew" type="password" autocomplete="new-password" placeholder="รหัสผ่านใหม่ (8 ตัวขึ้นไป)" required minlength="8" maxlength="128">
+              <input id="pwNew2" type="password" autocomplete="new-password" placeholder="พิมพ์รหัสผ่านใหม่อีกครั้ง" required maxlength="128">
+              <button type="submit" class="primary" id="pwSave">บันทึกรหัสผ่านใหม่</button>
+              <p id="pwMsg" role="status" style="margin:0;font-size:13px"></p>
+            </form>
+          </div>
+        </details>
 
-        <div class="cfg-box" id="clearBox">
-          <strong style="display:block;margin-bottom:6px;color:var(--navy)">🧹 ล้างข้อมูลในเครื่องนี้</strong>
-          <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">ลบรูปที่ค้าง ร่างรายงาน และค่าที่จำไว้ในเครื่อง แล้วออกจากระบบและโหลดหน้าใหม่ (ช่วยเมื่อหน้าเว็บค้างเวอร์ชันเก่า) รายงานที่บันทึกบนระบบไม่ถูกลบ</p>
-          <button type="button" id="clearLocalBtn" class="btn-sm" style="min-height:44px;width:100%">🧹 ล้างข้อมูลในเครื่องนี้</button>
-        </div>
+        <details class="cfg-acc">
+          <summary>📷 ตั้งค่าการส่งรูป & Android</summary>
+          <div class="cfg-acc-body">
+            <div id="photoBatchBox">
+              <strong style="display:block;margin-bottom:4px;color:var(--navy)">ส่งรูปครั้งละกี่รูป</strong>
+              <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)">ค่าเริ่มต้นส่งทั้งหมดทีเดียว ถ้า LINE รับรูปไม่ครบให้ลดจำนวนลง</p>
+              <select id="photoBatchSel" style="width:100%">
+                <option value="30">ทั้งหมดทีเดียว (สูงสุด 30 รูป)</option>
+                <option value="20">ครั้งละ 20 รูป</option>
+                <option value="10">ครั้งละ 10 รูป</option>
+                <option value="5">ครั้งละ 5 รูป</option>
+              </select>
+            </div>
 
-        <div class="cfg-box" id="photoBatchBox">
-          <strong style="display:block;margin-bottom:6px;color:var(--navy)">📷 ส่งรูปครั้งละกี่รูป</strong>
-          <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">ค่าเริ่มต้นส่งรูปทั้งหมดในการแชร์ครั้งเดียว ถ้า LINE รับรูปไม่ครบ ให้ลดจำนวนลง ระบบจะแบ่งเป็นชุด</p>
-          <select id="photoBatchSel" style="width:100%">
-            <option value="30">ทั้งหมดทีเดียว (สูงสุด 30 รูป)</option>
-            <option value="20">ครั้งละ 20 รูป</option>
-            <option value="10">ครั้งละ 10 รูป</option>
-            <option value="5">ครั้งละ 5 รูป</option>
-          </select>
-        </div>
+            <div id="androidOrderBox" style="border-top:1px dashed var(--line);padding-top:10px">
+              <strong style="display:block;margin-bottom:4px;color:var(--navy)">🤖 Android: ลำดับส่งของปุ่ม ⚡</strong>
+              <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)">เลือกส่งข้อความก่อน (2 จังหวะ) หรือส่งรูปก่อนแล้วกดวางข้อความ (จังหวะเดียว)</p>
+              <select id="androidOrderSel" style="width:100%">
+                <option value="text">ข้อความก่อน แล้วส่งรูปตาม (ค่าเริ่มต้น)</option>
+                <option value="photos">รูปก่อน แล้ววางข้อความ (เด้งรอบเดียว)</option>
+              </select>
+            </div>
+          </div>
+        </details>
 
-        <div class="cfg-box" id="androidOrderBox">
-          <strong style="display:block;margin-bottom:6px;color:var(--navy)">🤖 Android: ลำดับส่งของปุ่ม ⚡</strong>
-          <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">LINE บน Android ทิ้งข้อความเมื่อแชร์รูปพร้อมกัน จึงต้องแยกส่ง "ข้อความก่อน" (ค่าเริ่มต้น) ส่งข้อความใน LINE ก่อน พอกลับมาแตะแถบสีเขียวเพื่อส่งรูป เด้งไป-กลับ 2 รอบ ส่วน "รูปก่อน" เด้งรอบเดียว ระบบคัดลอกข้อความไว้ให้วางในแชท</p>
-          <select id="androidOrderSel" style="width:100%">
-            <option value="text">ข้อความก่อน แล้วส่งรูปตาม (ค่าเริ่มต้น)</option>
-            <option value="photos">รูปก่อน แล้ววางข้อความ (เด้งรอบเดียว)</option>
-          </select>
-        </div>
+        <details class="cfg-acc" id="clearBox">
+          <summary>🧹 ล้างข้อมูลในเครื่องนี้ (แก้หน้าค้าง)</summary>
+          <div class="cfg-acc-body">
+            <p style="margin:0;font-size:12.5px;color:var(--muted)">ลบรูปที่ค้าง ร่างรายงาน และค่าที่จำไว้ในเครื่อง แล้วโหลดหน้าใหม่ (รายงานที่บันทึกบนระบบไม่ถูกลบ)</p>
+            <button type="button" id="clearLocalBtn" class="btn-sm" style="min-height:44px;width:100%">🧹 ล้างข้อมูลในเครื่องนี้</button>
+          </div>
+        </details>
 
         <!-- Admin-Only Unit Config -->
         <div id="adminUnitConfigSection" style="display:grid;gap:10px" hidden>
-          <div style="border-top:1.5px dashed var(--line);padding-top:10px">
-            <strong style="font-size:15px;color:var(--navy)">🏛️ ข้อมูลประจำกองร้อย / หน่วย (เฉพาะ Admin • ซิงค์ทุกเครื่อง)</strong>
-          </div>
+          <details class="cfg-acc" open>
+            <summary>🏛️ ข้อมูลประจำกองร้อย 1–7 (เฉพาะ Admin)</summary>
+            <div class="cfg-acc-body">
+              <div class="grid-2">
+                <div>
+                  <label style="font-weight:700;display:block;margin-bottom:3px">1. ชื่อกองร้อย / หน่วย</label>
+                  <input id="cfgUnitName" placeholder="เช่น ร้อย 5 พัน 4 หรือ ร้อย 2 พัน 4" style="min-height:42px;font-weight:700">
+                </div>
+                <div>
+                  <label style="font-weight:700;display:block;margin-bottom:3px">2. ยอดนักเรียนเต็มกองร้อย</label>
+                  <input id="cfgFullCount" type="number" inputmode="numeric" placeholder="เช่น 100" style="min-height:42px;font-weight:700">
+                </div>
+              </div>
 
-          <div class="grid-2">
-            <div>
-              <label style="font-weight:700;display:block;margin-bottom:3px">1. ชื่อกองร้อย / หน่วย</label>
-              <input id="cfgUnitName" placeholder="เช่น ร้อย 5 พัน 4 หรือ ร้อย 2 พัน 4" style="min-height:42px;font-weight:700">
+              <div>
+                <label style="font-weight:700;display:block;margin-bottom:3px">3. ปุ่มลัดยอดนักเรียนแถวเดินทาง (คั่นเว้นวรรค)</label>
+                <input id="cfgFormCounts" placeholder="เช่น 12 38 39 75 100" style="min-height:42px">
+              </div>
+
+              <div class="grid-2">
+                <div>
+                  <label style="font-weight:700;display:block;margin-bottom:3px">4. ยอดอาวุธปืนคงคลัง</label>
+                  <input id="cfgGunTotal" type="number" inputmode="numeric" placeholder="เช่น 188" style="min-height:42px;font-weight:700">
+                </div>
+                <div>
+                  <label style="font-weight:700;display:block;margin-bottom:3px">5. ปุ่มลัดยอดเบิกปืน (คั่นเว้นวรรค)</label>
+                  <input id="cfgGunChips" placeholder="เช่น 28 29 31 59 75 78 79 86 117" style="min-height:42px">
+                </div>
+              </div>
+
+              <div class="cfg-box">
+                <strong style="display:block;margin-bottom:6px;color:var(--navy)">🪖 6. สถานที่ฝึก 3 ชุดฝึกประจำกองร้อย</strong>
+                <div class="grid-3">
+                  <div>
+                    <small style="font-weight:700">ฐาน 1 (ท่าอาวุธ):</small>
+                    <input id="cfgPlace1" placeholder="บริเวณสนามตะกร้อ" style="min-height:40px;font-size:13.5px !important">
+                  </div>
+                  <div>
+                    <small style="font-weight:700">ฐาน 2 (ท่ามือเปล่า):</small>
+                    <input id="cfgPlace2" placeholder="บริเวณหน้ากองร้อย" style="min-height:40px;font-size:13.5px !important">
+                  </div>
+                  <div>
+                    <small style="font-weight:700">ฐาน 3 (หมู่แถวชิด):</small>
+                    <input id="cfgPlace3" placeholder="บริเวณห้องประชุมชั้นสอง" style="min-height:40px;font-size:13.5px !important">
+                  </div>
+                </div>
+              </div>
+
+              <div class="cfg-box">
+                <strong style="display:block;margin-bottom:6px;color:var(--navy)">📱 7. หมายเลขโทรศัพท์ตั้งต้น & คู่สับเปลี่ยน</strong>
+                <div class="grid-3" style="margin-bottom:6px">
+                  <div>
+                    <small style="font-weight:700">เสมียนประจำวัน:</small>
+                    <input id="cfgClerkNum" placeholder="000" style="min-height:40px;text-align:center;font-weight:700">
+                  </div>
+                  <div>
+                    <small style="font-weight:700">นร. บก.กกฝ:</small>
+                    <input id="cfgBkkNum" placeholder="000" style="min-height:40px;text-align:center;font-weight:700">
+                  </div>
+                  <div>
+                    <small style="font-weight:700">เครื่องสำรอง:</small>
+                    <input id="cfgBackupNum" placeholder="000" style="min-height:40px;text-align:center;font-weight:700">
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <small style="font-weight:700">สับเปลี่ยน (คนคืน):</small>
+                    <input id="cfgSwapRet" placeholder="000" style="min-height:40px;text-align:center;font-weight:700">
+                  </div>
+                  <div>
+                    <small style="font-weight:700">สับเปลี่ยน (คนเบิก):</small>
+                    <input id="cfgSwapBor" placeholder="000" style="min-height:40px;text-align:center;font-weight:700">
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" id="saveUnitConfigBtn" class="green" style="width:100%;min-height:48px;font-size:15.5px">
+                💾 บันทึกการตั้งค่ากองร้อย (ซิงค์ทุกเครื่อง)
+              </button>
             </div>
-            <div>
-              <label style="font-weight:700;display:block;margin-bottom:3px">2. ยอดนักเรียนเต็มกองร้อย</label>
-              <input id="cfgFullCount" type="number" inputmode="numeric" placeholder="เช่น 100" style="min-height:42px;font-weight:700">
+          </details>
+
+          <details class="cfg-acc" id="fixedLineAdminBox">
+            <summary>🔒 ตั้งค่าห้อง LINE ปลายทาง (บอท / ทดสอบ)</summary>
+            <div class="cfg-acc-body">
+              <small>เฉพาะ Admin • ส่งข้อความสมมติผ่าน Messaging API • ยังไม่เปลี่ยนการแชร์รายงานจริง</small>
+              <p id="fixedLineState" role="status" style="margin:0;white-space:pre-wrap">กำลังโหลด...</p>
+              <label for="fixedLineGroup">Group ID ของกลุ่มทดสอบ</label>
+              <input id="fixedLineGroup" autocomplete="off" maxlength="33" placeholder="C ตามด้วย 32 ตัว" disabled>
+              <button type="button" id="fixedLineSeen">ดูกลุ่มที่บอทเห็นล่าสุด (เลือกแทนการพิมพ์ ID)</button>
+              <div id="fixedLineSeenList" style="display:grid;gap:6px"></div>
+              <button type="button" id="fixedLineVerify" disabled>ตรวจชื่อห้องกับ LINE</button>
+              <div id="fixedLineVerified" style="font-weight:700" aria-live="polite"></div>
+              <button type="button" id="fixedLineSave" class="green" disabled>🔒 บันทึกและล็อกห้องทดสอบ</button>
+              <button type="button" id="fixedLineUnlock" disabled>ปลดล็อกเพื่อเปลี่ยนห้อง</button>
+              <button type="button" id="fixedLineTest" class="primary" disabled>ส่งข้อความทดสอบไปห้องที่ล็อก</button>
+              <button type="button" id="fixedLineAuto" disabled>เปิดส่งรายงานอัตโนมัติ</button>
+              <p id="fixedLineAutoInfo" style="margin:0;font-size:13px;color:var(--muted)"></p>
+              <button type="button" id="fixedLineReload">โหลดการตั้งค่าล่าสุด</button>
+              <small>โทเคนตั้งใน Script Properties เท่านั้น • ไม่ส่งรายงานจริง ไม่อัปโหลดรูป ไม่เปิด Drive เป็นสาธารณะ</small>
             </div>
-          </div>
-
-          <div>
-            <label style="font-weight:700;display:block;margin-bottom:3px">3. ปุ่มลัดยอดนักเรียนแถวเดินทาง (คั่นเว้นวรรค)</label>
-            <input id="cfgFormCounts" placeholder="เช่น 12 38 39 75 100" style="min-height:42px">
-          </div>
-
-          <div class="grid-2">
-            <div>
-              <label style="font-weight:700;display:block;margin-bottom:3px">4. ยอดอาวุธปืนคงคลัง</label>
-              <input id="cfgGunTotal" type="number" inputmode="numeric" placeholder="เช่น 188" style="min-height:42px;font-weight:700">
-            </div>
-            <div>
-              <label style="font-weight:700;display:block;margin-bottom:3px">5. ปุ่มลัดยอดเบิกปืน (คั่นเว้นวรรค)</label>
-              <input id="cfgGunChips" placeholder="เช่น 28 29 31 59 75 78 79 86 117" style="min-height:42px">
-            </div>
-          </div>
-
-          <div class="cfg-box">
-            <strong style="display:block;margin-bottom:6px;color:var(--navy)">🪖 6. สถานที่ฝึก 3 ชุดฝึกประจำกองร้อย</strong>
-            <div class="grid-3">
-              <div>
-                <small style="font-weight:700">ฐาน 1 (ท่าอาวุธ):</small>
-                <input id="cfgPlace1" placeholder="บริเวณสนามตะกร้อ" style="min-height:40px;font-size:13.5px !important">
-              </div>
-              <div>
-                <small style="font-weight:700">ฐาน 2 (ท่ามือเปล่า):</small>
-                <input id="cfgPlace2" placeholder="บริเวณหน้ากองร้อย" style="min-height:40px;font-size:13.5px !important">
-              </div>
-              <div>
-                <small style="font-weight:700">ฐาน 3 (หมู่แถวชิด):</small>
-                <input id="cfgPlace3" placeholder="บริเวณห้องประชุมชั้นสอง" style="min-height:40px;font-size:13.5px !important">
-              </div>
-            </div>
-          </div>
-
-          <div class="cfg-box">
-            <strong style="display:block;margin-bottom:6px;color:var(--navy)">📱 7. หมายเลขโทรศัพท์ตั้งต้น & คู่สับเปลี่ยน</strong>
-            <div class="grid-3" style="margin-bottom:6px">
-              <div>
-                <small style="font-weight:700">เสมียนประจำวัน:</small>
-                <input id="cfgClerkNum" placeholder="000" style="min-height:40px;text-align:center;font-weight:700">
-              </div>
-              <div>
-                <small style="font-weight:700">นร. บก.กกฝ:</small>
-                <input id="cfgBkkNum" placeholder="000" style="min-height:40px;text-align:center;font-weight:700">
-              </div>
-              <div>
-                <small style="font-weight:700">เครื่องสำรอง:</small>
-                <input id="cfgBackupNum" placeholder="000" style="min-height:40px;text-align:center;font-weight:700">
-              </div>
-            </div>
-            <div class="grid-2">
-              <div>
-                <small style="font-weight:700">สับเปลี่ยน (คนคืน):</small>
-                <input id="cfgSwapRet" placeholder="000" style="min-height:40px;text-align:center;font-weight:700">
-              </div>
-              <div>
-                <small style="font-weight:700">สับเปลี่ยน (คนเบิก):</small>
-                <input id="cfgSwapBor" placeholder="000" style="min-height:40px;text-align:center;font-weight:700">
-              </div>
-            </div>
-          </div>
-
-
-          <div class="cfg-box" id="fixedLineAdminBox" style="display:grid;gap:9px">
-            <strong style="font-size:16px">🔒 ตั้งค่าห้อง LINE ปลายทาง (ทดสอบ)</strong>
-            <small>เฉพาะ Admin • ส่งข้อความสมมติผ่าน Messaging API • ยังไม่เปลี่ยนการแชร์รายงานจริง</small>
-            <p id="fixedLineState" role="status" style="margin:0;white-space:pre-wrap">กำลังโหลด...</p>
-            <label for="fixedLineGroup">Group ID ของกลุ่มทดสอบ</label>
-            <input id="fixedLineGroup" autocomplete="off" maxlength="33" placeholder="C ตามด้วย 32 ตัว" disabled>
-            <button type="button" id="fixedLineSeen">ดูกลุ่มที่บอทเห็นล่าสุด (เลือกแทนการพิมพ์ ID)</button>
-            <div id="fixedLineSeenList" style="display:grid;gap:6px"></div>
-            <button type="button" id="fixedLineVerify" disabled>ตรวจชื่อห้องกับ LINE</button>
-            <div id="fixedLineVerified" style="font-weight:700" aria-live="polite"></div>
-            <button type="button" id="fixedLineSave" class="green" disabled>🔒 บันทึกและล็อกห้องทดสอบ</button>
-            <button type="button" id="fixedLineUnlock" disabled>ปลดล็อกเพื่อเปลี่ยนห้อง</button>
-            <button type="button" id="fixedLineTest" class="primary" disabled>ส่งข้อความทดสอบไปห้องที่ล็อก</button>
-            <button type="button" id="fixedLineAuto" disabled>เปิดส่งรายงานอัตโนมัติ</button>
-            <p id="fixedLineAutoInfo" style="margin:0;font-size:13px;color:var(--muted)"></p>
-            <button type="button" id="fixedLineReload">โหลดการตั้งค่าล่าสุด</button>
-            <small>โทเคนตั้งใน Script Properties เท่านั้น • ไม่ส่งรายงานจริง ไม่อัปโหลดรูป ไม่เปิด Drive เป็นสาธารณะ</small>
-          </div>
-
-          <button type="button" id="saveUnitConfigBtn" class="green" style="width:100%;min-height:48px;font-size:15.5px">
-            💾 บันทึกการตั้งค่ากองร้อย (ซิงค์ทุกเครื่อง)
-          </button>
+          </details>
         </div>
       </div>
     </div>
@@ -4603,6 +4695,9 @@
     // Multi-image attachment (V1.0.3: up to 30 photos)
     function updatePhotoControls() {
       const busy = processingPhotos || savingReport;
+      const hasPic = photos.length > 0 || processingPhotos;
+      $('step3Dock').classList.toggle('has-photos', hasPic);
+      $('fastSendLineBtn').textContent = hasPic ? '① 💬 ส่งข้อความ' : '💬 ส่งเข้า LINE';
       $('cameraTopBtn').disabled = busy || photos.length >= MAX_PHOTOS;
       $('removePhoto').disabled = busy;
       $('fastSendLineBtn').disabled = busy;
