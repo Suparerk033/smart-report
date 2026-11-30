@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0c2238">
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
-  <title>SMART REPORT V1.1.0 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
+  <title>SMART REPORT V1.1.1 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -2740,6 +2740,7 @@
     const MAX_PHOTOS = 30;
     let photos = [];
     let processingPhotos = false;
+    let lineAutoOn = false; // true when the server already pushes reports to the LINE room (then the page must not open LINE too)
     let draft = null; // the report whose text was just sent; its photos are sent by button ②
     let liffConsented = false; // asked once per page load before sending in the user's name
     let activeReport = null;
@@ -2812,7 +2813,7 @@
     function applyUnitConfigToUI() {
       unitName = unitConfig.unitName || 'ร้อย 5 พัน 4';
       $('unitNameLabel').textContent = unitName;
-      document.title = `SMART REPORT V1.1.0 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
+      document.title = `SMART REPORT V1.1.1 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
 
       if ($('gunTotal')) $('gunTotal').value = unitConfig.gunTotal || 188;
       if ($('gunCheckBtnLabel')) $('gunCheckBtnLabel').textContent = `✅ เช็คปืน ${unitConfig.gunTotal || 188} กระบอก`;
@@ -2987,7 +2988,7 @@
       $('fixedLineSeen').disabled=fixedLineBusy;
       $('fixedLineVerified').textContent=fixedLineVerified?'ชื่อห้องที่ LINE ยืนยัน: '+fixedLineVerified.name:'';
     }
-    function fixedLineApply(c){fixedLineState=c;fixedLineVerified=null;$('fixedLineGroup').value=c.groupId||'';
+    function fixedLineApply(c){fixedLineState=c;lineAutoOn=!!c.autoSend;fixedLineVerified=null;$('fixedLineGroup').value=c.groupId||'';
       $('fixedLineState').textContent=(c.tokenConfigured?'พบโทเคนใน Script Properties (ยังต้องตรวจสิทธิ์)':'ยังไม่มี SR_LINE_CHANNEL_ACCESS_TOKEN')+'\n'+(c.locked?'🔒 ล็อกห้องทดสอบ: '+c.name:'ยังไม่ล็อกห้องทดสอบ');}
     async function fixedLineRun(action){
       if(fixedLineBusy||user?.role!=='ADMIN')return;
@@ -3973,6 +3974,9 @@
       if(restrictedShare({activity:'CAT:'+currentCat}) && snapshot.length && !window.confirm('หมวดนี้บันทึกเฉพาะข้อความภายใน รูปใหม่ไม่บันทึกและไม่เปิดแชร์ LINE ต้องการบันทึกต่อหรือไม่?')) {savingReport=false;return;}
       updatePhotoControls();
       try {
+        // Speed: the LINE window opens inside the tap; the report is saved while the user is already in LINE.
+        const earlyOpened = !demo && !liffMode() && !lineAutoOn && !isIOS() && !restrictedShare({activity:'CAT:'+currentCat});
+        if (earlyOpened) openLineWithText(text);
         const r = await savePreparedReport(text, snapshot);
         pendingSave = null;
         if (!history.some(x => x.id === r.id)) history.unshift(r);
@@ -3991,8 +3995,8 @@
         else if (liffMode()) {
           try { await liff.sendMessages([{ type: 'text', text: String(r.message) }]); draft.textSent = true; autoSentIds.add(r.id); how = 'liff'; await persistDraft(); }
           catch (e) { draft.textSent = true; await persistDraft(); openLineWithText(r.message); how = 'liffFailed'; }
-        } else if (!navigator.userActivation || navigator.userActivation.isActive) {
-          draft.textSent = true; await persistDraft(); openLineWithText(r.message); how = 'link';
+        } else if (earlyOpened || !navigator.userActivation || navigator.userActivation.isActive) {
+          draft.textSent = true; await persistDraft(); if (!earlyOpened) openLineWithText(r.message); how = 'link';
         } else {
           how = 'needTap'; // the browser would block a LINE window opened after the wait; open the share window, where ① is one tap
           await openShare(r, snapshot);
@@ -4849,6 +4853,7 @@
       const x = await call('bootstrap', token);
       user = x.user;
       templates = x.templates;
+      lineAutoOn = !!x.lineAuto;
       categoryConfig=x.categories||{revision:0,items:BASE_CATS};
       extractUnitCfgFromCategories(categoryConfig);
       applyDutyRoster(x.dutyTeams || {});
