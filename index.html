@@ -14,7 +14,7 @@
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
   <title>SMART REPORT V1.1.1 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --navy: #0c2238;
@@ -33,7 +33,7 @@
       --ink-sub: #3a5066;
       --muted: #64748b;
       --line: #d4dfe9;
-      --bg: #eef3f8;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -50,7 +50,7 @@
       padding: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: 'Prompt', system-ui, -apple-system, Tahoma, sans-serif;
+      font-family: 'IBM Plex Sans Thai', system-ui, -apple-system, Tahoma, sans-serif;
       font-size: 16px;
       line-height: 1.45;
       overscroll-behavior-y: none;
@@ -220,33 +220,37 @@
     }
 
     /* =====================================================
-       DESIGN #3: LINE CHAT ROOM (TOP) + SPACIOUS QUICK-KEYBOARD (BOTTOM)
+       2-STEP MODERN ICON LAUNCHER + HIGH-CONTRAST SEND CARD
        ===================================================== */
     @media (max-width: 899px) {
       main {
-        padding: 10px 10px calc(24px + var(--safe-bottom));
+        padding: 10px 10px calc(28px + var(--safe-bottom));
       }
 
       .live-dock {
-        position: sticky;
-        top: 6px;
-        z-index: 25;
+        position: static;
       }
 
       .workspace-controls {
-        gap: 10px !important;
+        gap: 12px !important;
       }
 
       .workspace-controls > .card:not([hidden]) {
         border-radius: 16px;
-        padding: 15px 13px 18px;
+        padding: 14px 12px 16px;
       }
-    }
 
-    /* Unstick Live Dock automatically when mobile soft keyboard reduces screen height */
-    @media (max-width: 899px) and (max-height: 520px) {
-      .live-dock {
-        position: static;
+      /* Mobile Step 1: Show Home 4-Group Icon Launcher + Recent Feed */
+      #reportForm[data-mobile-step="1"] #mobileBackBar,
+      #reportForm[data-mobile-step="1"] #step3Dock,
+      #reportForm[data-mobile-step="1"] .workspace-controls > .card,
+      #reportForm[data-mobile-step="1"] #extraTemplates {
+        display: none !important;
+      }
+
+      /* Mobile Step 2: Hide Home Launcher, Show Back Bar + Send Card + Commands */
+      #reportForm[data-mobile-step="2"] #step1Card {
+        display: none !important;
       }
     }
 
@@ -267,116 +271,174 @@
       flex-shrink: 0;
     }
 
-    /* Thumb-Zone Horizontal Category Strip (Spacious & Rounded) */
-    .step-1-card {
-      background: var(--navy);
-      padding: 9px 11px;
-      border-radius: 15px;
-      border: 1.5px solid #234b73;
-      box-shadow: 0 3px 10px rgba(12, 34, 56, 0.12);
-      flex-shrink: 0;
-    }
-
-    .kbd-deck-head {
+    /* Mobile Back Bar (Step 2) */
+    .mobile-back-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 5px;
-      color: #b8d0e8;
-      font-size: 12px;
-      font-weight: 600;
+      gap: 10px;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 15px;
+      padding: 8px 10px;
+      box-shadow: 0 2px 8px rgba(12, 34, 56, 0.06);
+      order: -2;
     }
 
-    .kbd-expand-cats-btn {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 7px;
-      min-height: 26px;
-      padding: 2px 8px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .mode-tabs-grid {
-      display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      gap: 6px;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .mode-tabs-grid::-webkit-scrollbar {
-      display: none;
-    }
-
-    .mode-tabs-grid.grid-expanded {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      overflow-x: visible;
-    }
-
-    .mode-tab {
-      flex: 0 0 auto;
-      display: inline-flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1.5px solid rgba(255, 255, 255, 0.2);
-      border-bottom: 3px solid transparent;
-      border-radius: 10px;
-      padding: 7px 11px;
+    .mobile-back-btn {
+      background: #f1f5f9;
+      color: var(--ink);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 6px 12px;
+      min-height: 38px;
       font-size: 13.5px;
       font-weight: 700;
-      color: #e2eef9;
-      min-height: 44px;
-      text-align: center;
-      min-width: 0;
-      line-height: 1.15;
-      white-space: nowrap;
-    }
-
-    .mode-tabs-grid.grid-expanded .mode-tab {
-      justify-content: flex-start;
-      padding: 7px 8px;
-    }
-
-    .mode-tab span.ico {
-      font-size: 16px;
-      line-height: 1;
       flex-shrink: 0;
     }
 
-    .mode-tab span:not(.ico) {
+    .mobile-back-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
       min-width: 0;
+    }
+
+    .mobile-back-title span.txt {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .mode-tab.active {
-      background: #ffffff;
-      color: var(--navy);
-      border-color: #ffffff !important;
-      font-weight: 700;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-    }
-
-    .mode-tab.more-toggle {
-      border: 1.5px dashed rgba(255, 255, 255, 0.45);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fde68a;
-      font-size: 13px;
-    }
-
-    .mode-tabs-grid.grid-expanded .mode-tab.more-toggle {
-      grid-column: 1 / -1;
+    .mobile-back-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* 4 Grouped Category Launcher Cards (Step 1) */
+    .step-1-card {
+      background: transparent;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+      flex-shrink: 0;
+    }
+
+    .kbd-deck-head {
+      display: none;
+    }
+
+    .mode-tabs-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cat-group-card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 12px 12px 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .cat-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .cat-group-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cat-group-bar {
+      width: 5px;
+      height: 16px;
+      border-radius: 99px;
+      display: inline-block;
+    }
+
+    .cat-group-cnt {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .cat-group-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px 8px;
+    }
+
+    .mode-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 7px;
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: 16px;
+      padding: 6px 4px;
+      min-height: 86px;
+      color: var(--ink);
+      text-align: center;
+      min-width: 0;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mode-tab:active {
+      transform: scale(0.94);
+    }
+
+    .mode-tab.active {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+    }
+
+    .app-icon-squircle {
+      width: 56px;
+      height: 56px;
+      border-radius: 17px;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px -3px var(--ic-shadow, rgba(15, 23, 42, 0.25)), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .app-icon-squircle svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .mode-tab span.cat-lbl {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     /* Collapsible Admin Cards & Segmented Tap Buttons (No Dropdowns!) */
@@ -494,28 +556,66 @@
     }
 
     .tap-btn {
-      background: #f8fafc;
-      border: 1.5px solid #cfdbe8;
-      border-radius: 12px;
-      padding: 10px 12px;
+      background: #ffffff;
+      border: 2px solid #dce5ef;
+      border-radius: 14px;
+      padding: 9px 10px;
       text-align: left;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
       color: var(--ink);
-      min-height: 50px;
+      min-height: 54px;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 0;
-      line-height: 1.3;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 9px;
+      line-height: 1.28;
       min-width: 0;
-      box-shadow: 0 1px 2px rgba(15, 33, 51, 0.03);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     }
 
     .tap-btn strong {
       display: block;
+      flex: 1;
+      min-width: 0;
       max-width: 100%;
       word-break: break-word;
+      font-weight: 700;
+    }
+
+    .tap-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--btn-soft, #eff6ff);
+      color: var(--btn-accent, var(--blue));
+    }
+
+    .tap-ico svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .tap-chk {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--btn-accent, var(--blue));
+      color: #fff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tap-chk svg {
+      width: 12px;
+      height: 12px;
     }
 
     .tap-btn small,
@@ -524,15 +624,44 @@
     }
 
     .tap-btn.active {
-      background: var(--blue-soft);
-      border-color: var(--blue);
-      color: var(--blue);
-      box-shadow: 0 0 0 2px rgba(22, 100, 192, 0.2);
+      background: #eff6ff;
+      border-color: var(--btn-accent, var(--blue));
+      color: #0b1f33;
+      box-shadow: 0 3px 10px rgba(22, 100, 192, 0.16);
+    }
+
+    .tap-btn.active .tap-ico {
+      background: var(--btn-grad, var(--blue));
+      color: #ffffff;
+    }
+
+    .tap-btn.active .tap-chk {
+      display: inline-flex;
     }
 
     .tap-btn.center {
       text-align: center;
+      justify-content: center;
       align-items: center;
+    }
+
+    #dutyTeamGrid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    #dutyTeamGrid .tap-btn {
+      min-height: 44px;
+      padding: 8px 6px;
+      justify-content: center;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    #dutyTeamGrid .tap-btn.active {
+      background: linear-gradient(135deg, #4f46e5, #3730a3);
+      border-color: #3730a3;
+      color: #fff;
     }
 
     .tap-btn.pair-both {
@@ -549,32 +678,32 @@
       color: #fff;
     }
 
-    /* Sub-Tab Switcher & Collapsible Section Toggle */
+    /* Sub-Tab Switcher (Auto-fits 2 or 3 tabs evenly!) */
     .sub-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
       gap: 6px;
-      background: #e3ebf3;
+      background: #e5edf5;
       padding: 4px;
-      border-radius: 11px;
-      margin-bottom: 10px;
+      border-radius: 12px;
+      margin-bottom: 12px;
     }
 
     .sub-tab-btn {
       border: 0;
       background: transparent;
       color: var(--ink-sub);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       min-height: 40px;
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 6px 8px;
     }
 
     .sub-tab-btn.active {
-      background: var(--navy);
-      color: #fff;
-      box-shadow: 0 2px 6px rgba(12, 34, 56, 0.2);
+      background: #ffffff;
+      color: var(--navy);
+      box-shadow: 0 2px 6px rgba(12, 34, 56, 0.12);
     }
 
     .collapse-toggle-btn {
@@ -734,7 +863,7 @@
       font-size: 12px;
     }
 
-    /* Flag Pills */
+    /* Flag Pills (5 SVG Flag Colors) */
     .flag-row {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -745,20 +874,44 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 12px 4px;
-      border-radius: 12px;
-      border: 2px solid var(--line);
+      padding: 10px 4px;
+      border-radius: 14px;
+      border: 2px solid #dce5ef;
       background: #fff;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      min-height: 76px;
+      color: var(--ink);
+      min-height: 82px;
     }
 
     .flag-pill.active {
       border-color: var(--navy);
       background: var(--blue-soft);
-      box-shadow: 0 0 0 2px var(--navy);
+      box-shadow: 0 0 0 2px rgba(12, 34, 56, 0.22);
+    }
+
+    .flag-ico-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+
+    .flag-ico-badge.is-white {
+      border: 2px solid #cbd5e1;
+      color: #334155;
+      box-shadow: none;
+    }
+
+    .flag-ico-badge svg {
+      width: 20px;
+      height: 20px;
     }
 
     .dot {
@@ -793,23 +946,35 @@
     }
 
     /* =====================================================
-       TOP LINE CHAT WINDOW (Recent History Feed + Outgoing Green Chat Bubble)
+       HIGH-CONTRAST BOLD SEND CARD (CLEAN, ZERO CLUTTER)
        ===================================================== */
     .live-dock {
-      background: #7494c0;
-      color: #fff;
-      border-radius: 14px;
-      padding: 8px 10px 9px;
-      box-shadow: 0 4px 14px rgba(12, 34, 56, 0.2);
-      border: 1.5px solid #5a7ba8;
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 0;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(12, 34, 56, 0.13);
+      border: 2px solid var(--navy);
+    }
+
+    .dock-body {
+      padding: 11px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
     }
 
     .chat-history-feed {
       display: flex;
       flex-direction: column;
       gap: 4px;
-      margin-bottom: 6px;
-      max-height: 62px;
+      margin-bottom: 8px;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 7px 10px;
+      max-height: 68px;
       overflow-y: auto;
       scrollbar-width: none;
     }
@@ -821,44 +986,43 @@
     .chat-sent-row {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      gap: 5px;
-      font-size: 12px;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
     }
 
     .chat-sent-meta {
-      color: rgba(255, 255, 255, 0.9);
+      color: var(--green-dark);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
     }
 
     .chat-sent-bubble {
-      background: rgba(255, 255, 255, 0.88);
-      color: #1e293b;
+      background: #f1f5f9;
+      color: var(--ink);
       padding: 3px 9px;
-      border-radius: 11px 11px 3px 11px;
-      max-width: 78%;
+      border-radius: 10px;
+      max-width: 72%;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
     }
 
     .chat-draft-wrap {
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
-      margin-bottom: 7px;
+      align-items: stretch;
+      margin: 0;
     }
 
     .chat-draft-label {
       font-size: 12px;
       font-weight: 700;
-      color: #f0f9ff;
-      margin-bottom: 3px;
+      color: var(--muted);
+      margin-bottom: 5px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -869,12 +1033,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 5px;
-      margin-bottom: 6px;
+      gap: 6px;
+      margin: 0;
       flex-wrap: wrap;
-      background: rgba(12, 34, 56, 0.42);
-      padding: 4px 7px;
-      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      padding: 8px 11px;
+      border-radius: 0;
     }
 
     .dock-right-tools {
@@ -884,13 +1049,25 @@
       flex-wrap: nowrap;
     }
 
+    .dock-util-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 9px;
+      min-height: 32px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
     .clock-pill {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 2px 6px;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 2px 7px;
       border-radius: 99px;
       color: #fff;
       font-size: 12px;
@@ -914,22 +1091,23 @@
       cursor: pointer;
     }
 
-    /* Outgoing LINE Green Chat Bubble */
+    /* Bold High-Contrast Preview Box */
     .preview-screen {
       width: 100%;
-      background: #95ec69;
-      border: 1.5px solid #74d147;
-      border-radius: 14px 14px 3px 14px;
-      padding: 9px 12px;
-      color: #0f172a;
+      background: #dcfce7;
+      border: 2px solid #22c55e;
+      border-left: 6px solid #06c755;
+      border-radius: 13px;
+      padding: 11px 13px;
+      color: #052e16;
       white-space: pre-wrap;
-      font-size: 15px;
-      line-height: 1.42;
-      min-height: 58px;
-      max-height: 112px;
+      font-size: 15.5px;
+      line-height: 1.48;
+      min-height: 62px;
+      max-height: 148px;
       overflow-y: auto;
-      font-weight: 600;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(6, 199, 85, 0.14);
     }
 
     .preview-edit {
@@ -937,38 +1115,49 @@
       background: #fff;
       color: var(--ink);
       border: 2px solid #06c755;
-      border-radius: 12px;
-      padding: 9px;
-      font-size: 15px !important;
-      line-height: 1.42;
-      min-height: 82px;
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 15.5px !important;
+      line-height: 1.48;
+      min-height: 88px;
     }
 
     .upload-main {
-      background: rgba(251, 191, 36, 0.26) !important;
-      color: #fef08a !important;
-      border: 1px solid rgba(251, 191, 36, 0.55) !important;
-      font-size: 12.5px;
+      background: #fffbeb !important;
+      color: #78350f !important;
+      border: 2px solid #fcd34d !important;
+      font-size: 13.5px;
       font-weight: 700;
-      border-radius: 8px;
-      min-height: 30px;
-      padding: 3px 8px;
-      width: auto;
+      border-radius: 12px;
+      min-height: 44px;
+      padding: 6px 12px;
+      width: 100%;
       margin: 0;
+      justify-content: space-between;
       white-space: nowrap;
+    }
+
+    .photo-badge-pill {
+      background: #f59e0b;
+      color: #fff;
+      padding: 2px 9px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
     }
 
     .upload-help {
       display: block;
-      color: #f0f9ff;
-      font-size: 12px;
-      margin: 4px 0;
+      color: var(--muted);
+      font-size: 11.5px;
+      margin: 0;
+      line-height: 1.35;
     }
 
     .dock-btn-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 7px;
+      gap: 8px;
     }
 
     /* Clean Collapsible Accordion for Settings & Modals */
@@ -1030,34 +1219,54 @@
     .btn-copy-big {
       background: #1e3a5f;
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 10px;
+      border: 0;
+      border-radius: 12px;
       font-weight: 700;
       font-size: 14px;
-      min-height: 45px;
-      padding: 6px 10px;
+      min-height: 48px;
+      padding: 8px 10px;
+      box-shadow: 0 3px 8px rgba(30, 58, 95, 0.22);
+    }
+
+    .btn-copy-big:disabled {
+      background: #e2e8f0;
+      color: #64748b;
+      box-shadow: none;
     }
 
     .btn-line-big {
-      background: #06c755;
+      background: linear-gradient(180deg, #07d15a 0%, #05b34c 100%);
       color: #fff;
       border: 0;
-      border-radius: 10px;
+      border-radius: 12px;
       font-weight: 700;
       font-size: 14.5px;
-      min-height: 45px;
-      padding: 6px 10px;
-      box-shadow: 0 3px 10px rgba(6, 199, 85, 0.38);
+      min-height: 48px;
+      padding: 8px 10px;
+      box-shadow: 0 4px 12px rgba(6, 199, 85, 0.34);
+    }
+
+    .btn-both-big {
+      background: linear-gradient(180deg, #0d9488 0%, #0f766e 100%) !important;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.25) !important;
+    }
+
+    .btn-both-big:disabled {
+      background: #f0fdfa !important;
+      color: #0f766e !important;
+      border: 2px solid #99f6e4 !important;
+      box-shadow: none !important;
+      opacity: 0.8;
     }
 
     /* Compact Horizontal Photo Strip inside Live Dock so photos never swallow the screen */
     #photoContainer {
-      margin: 7px 0 0;
-      padding: 7px 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 10px;
-      color: #e2eef9;
+      margin: 0;
+      padding: 8px;
+      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      color: var(--ink);
     }
 
     #photoGrid {
@@ -1282,6 +1491,10 @@
     }
 
     @media (min-width: 900px) {
+      .mobile-back-bar {
+        display: none !important;
+      }
+
       .header-inner {
         flex-direction: row;
         flex-wrap: wrap;
@@ -1313,20 +1526,19 @@
       }
 
       .preview-screen {
-        min-height: 220px;
-        max-height: 420px;
-        font-size: 18px;
+        min-height: 170px;
+        max-height: 360px;
+        font-size: 17px;
       }
 
       .mode-tabs-grid {
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        overflow-x: visible;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
       }
 
       .step-1-card {
-        border-radius: 14px;
-        margin-bottom: 10px;
+        margin-bottom: 6px;
       }
 
       .kbd-expand-cats-btn {
@@ -1446,20 +1658,79 @@
       background: #0b1524;
     }
 
-    [data-theme="dark"] .live-dock {
-      background: #0d1826;
-      border-color: #1e3a5f;
+    [data-theme="dark"] .live-dock,
+    [data-theme="dark"] .cat-group-card,
+    [data-theme="dark"] .mobile-back-bar,
+    [data-theme="dark"] .chat-history-feed {
+      background: #111c2d;
+      border-color: #263d5c;
+      color: #e2e8f0;
+    }
+
+    [data-theme="dark"] .mobile-back-btn,
+    [data-theme="dark"] .sub-tab-btn.active {
+      background: #1e2f47;
+      border-color: #334e70;
+      color: #f8fafc;
+    }
+
+    [data-theme="dark"] .tap-btn {
+      background: #162235;
+      border-color: #243752;
+      color: #e2e8f0;
+    }
+
+    [data-theme="dark"] .tap-btn.active {
+      background: #0c2d48;
+      border-color: #38bdf8;
+      color: #f0f9ff;
     }
 
     [data-theme="dark"] .preview-screen {
-      background: #065f46;
+      background: #064e3b;
       border-color: #10b981;
+      border-left-color: #34d399;
       color: #ecfdf5;
+    }
+
+    [data-theme="dark"] .upload-main {
+      background: #2b2109 !important;
+      color: #fde68a !important;
+      border-color: #b45309 !important;
+    }
+
+    [data-theme="dark"] #photoContainer {
+      background: #0b1524;
+      border-color: #23354d;
+      color: #e2e8f0;
     }
 
     [data-theme="dark"] .chat-sent-bubble {
       background: #1e293b;
       color: #cbd5e1;
+    }
+
+    [data-theme="dark"] .mode-tab {
+      background: transparent !important;
+      border-color: transparent !important;
+    }
+
+    [data-theme="dark"] .mode-tab.active {
+      background: #0c2d48 !important;
+      border-color: #38bdf8 !important;
+    }
+
+    [data-theme="dark"] .mode-tab span.cat-lbl,
+    [data-theme="dark"] .cat-group-title,
+    [data-theme="dark"] .mobile-back-title {
+      color: #f1f5f9;
+    }
+
+    [data-theme="dark"] .btn-copy-big:disabled,
+    [data-theme="dark"] .btn-both-big:disabled {
+      background: #162235 !important;
+      color: #64748b !important;
+      border-color: #243752 !important;
     }
 
     [data-theme="army"] {
@@ -1569,19 +1840,32 @@
 
       <!-- CREATE PANEL -->
       <section id="create" class="panel">
-        <form id="reportForm" class="workspace-layout">
+        <form id="reportForm" class="workspace-layout" data-mobile-step="1">
+
+          <!-- MOBILE STEP 2 BACK BAR (Hidden on Desktop & Mobile Step 1) -->
+          <div id="mobileBackBar" class="mobile-back-bar">
+            <button type="button" id="mobileBackBtn" class="mobile-back-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              <span>หมวดทั้งหมด</span>
+            </button>
+            <div id="mobileBackTitle" class="mobile-back-title">
+              <span class="txt">กิจวัตรประจำวัน</span>
+            </div>
+          </div>
 
           <!-- =================================================
-               LEFT / TOP COLUMN: STEP 1 (เลือกหมวด) -> STEP 2 (เลือกคำสั่ง)
+               LEFT / TOP COLUMN: STEP 1 (4 กลุ่มไอคอน) -> STEP 2 (คำสั่งรายหมวด)
                ================================================= -->
           <div class="workspace-controls" style="display:flex;flex-direction:column;gap:14px">
 
-            <!-- STEP 1: THUMB-ZONE CATEGORY BAR (Attached to top of Bottom Quick-Keyboard!) -->
+            <!-- STEP 1: RECENT SENT BAR + 4 GROUPED APP-ICON LAUNCHER CARDS -->
             <div class="step-1-card" id="step1Card">
               <div class="kbd-deck-head">
-                <span>⌨️ แป้นคำสั่งลัด: <strong id="kbdActiveCatLabel" style="color:#6ee7b7">🪖 กิจวัตร</strong></span>
-                <button type="button" id="toggleCatGridModeBtn" class="kbd-expand-cats-btn">⊞ กางหมวดทั้งหมด</button>
+                <span>แป้นคำสั่งลัด: <strong id="kbdActiveCatLabel">กิจวัตร</strong></span>
+                <button type="button" id="toggleCatGridModeBtn" class="kbd-expand-cats-btn">กางหมวดทั้งหมด</button>
               </div>
+              <!-- Recent sent reports today -->
+              <div id="chatHistoryFeed" class="chat-history-feed"></div>
               <div class="mode-tabs-grid" id="catGrid"></div>
             </div>
 
@@ -1589,29 +1873,29 @@
                  STEP 2: COMMAND OPTIONS BY CATEGORY
                  ================================================= -->
 
-            <!-- หมวด 1: 🪖 กิจวัตรประจำวัน (1.1 – 1.10 ตามแม่แบบต้นฉบับ) -->
+            <!-- หมวด กิจวัตรประจำวัน -->
             <div id="panel-routine" class="card">
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> 🪖 กิจวัตรประจำวัน</span>
+                <span class="step-badge"><span class="step-num">2</span> กิจวัตรประจำวัน</span>
               </div>
 
               <div class="topic-group">
-                <div class="topic-title">🌅 ช่วงเช้าและระหว่างวัน (1.1 – 1.5)</div>
+                <div class="topic-title">ช่วงเช้าและระหว่างวัน</div>
                 <div class="tap-grid">
-                  <button type="button" class="tap-btn active" data-instant="แถวตรวจบัญชีพลช่วงเช้า">
-                    <strong>🌅 1.1 ตรวจบัญชีพลช่วงเช้า</strong>
+                  <button type="button" class="tap-btn active" data-ico="sun" data-instant="แถวตรวจบัญชีพลช่วงเช้า">
+                    <strong>ตรวจบัญชีพลช่วงเช้า</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-instant="ตรวจเช็คเเถวกำลังพล">
-                    <strong>📋 1.2 ตรวจเช็คแถวกำลังพล</strong>
+                  <button type="button" class="tap-btn" data-ico="clipboard" data-instant="ตรวจเช็คเเถวกำลังพล">
+                    <strong>ตรวจเช็คแถวกำลังพล</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-instant="แถวยืนตรงเคารพธงชาติ">
-                    <strong>🇹🇭 1.3 เคารพธงชาติ</strong>
+                  <button type="button" class="tap-btn" data-ico="flag" data-instant="แถวยืนตรงเคารพธงชาติ">
+                    <strong>เคารพธงชาติ</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-instant="แถววิ่งออกกำลังกาย">
-                    <strong>🏃 1.4 ออกกำลังกาย</strong>
+                  <button type="button" class="tap-btn" data-ico="run" data-instant="แถววิ่งออกกำลังกาย">
+                    <strong>ออกกำลังกาย</strong>
                   </button>
-                  <button type="button" class="tap-btn" id="routineEatBtn" data-instant="__ROUTINE_EAT__" data-notime="1" style="grid-column:1 / -1">
-                    <strong>🍛 1.5 รับประทานอาหาร (ระบุจำนวนนาย)</strong>
+                  <button type="button" class="tap-btn" id="routineEatBtn" data-ico="utensils" data-instant="__ROUTINE_EAT__" data-notime="1" style="grid-column:1 / -1">
+                    <strong>รับประทานอาหาร (ระบุจำนวนนาย)</strong>
                   </button>
                 </div>
                 <div id="routineEatBox" style="margin-top:8px;padding:8px 10px;background:var(--bg);border-radius:10px;border:1px solid var(--line)" hidden>
@@ -1625,65 +1909,65 @@
               </div>
 
               <div class="topic-group">
-                <div class="topic-title">🌙 ช่วงเย็นและเข้านอน (1.6 – 1.10)</div>
+                <div class="topic-title">ช่วงเย็นและเข้านอน</div>
                 <div class="tap-grid">
-                  <button type="button" class="tap-btn" data-instant="อาบน้ำทำงานส่วนตัวเรียบร้อย">
-                    <strong>🚿 1.6 อาบน้ำ</strong>
+                  <button type="button" class="tap-btn" data-ico="droplet" data-instant="อาบน้ำทำงานส่วนตัวเรียบร้อย">
+                    <strong>อาบน้ำทำงานส่วนตัว</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-instant="ออกกำลังกายเล่นกีฬาพักผ่อนตามอัธยาศัย">
-                    <strong>⚽ 1.7 ออกกำลังกายและพักผ่อน</strong>
+                  <button type="button" class="tap-btn" data-ico="sparkles" data-instant="ออกกำลังกายเล่นกีฬาพักผ่อนตามอัธยาศัย">
+                    <strong>ออกกำลังกายและพักผ่อน</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-instant="รวมแถวทุ่ม">
-                    <strong>🌙 1.8 รวมแถวทุ่ม</strong>
+                  <button type="button" class="tap-btn" data-ico="moon" data-instant="รวมแถวทุ่ม">
+                    <strong>รวมแถวทุ่ม</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-instant="รวมยอดแถวทุ่ม">
-                    <strong>📊 1.9 รวมยอดแถวทุ่ม</strong>
+                  <button type="button" class="tap-btn" data-ico="users" data-instant="รวมยอดแถวทุ่ม">
+                    <strong>รวมยอดแถวทุ่ม</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-instant="เข้าโรงนอนปิดไฟนอนพักผ่อน" style="grid-column:1 / -1">
-                    <strong>🛌 1.10 เข้านอน</strong>
+                  <button type="button" class="tap-btn" data-ico="moon" data-instant="เข้าโรงนอนปิดไฟนอนพักผ่อน" style="grid-column:1 / -1">
+                    <strong>เข้านอนพักผ่อน</strong>
                   </button>
                 </div>
               </div>
             </div>
 
-            <!-- หมวด 2: ⏰ รายงานรอบและน้ำ (2.1 – 2.8 ตามแม่แบบต้นฉบับ) -->
+            <!-- หมวด รายงานรอบและน้ำ -->
             <div id="panel-round" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> ⏰ รายงานรอบและน้ำ</span>
+                <span class="step-badge"><span class="step-num">2</span> รายงานรอบและน้ำ</span>
               </div>
 
               <div class="topic-group">
-                <div class="topic-title">⏰ รายงานรอบประจำวัน (2.1 – 2.4)</div>
+                <div class="topic-title">รายงานรอบประจำวัน</div>
                 <div class="tap-grid">
-                  <button type="button" class="tap-btn center active" data-instant="ส่งรายงานรอบที่ 1 เรียบร้อย" data-notime="1">
-                    <strong>🌅 2.1 รายงานรอบที่ 1</strong>
+                  <button type="button" class="tap-btn active" data-ico="sun" data-instant="ส่งรายงานรอบที่ 1 เรียบร้อย" data-notime="1">
+                    <strong>รายงานรอบที่ 1</strong>
                   </button>
-                  <button type="button" class="tap-btn center" data-instant="ส่งรายงานรอบที่ 2 เรียบร้อย" data-notime="1">
-                    <strong>☀️ 2.2 รายงานรอบที่ 2</strong>
+                  <button type="button" class="tap-btn" data-ico="clock" data-instant="ส่งรายงานรอบที่ 2 เรียบร้อย" data-notime="1">
+                    <strong>รายงานรอบที่ 2</strong>
                   </button>
-                  <button type="button" class="tap-btn center" data-instant="รายงานรอบ 3 เรียบร้อย" data-notime="1">
-                    <strong>🌇 2.3 รายงานรอบที่ 3</strong>
+                  <button type="button" class="tap-btn" data-ico="clock" data-instant="รายงานรอบ 3 เรียบร้อย" data-notime="1">
+                    <strong>รายงานรอบที่ 3</strong>
                   </button>
-                  <button type="button" class="tap-btn center" data-instant="รายงานรอบ 4 เรียบร้อย" data-notime="1">
-                    <strong>🌙 2.4 รายงานรอบที่ 4</strong>
+                  <button type="button" class="tap-btn" data-ico="moon" data-instant="รายงานรอบ 4 เรียบร้อย" data-notime="1">
+                    <strong>รายงานรอบที่ 4</strong>
                   </button>
                 </div>
               </div>
 
               <div class="topic-group">
-                <div class="topic-title">💧 รายงานน้ำ & ส่งพร้อมกัน (2.5 – 2.8)</div>
+                <div class="topic-title">รายงานน้ำ และส่งพร้อมกัน</div>
                 <div class="tap-grid">
-                  <button type="button" class="tap-btn center" data-instant="รายงานน้ำ รอบ 1 (เช้า) เรียบร้อย" data-notime="1">
-                    <strong>💧 2.5 น้ำรอบที่ 1 (เช้า)</strong>
+                  <button type="button" class="tap-btn" data-ico="droplet" data-instant="รายงานน้ำ รอบ 1 (เช้า) เรียบร้อย" data-notime="1">
+                    <strong>น้ำรอบที่ 1 (เช้า)</strong>
                   </button>
-                  <button type="button" class="tap-btn center" data-instant="รายงานน้ำรอบ 2 เรียบร้อย" data-notime="1">
-                    <strong>💧 2.6 น้ำรอบที่ 2</strong>
+                  <button type="button" class="tap-btn" data-ico="droplet" data-instant="รายงานน้ำรอบ 2 เรียบร้อย" data-notime="1">
+                    <strong>น้ำรอบที่ 2</strong>
                   </button>
-                  <button type="button" class="tap-btn center" data-instant="รายงานน้ำ รอบ 3 เรียบร้อย" data-notime="1">
-                    <strong>💧 2.7 น้ำรอบที่ 3</strong>
+                  <button type="button" class="tap-btn" data-ico="droplet" data-instant="รายงานน้ำ รอบ 3 เรียบร้อย" data-notime="1">
+                    <strong>น้ำรอบที่ 3</strong>
                   </button>
-                  <button type="button" class="tap-btn center" id="roundWaterComboBtn" data-instant="__ROUND_WATER_COMBO__" data-notime="1">
-                    <strong>⚡ 2.8 รอบและน้ำพร้อมกัน</strong>
+                  <button type="button" class="tap-btn" id="roundWaterComboBtn" data-ico="check" data-instant="__ROUND_WATER_COMBO__" data-notime="1">
+                    <strong>รอบและน้ำพร้อมกัน</strong>
                   </button>
                 </div>
 
@@ -1709,123 +1993,95 @@
               </div>
             </div>
 
-            <!-- หมวด 3: 🚩 ธงและสภาพอากาศ (3.1 – 3.5 ตามแม่แบบต้นฉบับ) -->
+            <!-- หมวด ธงสี (5 สีเดิมเท่านั้น) -->
             <div id="panel-flag" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> 🚩 ธงและสภาพอากาศ</span>
+                <span class="step-badge"><span class="step-num">2</span> ธงสีตาม มว.แพทย์</span>
               </div>
 
               <div class="sub-tabs" id="flagModeTabs">
-                <button type="button" class="sub-tab-btn active" data-flag-tab="flag">🚩 ขึ้นธง / เปลี่ยนธง (3.1–3.4)</button>
-                <button type="button" class="sub-tab-btn" data-flag-tab="temp">🌡️ รายงานอุณหภูมิ (3.5)</button>
+                <button type="button" class="sub-tab-btn active" data-flag-mode="up">ขึ้นธงสี...เรียบร้อย</button>
+                <button type="button" class="sub-tab-btn" data-flag-mode="change">เปลี่ยนธงตาม มว.แพทย์</button>
               </div>
 
-              <div id="flagPaneColor">
-                <div class="topic-group">
-                  <div class="topic-title">🚩 แม่แบบหลักตามต้นฉบับ (3.1 – 3.4)</div>
-                  <div class="tap-grid">
-                    <button type="button" class="tap-btn active" data-instant="ขึ้นธงสีเหลืองเรียบร้อย">
-                      <strong>🟡 3.1 ขึ้นธงเหลือง</strong>
-                    </button>
-                    <button type="button" class="tap-btn" data-instant="ขึ้นธงแดงเรียบร้อย">
-                      <strong>🔴 3.2 ขึ้นธงแดง</strong>
-                    </button>
-                    <button type="button" class="tap-btn" data-instant="เปลี่ยนธงเหลืองตามที่ มว.แพทย์แจ้ง">
-                      <strong>📢 3.3 เปลี่ยนธงเหลือง</strong>
-                    </button>
-                    <button type="button" class="tap-btn" data-instant="เปลี่ยนธงแดง ตาม มว.แพทย์">
-                      <strong>📢 3.4 เปลี่ยนธงแดง</strong>
-                    </button>
-                  </div>
+              <div class="topic-group">
+                <div class="topic-title">เลือกสีธง (5 สี)</div>
+                <div class="flag-row" id="flagColorGrid">
+                  <button type="button" class="flag-pill" data-flag-color="แดง" data-up="ขึ้นธงแดงเรียบร้อย" data-change="เปลี่ยนธงแดง ตาม มว.แพทย์" data-instant="ขึ้นธงแดงเรียบร้อย">
+                    <span class="flag-ico-badge" style="background:#dc2626">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                    </span>
+                    <span>สีแดง</span>
+                  </button>
+                  <button type="button" class="flag-pill active" data-flag-color="เหลือง" data-up="ขึ้นธงสีเหลืองเรียบร้อย" data-change="เปลี่ยนธงเหลืองตามที่ มว.แพทย์แจ้ง" data-instant="ขึ้นธงสีเหลืองเรียบร้อย">
+                    <span class="flag-ico-badge" style="background:#eab308">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                    </span>
+                    <span>สีเหลือง</span>
+                  </button>
+                  <button type="button" class="flag-pill" data-flag-color="เขียว" data-up="ขึ้นธงสีเขียวเรียบร้อย" data-change="เปลี่ยนธงเขียวตามที่ มว.แพทย์แจ้ง" data-instant="ขึ้นธงสีเขียวเรียบร้อย">
+                    <span class="flag-ico-badge" style="background:#16a34a">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                    </span>
+                    <span>สีเขียว</span>
+                  </button>
+                  <button type="button" class="flag-pill" data-flag-color="ดำ" data-up="ขึ้นธงสีดำเรียบร้อย" data-change="เปลี่ยนธงดำตามที่ มว.แพทย์แจ้ง" data-instant="ขึ้นธงสีดำเรียบร้อย">
+                    <span class="flag-ico-badge" style="background:#18181b">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                    </span>
+                    <span>สีดำ</span>
+                  </button>
+                  <button type="button" class="flag-pill" data-flag-color="ขาว" data-up="ขึ้นธงสีขาวเรียบร้อย" data-change="เปลี่ยนธงขาวตามที่ มว.แพทย์แจ้ง" data-instant="ขึ้นธงสีขาวเรียบร้อย">
+                    <span class="flag-ico-badge is-white" style="background:#ffffff">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                    </span>
+                    <span>สีขาว</span>
+                  </button>
                 </div>
-
-                <div class="topic-group">
-                  <div class="topic-title">🎨 สีธงอื่น ๆ เพิ่มเติม</div>
-                  <div class="flag-row" id="flagColorGrid">
-                    <button type="button" class="flag-pill" data-flag-color="เขียว" data-instant="ขึ้นธงสีเขียวเรียบร้อย">
-                      <span class="dot" style="background:#43a047"></span><span>ขึ้นธงเขียว</span>
-                    </button>
-                    <button type="button" class="flag-pill" data-flag-color="ขาว" data-instant="ขึ้นธงสีขาวเรียบร้อย">
-                      <span class="dot" style="background:#ffffff"></span><span>ขึ้นธงขาว</span>
-                    </button>
-                    <button type="button" class="flag-pill" data-flag-color="ดำ" data-instant="ขึ้นธงสีดำเรียบร้อย">
-                      <span class="dot" style="background:#212121"></span><span>ขึ้นธงดำ</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div id="flagPaneTemp" class="topic-group amber-bar" hidden>
-                <div class="topic-title">🌡️ 3.5 มว.แพทย์และเวชกรรมป้องกัน ฯ ขอแจ้งอุณหภูมิ</div>
-                <div class="grid-2" style="margin-bottom:8px">
-                  <div>
-                    <small style="font-weight:700">กระเปาะแห้ง Dry Bulb (°C):</small>
-                    <input id="tempDry" type="text" inputmode="decimal" value="32.0" placeholder="เช่น 32.0" style="min-height:40px;font-weight:700;text-align:center">
-                  </div>
-                  <div>
-                    <small style="font-weight:700">กระเปาะเปียก Wet Bulb (°C):</small>
-                    <input id="tempWet" type="text" inputmode="decimal" value="27.0" placeholder="เช่น 27.0" style="min-height:40px;font-weight:700;text-align:center">
-                  </div>
-                  <div>
-                    <small style="font-weight:700">ความชื้นสัมพัทธ์ (%):</small>
-                    <input id="tempHumid" type="text" inputmode="decimal" value="70" placeholder="เช่น 70" style="min-height:40px;font-weight:700;text-align:center">
-                  </div>
-                  <div>
-                    <small style="font-weight:700">ดัชนีความร้อน Heat Index (°C):</small>
-                    <input id="tempHeatIdx" type="text" inputmode="decimal" value="38.5" placeholder="เช่น 38.5" style="min-height:40px;font-weight:700;text-align:center">
-                  </div>
-                </div>
-                <small style="font-weight:700;display:block;margin-bottom:4px">แนวทางการปฏิบัติขณะดำเนินการฝึก ดังนี้ :</small>
-                <div class="chip-bar" style="margin-bottom:6px">
-                  <button type="button" class="chip" data-temp-guide="ฝึกได้ตามปกติ ให้ดื่มน้ำอย่างสม่ำเสมอ">ธงเขียว/ขาว (ฝึกปกติ)</button>
-                  <button type="button" class="chip" data-temp-guide="ฝึกได้แต่ต้องเฝ้าระวังอาการโรคลมร้อน พักในที่ร่มและดื่มน้ำทุกระยะ">ธงเหลือง (เฝ้าระวัง)</button>
-                  <button type="button" class="chip" data-temp-guide="งดการฝึกและออกกำลังกายกลางแจ้ง ให้พักในที่ร่มและดื่มน้ำ">ธงแดง (งดฝึกกลางแจ้ง)</button>
-                </div>
-                <textarea id="tempGuideline" rows="2" placeholder="ระบุข้อความตามประกาศจริง...">ฝึกได้แต่ต้องเฝ้าระวังอาการโรคลมร้อน พักในที่ร่มและดื่มน้ำทุกระยะ</textarea>
               </div>
             </div>
 
-            <!-- หมวด 4: 📱 โทรศัพท์ (4.1 – 4.12 แยกส่วน เจ้าหน้าที่ vs พลทหาร ชัดเจน!) -->
+            <!-- หมวด โทรศัพท์ -->
             <div id="panel-phone" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> 📱 โทรศัพท์</span>
+                <span class="step-badge"><span class="step-num">2</span> โทรศัพท์</span>
               </div>
 
               <div class="sub-tabs" id="phoneSubTabs">
-                <button type="button" class="sub-tab-btn active" data-phone-tab="staff">👮 ส่วนเจ้าหน้าที่ / เสมียน</button>
-                <button type="button" class="sub-tab-btn" data-phone-tab="soldier">🪖 ส่วนพลทหาร / นักเรียน</button>
+                <button type="button" class="sub-tab-btn active" data-phone-tab="staff">ส่วนเจ้าหน้าที่ / เสมียน</button>
+                <button type="button" class="sub-tab-btn" data-phone-tab="soldier">ส่วนพลทหาร / นักเรียน</button>
               </div>
 
-              <!-- ฝั่งที่ 1: เจ้าหน้าที่ / เสมียน / จนท.โทรศัพท์ / สับเปลี่ยน (4.1–4.7, 4.10) -->
+              <!-- ฝั่งที่ 1: เจ้าหน้าที่ / เสมียน / จนท.โทรศัพท์ / สับเปลี่ยน -->
               <div id="phonePaneStaff">
                 <div class="topic-group">
-                  <div class="topic-title">🟢 เบิก / 🔴 คืนโทรศัพท์เจ้าหน้าที่ (4.1–4.5, 4.10)</div>
+                  <div class="topic-title">เบิก / คืนโทรศัพท์เจ้าหน้าที่</div>
                   <div class="tap-grid">
-                    <button type="button" class="tap-btn active" id="btnPhoneClerkBorrow" data-phone-tpl="p4_1" data-phone-type="เบิกโทรศัพท์ประจำวัน" data-phone-num="">
-                      <strong>📲 4.1 เบิกโทรศัพท์ประจำวัน</strong>
+                    <button type="button" class="tap-btn active" id="btnPhoneClerkBorrow" data-ico="phone" data-phone-tpl="p4_1" data-phone-type="เบิกโทรศัพท์ประจำวัน" data-phone-num="">
+                      <strong>เบิกโทรศัพท์ประจำวัน</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneClerkGenBorrow" data-phone-tpl="p4_2" data-phone-type="เบิกโทรศัพท์เสมียน" data-phone-num="">
-                      <strong>📲 4.2 เบิกโทรศัพท์เสมียน</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneClerkGenBorrow" data-ico="phone" data-phone-tpl="p4_2" data-phone-type="เบิกโทรศัพท์เสมียน" data-phone-num="">
+                      <strong>เบิกโทรศัพท์เสมียน</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneClerkMulti" data-phone-tpl="p4_3" data-phone-type="เบิกโทรศัพท์เสมียน" data-phone-num="">
-                      <strong>📲 4.3 เบิกเสมียนหลายเครื่อง</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneClerkMulti" data-ico="clipboard" data-phone-tpl="p4_3" data-phone-type="เบิกโทรศัพท์เสมียน" data-phone-num="">
+                      <strong>เบิกเสมียนหลายเครื่อง</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneClerkReturn" data-phone-tpl="p4_4" data-phone-type="คืนโทรศัพท์เสมียน" data-phone-num="">
-                      <strong>↩️ 4.4 คืนโทรศัพท์เสมียน</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneClerkReturn" data-ico="arrowBack" data-phone-tpl="p4_4" data-phone-type="คืนโทรศัพท์เสมียน" data-phone-num="">
+                      <strong>คืนโทรศัพท์เสมียน</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneBackupReturn" data-phone-tpl="p4_5" data-phone-type="ส่งคืนโทรศัพท์เสมียน" data-phone-num="">
-                      <strong>↩️ 4.5 ส่งคืนโทรศัพท์เสมียน</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneBackupReturn" data-ico="arrowBack" data-phone-tpl="p4_5" data-phone-type="ส่งคืนโทรศัพท์เสมียน" data-phone-num="">
+                      <strong>ส่งคืนโทรศัพท์เสมียน</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneBackupBorrow" data-phone-tpl="p4_10" data-phone-type="เบิกโทรศัพท์จนท.โทรศัพท์" data-phone-num="">
-                      <strong>📞 4.10 เบิกของ จนท.โทรศัพท์</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneBackupBorrow" data-ico="phone" data-phone-tpl="p4_10" data-phone-type="เบิกโทรศัพท์จนท.โทรศัพท์" data-phone-num="">
+                      <strong>เบิกของ จนท.โทรศัพท์</strong>
                     </button>
                   </div>
                   <div id="phoneQuickNumChips" class="chip-scroll" style="margin-top:7px"></div>
                 </div>
 
-                <!-- กล่องเพิ่มหลายเครื่อง (เฉพาะ 4.3) -->
+                <!-- กล่องเพิ่มหลายเครื่อง -->
                 <div id="phoneMultiClerkBox" class="topic-group green-bar" hidden>
-                  <div class="topic-title">📲 4.3 ระบุหมายเลขและวัตถุประสงค์แต่ละเครื่อง</div>
+                  <div class="topic-title">ระบุหมายเลขและวัตถุประสงค์แต่ละเครื่อง</div>
                   <div style="display:flex;gap:6px;margin-bottom:6px">
                     <input id="phoneMultiNumIn" type="tel" inputmode="numeric" maxlength="3" placeholder="เลข 3 หลัก" style="width:96px;font-weight:700;text-align:center;border:2px solid var(--blue)">
                     <input id="phoneMultiObjIn" placeholder="วัตถุประสงค์ เช่น ประจำกองร้อย" style="flex:1">
@@ -1834,7 +2090,7 @@
                   <textarea id="phoneMultiLines" rows="2" placeholder="หมายเลข 001 ประจำกองร้อย&#10;หมายเลข 002 ถ่ายภาพการฝึก"></textarea>
                 </div>
 
-                <!-- กล่องระบุจำนวนเครื่อง (เฉพาะ 4.10) -->
+                <!-- กล่องระบุจำนวนเครื่อง -->
                 <div id="phoneDeviceCountBox" class="topic-group" hidden>
                   <div class="row" style="background:var(--bg);padding:8px 12px;border-radius:10px;border:1px solid var(--line)">
                     <span style="font-weight:700;font-size:13.5px">จำนวนเครื่องที่เบิก:</span>
@@ -1847,13 +2103,13 @@
                 </div>
 
                 <div class="topic-group">
-                  <div class="topic-title">🔄 สับเปลี่ยน / คืนและเบิกโทรศัพท์ (4.6 – 4.7)</div>
+                  <div class="topic-title">สับเปลี่ยน / คืนและเบิกโทรศัพท์</div>
                   <div class="tap-grid">
-                    <button type="button" class="tap-btn" id="btnPhoneSwap1" data-phone-swap-mode="swap_daily" data-ret="" data-bor="">
-                      <strong id="phoneSwapBtn1Label">🔄 4.6 สับเปลี่ยนประจำวัน</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneSwap1" data-ico="swap" data-phone-swap-mode="swap_daily" data-ret="" data-bor="">
+                      <strong id="phoneSwapBtn1Label">สับเปลี่ยนประจำวัน</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneSwap2" data-phone-swap-mode="return_borrow" data-bor="" data-ret="">
-                      <strong id="phoneSwapBtn2Label">🔄 4.7 คืนและเบิกโทรศัพท์</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneSwap2" data-ico="swap" data-phone-swap-mode="return_borrow" data-bor="" data-ret="">
+                      <strong id="phoneSwapBtn2Label">คืนและเบิกโทรศัพท์</strong>
                     </button>
                   </div>
                   <div id="phoneSwapCustomBox" style="margin-top:8px" hidden>
@@ -1872,29 +2128,29 @@
                 </div>
               </div>
 
-              <!-- ฝั่งที่ 2: พลทหาร / นักเรียน (4.8–4.9, 4.11–4.12) -->
+              <!-- ฝั่งที่ 2: พลทหาร / นักเรียน -->
               <div id="phonePaneSoldier" hidden>
                 <div class="topic-group">
-                  <div class="topic-title">📲 โทรศัพท์นักเรียนรายบุคคล (4.8 – 4.9)</div>
+                  <div class="topic-title">โทรศัพท์นักเรียนรายบุคคล</div>
                   <div class="tap-grid">
-                    <button type="button" class="tap-btn" id="btnPhoneStudentBorrow" data-phone-tpl="p4_8" data-phone-type="เบิกโทรศัพท์นักเรียน" data-phone-num="">
-                      <strong>📲 4.8 เบิกโทรศัพท์นักเรียน</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneStudentBorrow" data-ico="phone" data-phone-tpl="p4_8" data-phone-type="เบิกโทรศัพท์นักเรียน" data-phone-num="">
+                      <strong>เบิกโทรศัพท์นักเรียน</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneBkkReturn" data-phone-tpl="p4_9" data-phone-type="ส่งคืนโทรศัพท์นักเรียน" data-phone-num="">
-                      <strong>↩️ 4.9 ส่งคืนโทรศัพท์นักเรียน</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneBkkReturn" data-ico="arrowBack" data-phone-tpl="p4_9" data-phone-type="ส่งคืนโทรศัพท์นักเรียน" data-phone-num="">
+                      <strong>ส่งคืนโทรศัพท์นักเรียน</strong>
                     </button>
                   </div>
                   <button type="button" id="btnPhoneBkkBorrow" hidden></button>
                 </div>
 
                 <div class="topic-group">
-                  <div class="topic-title">📱 โทรศัพท์ส่วนตัวส่วนรวม (4.11 – 4.12)</div>
+                  <div class="topic-title">โทรศัพท์ส่วนตัวส่วนรวม</div>
                   <div class="tap-grid">
-                    <button type="button" class="tap-btn" id="btnPhoneSoldierCollect" data-phone-tpl="p4_11" data-phone-type="เบิกโทรศัพท์ส่วนตัว ส่งคืน นักเรียน และเจ้าหน้าที่" data-phone-num="" data-no-nums="1">
-                      <strong>📱 4.11 เบิก-ส่งคืนมือถือส่วนตัว</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneSoldierCollect" data-ico="users" data-phone-tpl="p4_11" data-phone-type="เบิกโทรศัพท์ส่วนตัว ส่งคืน นักเรียน และเจ้าหน้าที่" data-phone-num="" data-no-nums="1">
+                      <strong>เบิก-ส่งคืนมือถือส่วนตัว</strong>
                     </button>
-                    <button type="button" class="tap-btn" id="btnPhoneSoldierUse" data-phone-tpl="p4_12" data-phone-type="กิจกรรมให้พลทหารใช้โทรศัพท์ส่วนตัว" data-phone-num="" data-no-nums="1">
-                      <strong>📱 4.12 กิจกรรมใช้มือถือส่วนตัว</strong>
+                    <button type="button" class="tap-btn" id="btnPhoneSoldierUse" data-ico="phone" data-phone-tpl="p4_12" data-phone-type="กิจกรรมให้พลทหารใช้โทรศัพท์ส่วนตัว" data-phone-num="" data-no-nums="1">
+                      <strong>กิจกรรมใช้มือถือส่วนตัว</strong>
                     </button>
                   </div>
                 </div>
@@ -1903,7 +2159,7 @@
               <div class="num-slot"></div>
 
               <div id="phonePurposeGroup" class="topic-group" style="margin-top:8px">
-                <div class="topic-title">📝 วัตถุประสงค์ / รายละเอียด (ตามแม่แบบ)</div>
+                <div class="topic-title">วัตถุประสงค์ / รายละเอียด</div>
                 <div class="chip-scroll" id="phoneNoteChips" style="margin-bottom:6px">
                   <button type="button" class="chip" data-phone-note="สำหรับประจำที่กองร้อยช่วงเช้า">ประจำกองร้อยช่วงเช้า</button>
                   <button type="button" class="chip" data-phone-note="สำหรับประจำที่กองร้อยช่วงบ่าย">ประจำกองร้อยช่วงบ่าย</button>
@@ -1918,16 +2174,16 @@
               <input id="phoneTitle" value="เบิกโทรศัพท์ประจำวัน" hidden>
             </div>
 
-            <!-- หมวด 5: 👥 เจ้าหน้าที่ (ครบ 13 ประเภท + 5 สำนวนต้นฉบับ + จำกัดข้อมูลภายใน) -->
+            <!-- หมวด เจ้าหน้าที่ -->
             <div id="panel-duty" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> 👥 เจ้าหน้าที่</span>
+                <span class="step-badge"><span class="step-num">2</span> เจ้าหน้าที่</span>
               </div>
 
               <div class="topic-group">
                 <div class="topic-title">
-                  <span>1. เลือกประเภทเจ้าหน้าที่</span>
-                  <button type="button" id="refreshDutyTeams" class="btn-sm">🔄 โหลดล่าสุด</button>
+                  <span>เลือกประเภทเจ้าหน้าที่</span>
+                  <button type="button" id="refreshDutyTeams" class="btn-sm">โหลดล่าสุด</button>
                 </div>
                 <div class="tap-grid" id="dutyTeamGrid"></div>
                 <input id="dutyCustomRoleInput" placeholder="ระบุประเภทเจ้าหน้าที่ (เช่น เจ้าหน้าที่โสตฯ)" style="margin-top:8px;min-height:40px" hidden>
@@ -1935,22 +2191,22 @@
               </div>
 
               <div class="topic-group">
-                <div class="topic-title">2. เลือกสำนวนข้อความต้นฉบับ</div>
+                <div class="topic-title">เลือกสำนวนสถานะ</div>
                 <div class="tap-grid" id="dutyStatusGrid">
-                  <button type="button" class="tap-btn active" data-duty-dir="out">
-                    <strong>🟢 ออกไปปฏิบัติหน้าที่</strong>
+                  <button type="button" class="tap-btn active" data-ico="arrowOut" data-duty-dir="out">
+                    <strong>ออกไปปฏิบัติหน้าที่</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-duty-dir="go">
-                    <strong>🚶 เดินทางไปปฏิบัติหน้าที่</strong>
+                  <button type="button" class="tap-btn" data-ico="route" data-duty-dir="go">
+                    <strong>เดินทางไปปฏิบัติหน้าที่</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-duty-dir="back_short">
-                    <strong>↩️ กลับจากปฏิบัติหน้าที่</strong>
+                  <button type="button" class="tap-btn" data-ico="arrowBack" data-duty-dir="back_short">
+                    <strong>กลับจากปฏิบัติหน้าที่</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-duty-dir="back">
-                    <strong>🏠 กลับจากปฏิบัติหน้าที่ มาถึงกองร้อย</strong>
+                  <button type="button" class="tap-btn" data-ico="check" data-duty-dir="back">
+                    <strong>กลับจากปฏิบัติหน้าที่ มาถึงกองร้อย</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-duty-dir="clean" style="grid-column:1 / -1">
-                    <strong>🧹 ทำความสะอาดหน้ากองร้อย</strong>
+                  <button type="button" class="tap-btn" data-ico="sparkles" data-duty-dir="clean" style="grid-column:1 / -1">
+                    <strong>ทำความสะอาดหน้ากองร้อย</strong>
                   </button>
                 </div>
                 <input id="dutyExtraNote" placeholder="หมายเหตุเพิ่มเติม (ถ้ามี)" style="margin-top:8px;min-height:40px">
@@ -1960,64 +2216,64 @@
               <div style="margin-top:6px;padding:8px 10px;background:var(--bg);border-radius:10px;border:1px solid var(--line)">
                 <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
                   <input type="checkbox" id="dutyIncludeInternal" style="width:18px;height:18px;min-height:auto">
-                  <span>🔒 แนบจำนวนบุคคล หมายเลข และสถานที่ในข้อความ (เฉพาะรายงานภายในที่ได้รับอนุญาต)</span>
+                  <span>แนบจำนวนบุคคล หมายเลข และสถานที่ในข้อความ (เฉพาะรายงานภายในที่ได้รับอนุญาต)</span>
                 </label>
                 <small style="color:var(--muted);display:block;margin-top:3px">* ค่าเริ่มต้นจะบันทึกหมายเลขไว้ในระบบภายในเท่านั้น ไม่แสดงในข้อความแชร์ทั่วไป</small>
               </div>
             </div>
 
-            <!-- หมวด 6: 🚶 แถวและการเดินทาง (6.1 – 6.4 + จำกัดข้อมูลกำลังพลภายใน) -->
+            <!-- หมวด แถวและการเดินทาง -->
             <div id="panel-formation" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> 🚶 แถวและการเดินทาง</span>
+                <span class="step-badge"><span class="step-num">2</span> แถวและการเดินทาง</span>
               </div>
 
               <div class="topic-group">
-                <div class="topic-title">🍛 รับประทานอาหาร (6.1 – 6.2)</div>
+                <div class="topic-title">รับประทานอาหาร</div>
                 <div class="tap-grid">
-                  <button type="button" class="tap-btn active" data-form-mode="f6_1">
-                    <strong>🍛 6.1 แถวรับประทานอาหาร</strong>
+                  <button type="button" class="tap-btn active" data-ico="utensils" data-form-mode="f6_1">
+                    <strong>แถวรับประทานอาหาร</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-form-mode="f6_2">
-                    <strong>↩️ 6.2 กลับจากรับประทานอาหาร</strong>
+                  <button type="button" class="tap-btn" data-ico="arrowBack" data-form-mode="f6_2">
+                    <strong>กลับจากรับประทานอาหาร</strong>
                   </button>
                 </div>
               </div>
 
               <div class="topic-group">
-                <div class="topic-title">🚶 แถวเข้าร่วมกิจกรรม / กลับจากกิจกรรม (6.3 – 6.4)</div>
+                <div class="topic-title">แถวเข้าร่วมกิจกรรม / กลับจากกิจกรรม</div>
                 <div class="tap-grid" style="margin-bottom:8px">
-                  <button type="button" class="tap-btn" data-form-mode="f6_3">
-                    <strong>🟢 6.3 แถวเข้าร่วมกิจกรรม</strong>
+                  <button type="button" class="tap-btn" data-ico="arrowOut" data-form-mode="f6_3">
+                    <strong>แถวเข้าร่วมกิจกรรม</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-form-mode="f6_4">
-                    <strong>🔵 6.4 กลับจากกิจกรรม</strong>
+                  <button type="button" class="tap-btn" data-ico="arrowBack" data-form-mode="f6_4">
+                    <strong>กลับจากกิจกรรม</strong>
                   </button>
                 </div>
 
                 <div id="formActivityBox" hidden>
-                  <small style="font-weight:700;display:block;margin-bottom:6px">เลือกสำนวนกิจกรรมต้นฉบับ:</small>
+                  <small style="font-weight:700;display:block;margin-bottom:6px">เลือกสำนวนกิจกรรม:</small>
                   <div class="tap-grid" id="formPresetGroup">
-                    <button type="button" class="tap-btn active" data-form-preset="rehab_train">
-                      <strong>🏛️ อบรมฟื้นฟูสมรรถภาพฯ</strong>
+                    <button type="button" class="tap-btn active" data-ico="book" data-form-preset="rehab_train">
+                      <strong>อบรมฟื้นฟูสมรรถภาพฯ</strong>
                     </button>
-                    <button type="button" class="tap-btn" data-form-preset="general_train">
-                      <strong>🏛️ แถวเข้ารับการอบรม</strong>
+                    <button type="button" class="tap-btn" data-ico="book" data-form-preset="general_train">
+                      <strong>แถวเข้ารับการอบรม</strong>
                     </button>
-                    <button type="button" class="tap-btn" data-form-preset="parade_rehearse">
-                      <strong>🪖 ซักซ้อมสวนสนาม</strong>
+                    <button type="button" class="tap-btn" data-ico="shield" data-form-preset="parade_rehearse">
+                      <strong>ซักซ้อมสวนสนาม</strong>
                     </button>
-                    <button type="button" class="tap-btn" data-form-preset="puntu_shop">
-                      <strong>🛒 ร้านค้าสวัสดิการ</strong>
+                    <button type="button" class="tap-btn" data-ico="box" data-form-preset="puntu_shop">
+                      <strong>ร้านค้าสวัสดิการ</strong>
                     </button>
-                    <button type="button" class="tap-btn" data-form-preset="flag_line">
-                      <strong>🚩 แถวรับธง</strong>
+                    <button type="button" class="tap-btn" data-ico="flag" data-form-preset="flag_line">
+                      <strong>แถวรับธง</strong>
                     </button>
-                    <button type="button" class="tap-btn" data-form-preset="fire_class">
-                      <strong>🚒 เรียนดับไฟใหญ่</strong>
+                    <button type="button" class="tap-btn" data-ico="alert" data-form-preset="fire_class">
+                      <strong>เรียนดับไฟใหญ่</strong>
                     </button>
-                    <button type="button" class="tap-btn" data-form-preset="pr_select" style="grid-column:1 / -1">
-                      <strong>📢 ประชาสัมพันธ์และคัดเลือกหน่วย</strong>
+                    <button type="button" class="tap-btn" data-ico="megaphone" data-form-preset="pr_select" style="grid-column:1 / -1">
+                      <strong>ประชาสัมพันธ์และคัดเลือกหน่วย</strong>
                     </button>
                   </div>
                   <input id="formCustomAct" placeholder="หรือพิมพ์สำนวนกิจกรรมอื่น ๆ..." style="margin-top:8px;min-height:40px">
@@ -2026,7 +2282,7 @@
               </div>
 
               <details class="cfg-acc" style="margin-top:8px">
-                <summary style="font-size:13px;padding:10px 12px">🔒 รายละเอียดกำลังพล สถานที่ และการเดินทาง (เฉพาะรายงานภายในที่ได้รับอนุญาต)</summary>
+                <summary style="font-size:13px;padding:10px 12px">รายละเอียดกำลังพล สถานที่ และการเดินทาง (เฉพาะรายงานภายในที่ได้รับอนุญาต)</summary>
                 <div class="cfg-acc-body">
                   <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
                     <input type="checkbox" id="formIncludeInternal" style="width:18px;height:18px;min-height:auto">
@@ -2041,21 +2297,21 @@
               </details>
             </div>
 
-            <!-- หมวด 7: 📚 การเรียนและการฝึก (7.1 – 7.4 ตามแม่แบบต้นฉบับ) -->
+            <!-- หมวด การเรียนและการฝึก -->
             <div id="panel-study" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> 📚 การเรียนและการฝึก</span>
+                <span class="step-badge"><span class="step-num">2</span> การเรียนและการฝึก</span>
               </div>
 
               <div class="sub-tabs" id="studySubTabs">
-                <button type="button" class="sub-tab-btn active" data-study-tab="main">📚 7.1 เรียนวิชา (หลัก)</button>
-                <button type="button" class="sub-tab-btn" data-study-tab="pt_song">💪 7.2–7.3 ร่างกาย/เพลง</button>
-                <button type="button" class="sub-tab-btn" data-study-tab="other">🪖 7.4 ฝึกและกิจกรรมอื่น</button>
+                <button type="button" class="sub-tab-btn active" data-study-tab="main">เรียนวิชา (หลัก)</button>
+                <button type="button" class="sub-tab-btn" data-study-tab="pt_song">ร่างกาย / เพลง</button>
+                <button type="button" class="sub-tab-btn" data-study-tab="other">ฝึกและกิจกรรมอื่น</button>
               </div>
 
-              <!-- 7.1 รูปแบบหลักที่ผู้ใช้งานกำหนดเพิ่มเติม -->
+              <!-- รูปแบบหลัก เรียนวิชา + เดินทาง -->
               <div id="studyPaneMain" class="topic-group green-bar">
-                <div class="topic-title">📚 7.1 นักเรียน (จำนวน) นาย • เรียนวิชา... • เดินทางจากกองร้อยถึง...</div>
+                <div class="topic-title">นักเรียน (จำนวน) นาย • เรียนวิชา... • เดินทางจากกองร้อยถึง...</div>
                 <div id="studyClassBox">
                   <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center">
                     <input id="studyCount" type="number" inputmode="numeric" value="100" placeholder="ยอด" style="width:80px;min-height:42px;text-align:center;font-weight:700;border:2px solid var(--blue)">
@@ -2093,18 +2349,18 @@
               </div>
 
               <div id="studyQuickGrid">
-                <!-- 7.2 ทดสอบร่างกาย & 7.3 การร้องเพลง -->
+                <!-- ทดสอบร่างกาย & การร้องเพลง -->
                 <div id="studyPanePtSong" class="topic-group" hidden>
-                  <div class="topic-title">💪 7.2 การทดสอบร่างกาย</div>
+                  <div class="topic-title">การทดสอบร่างกาย</div>
                   <div class="tap-grid-3" style="margin-bottom:12px">
                     <button type="button" class="tap-btn center" data-study-quick="ทดสอบร่างกายครั้งที่ 1">
-                      <strong>💪 ครั้งที่ 1</strong>
+                      <strong>ครั้งที่ 1</strong>
                     </button>
                     <button type="button" class="tap-btn center" data-study-quick="ทดสอบร่างกายครั้งที่ 2">
-                      <strong>💪 ครั้งที่ 2</strong>
+                      <strong>ครั้งที่ 2</strong>
                     </button>
                     <button type="button" class="tap-btn center" data-study-quick="ทดสอบร่างกายครั้งที่ 3">
-                      <strong>💪 ครั้งที่ 3</strong>
+                      <strong>ครั้งที่ 3</strong>
                     </button>
                   </div>
                   <div style="display:flex;gap:6px;align-items:center;margin-bottom:14px">
@@ -2112,68 +2368,68 @@
                     <input id="studyTestRoundIn" type="number" inputmode="numeric" min="1" placeholder="เช่น 4" style="width:90px;min-height:38px;text-align:center;font-weight:700">
                   </div>
 
-                  <div class="topic-title">🎵 7.3 การร้องเพลง</div>
+                  <div class="topic-title">การร้องเพลง</div>
                   <div class="tap-grid">
-                    <button type="button" class="tap-btn" data-study-quick="ฝึกร้องเพลงทหารเรือ">
-                      <strong>🎵 ฝึกร้องเพลงทหารเรือ</strong>
+                    <button type="button" class="tap-btn" data-ico="music" data-study-quick="ฝึกร้องเพลงทหารเรือ">
+                      <strong>ฝึกร้องเพลงทหารเรือ</strong>
                     </button>
-                    <button type="button" class="tap-btn" data-study-quick="__UNIT_SONG__">
-                      <strong>🎵 ซ้อมร้องเพลง/กล่าวคำปฏิญาณ</strong>
+                    <button type="button" class="tap-btn" data-ico="music" data-study-quick="__UNIT_SONG__">
+                      <strong>ซ้อมร้องเพลง/กล่าวคำปฏิญาณ</strong>
                     </button>
                   </div>
                 </div>
 
-                <!-- 7.4 การเรียนและกิจกรรมอื่น ๆ -->
+                <!-- การเรียนและกิจกรรมอื่น ๆ -->
                 <div id="studyPaneOther" class="topic-group" hidden>
-                  <div class="topic-title">🪖 7.4 การฝึก อบรม ทดสอบ พลแตร พลธง</div>
+                  <div class="topic-title">การฝึก อบรม ทดสอบ พลแตร พลธง</div>
                   <div class="tap-grid">
-                    <button type="button" class="tap-btn" data-study-quick="การเรียนภาคเช้า">
-                      <strong>🌅 การเรียนภาคเช้า</strong>
+                    <button type="button" class="tap-btn" data-ico="sun" data-study-quick="การเรียนภาคเช้า">
+                      <strong>การเรียนภาคเช้า</strong>
                     </button>
-                    <button type="button" class="tap-btn" data-study-quick="การเรียนภาคบ่าย">
-                      <strong>☀️ การเรียนภาคบ่าย</strong>
+                    <button type="button" class="tap-btn" data-ico="sun" data-study-quick="การเรียนภาคบ่าย">
+                      <strong>การเรียนภาคบ่าย</strong>
                     </button>
-                    <button type="button" class="tap-btn" data-study-quick="เข้ารับการอบรมตามหลักสูตร">
-                      <strong>🏛️ การอบรม</strong>
+                    <button type="button" class="tap-btn" data-ico="book" data-study-quick="เข้ารับการอบรมตามหลักสูตร">
+                      <strong>การอบรม</strong>
                     </button>
-                    <button type="button" class="tap-btn" data-study-quick="ทำการทดสอบตามหลักสูตร">
-                      <strong>📝 การทดสอบ</strong>
+                    <button type="button" class="tap-btn" data-ico="clipboard" data-study-quick="ทำการทดสอบตามหลักสูตร">
+                      <strong>การทดสอบ</strong>
                     </button>
-                    <button type="button" class="tap-btn" data-study-quick="ฝึกบุคคลท่ามือเปล่า หน้ากองร้อย">
-                      <strong>✊ การฝึกตามหลักสูตร (มือเปล่า)</strong>
+                    <button type="button" class="tap-btn" data-ico="run" data-study-quick="ฝึกบุคคลท่ามือเปล่า หน้ากองร้อย">
+                      <strong>ฝึกบุคคลท่ามือเปล่า</strong>
                     </button>
-                    <button type="button" class="tap-btn" data-study-quick="ฝึกบุคคลท่าอาวุธหน้ากองร้อย">
-                      <strong>🔫 การฝึกตามหลักสูตร (ท่าอาวุธ)</strong>
+                    <button type="button" class="tap-btn" data-ico="shield" data-study-quick="ฝึกบุคคลท่าอาวุธหน้ากองร้อย">
+                      <strong>ฝึกบุคคลท่าอาวุธ</strong>
                     </button>
-                    <button type="button" class="tap-btn" data-study-quick="ฝึกหมู่แถวชิด หน้ากองร้อย">
-                      <strong>👥 ฝึกหมู่แถวชิด</strong>
+                    <button type="button" class="tap-btn" data-ico="users" data-study-quick="ฝึกหมู่แถวชิด หน้ากองร้อย">
+                      <strong>ฝึกหมู่แถวชิด</strong>
                     </button>
-                    <button type="button" class="tap-btn" data-study-quick="ทบทวนการซักซ้อมตรวจสอบทหารราบ">
-                      <strong>🔄 การฝึกทบทวน</strong>
+                    <button type="button" class="tap-btn" data-ico="swap" data-study-quick="ทบทวนการซักซ้อมตรวจสอบทหารราบ">
+                      <strong>การฝึกทบทวน</strong>
                     </button>
-                    <button type="button" class="tap-btn" data-study-quick="ฝึกพลแตร">
-                      <strong>🎺 พลแตร</strong>
+                    <button type="button" class="tap-btn" data-ico="music" data-study-quick="ฝึกพลแตร">
+                      <strong>ฝึกพลแตร</strong>
                     </button>
-                    <button type="button" class="tap-btn" data-study-quick="ฝึกพลธง">
-                      <strong>🚩 พลธง</strong>
+                    <button type="button" class="tap-btn" data-ico="flag" data-study-quick="ฝึกพลธง">
+                      <strong>ฝึกพลธง</strong>
                     </button>
                   </div>
 
                   <details class="cfg-acc" style="margin-top:10px">
-                    <summary style="font-size:13px;padding:10px 12px">🔒 แบ่งชุดฝึกภายใน (เฉพาะรายงานภายในที่ได้รับอนุญาต)</summary>
+                    <summary style="font-size:13px;padding:10px 12px">แบ่งชุดฝึกภายใน (เฉพาะรายงานภายในที่ได้รับอนุญาต)</summary>
                     <div class="cfg-acc-body" id="studyPaneField">
                       <div class="tap-grid">
-                        <button type="button" class="tap-btn" id="study3Set1Btn" data-study-quick="__3SET_1__">
-                          <strong>🔄 3 ชุดฝึก (รอบ 1)</strong>
+                        <button type="button" class="tap-btn" id="study3Set1Btn" data-ico="swap" data-study-quick="__3SET_1__">
+                          <strong>3 ชุดฝึก (รอบ 1)</strong>
                         </button>
-                        <button type="button" class="tap-btn" id="study3Set2Btn" data-study-quick="__3SET_2__">
-                          <strong>🔄 3 ชุดฝึก (สลับรอบ 2)</strong>
+                        <button type="button" class="tap-btn" id="study3Set2Btn" data-ico="swap" data-study-quick="__3SET_2__">
+                          <strong>3 ชุดฝึก (สลับรอบ 2)</strong>
                         </button>
                       </div>
                       <div class="tap-grid-3">
-                        <button type="button" class="tap-btn center" data-study-quick="__3SET_P1__"><strong>1️⃣ หมวด 1</strong></button>
-                        <button type="button" class="tap-btn center" data-study-quick="__3SET_P2__"><strong>2️⃣ หมวด 2</strong></button>
-                        <button type="button" class="tap-btn center" data-study-quick="__3SET_P3__"><strong>3️⃣ หมวด 3</strong></button>
+                        <button type="button" class="tap-btn center" data-study-quick="__3SET_P1__"><strong>หมวด 1</strong></button>
+                        <button type="button" class="tap-btn center" data-study-quick="__3SET_P2__"><strong>หมวด 2</strong></button>
+                        <button type="button" class="tap-btn center" data-study-quick="__3SET_P3__"><strong>หมวด 3</strong></button>
                       </div>
                     </div>
                   </details>
@@ -2181,34 +2437,34 @@
               </div>
             </div>
 
-            <!-- หมวด 8: 🔒 คลังอาวุธ (6 หมวดต้นฉบับ + แยกข้อมูลจำนวนอาวุธไว้เฉพาะรายงานภายใน) -->
+            <!-- หมวด คลังอาวุธ -->
             <div id="panel-gun" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> 🔒 คลังอาวุธ</span>
+                <span class="step-badge"><span class="step-num">2</span> คลังอาวุธ</span>
               </div>
 
               <div class="topic-group">
-                <div class="topic-title">🔓 หมวดรายงานมาตรฐาน (ตามต้นฉบับ)</div>
+                <div class="topic-title">หมวดรายงานมาตรฐาน</div>
                 <div class="tap-grid" id="gunStepGroup">
-                  <button type="button" class="tap-btn active" data-gun-mode="pre_open"><strong>🚪 ก่อนเปิดคลังอาวุธ</strong></button>
-                  <button type="button" class="tap-btn" data-gun-mode="open"><strong>🔓 เปิดคลังอาวุธ</strong></button>
-                  <button type="button" class="tap-btn" data-gun-mode="inspect_std"><strong>🔍 ตรวจสอบคลังอาวุธ</strong></button>
-                  <button type="button" class="tap-btn" data-gun-mode="withdraw_std"><strong>📦 เบิกอุปกรณ์</strong></button>
-                  <button type="button" class="tap-btn" data-gun-mode="return_std"><strong>↩️ คืนอุปกรณ์</strong></button>
-                  <button type="button" class="tap-btn" data-gun-mode="close_std"><strong>🔒 ปิดคลังอาวุธ</strong></button>
+                  <button type="button" class="tap-btn active" data-ico="shield" data-gun-mode="pre_open"><strong>ก่อนเปิดคลังอาวุธ</strong></button>
+                  <button type="button" class="tap-btn" data-ico="unlock" data-gun-mode="open"><strong>เปิดคลังอาวุธ</strong></button>
+                  <button type="button" class="tap-btn" data-ico="check" data-gun-mode="inspect_std"><strong>ตรวจสอบคลังอาวุธ</strong></button>
+                  <button type="button" class="tap-btn" data-ico="arrowOut" data-gun-mode="withdraw_std"><strong>เบิกอุปกรณ์</strong></button>
+                  <button type="button" class="tap-btn" data-ico="arrowBack" data-gun-mode="return_std"><strong>คืนอุปกรณ์</strong></button>
+                  <button type="button" class="tap-btn" data-ico="lock" data-gun-mode="close_std"><strong>ปิดคลังอาวุธ</strong></button>
                 </div>
               </div>
 
               <details class="cfg-acc">
-                <summary style="font-size:13px;padding:10px 12px">🔒 แม่แบบจำนวนอาวุธและขั้นตอนรักษาความปลอดภัย (เฉพาะช่องทางภายในที่ได้รับอนุญาต)</summary>
+                <summary style="font-size:13px;padding:10px 12px">แม่แบบจำนวนอาวุธและขั้นตอนรักษาความปลอดภัย (เฉพาะช่องทางภายในที่ได้รับอนุญาต)</summary>
                 <div class="cfg-acc-body">
                   <div class="tap-grid">
-                    <button type="button" class="tap-btn" data-gun-mode="check_188"><strong id="gunCheckBtnLabel">✅ เช็คปืน 188 กระบอก</strong></button>
-                    <button type="button" class="tap-btn" data-gun-mode="lock_inner"><strong>🔐 ปิดล็อกคลังชั้นใน</strong></button>
-                    <button type="button" class="tap-btn" data-gun-mode="bayonet"><strong>🗡️ เบิกดาบปลายปืน</strong></button>
-                    <button type="button" class="tap-btn" data-gun-mode="oil"><strong>🛢️ เบิกน้ำมันหล่อลื่น</strong></button>
-                    <button type="button" class="tap-btn center" data-gun-mode="withdraw"><strong>🟢 เบิกปืน (ระบุยอด)</strong></button>
-                    <button type="button" class="tap-btn center" data-gun-mode="return"><strong id="gunReturnBtnLabel">🔵 คืนปืน (ครบ 188)</strong></button>
+                    <button type="button" class="tap-btn" data-ico="check" data-gun-mode="check_188"><strong id="gunCheckBtnLabel">เช็คปืน 188 กระบอก</strong></button>
+                    <button type="button" class="tap-btn" data-ico="lock" data-gun-mode="lock_inner"><strong>ปิดล็อกคลังชั้นใน</strong></button>
+                    <button type="button" class="tap-btn" data-ico="shield" data-gun-mode="bayonet"><strong>เบิกดาบปลายปืน</strong></button>
+                    <button type="button" class="tap-btn" data-ico="droplet" data-gun-mode="oil"><strong>เบิกน้ำมันหล่อลื่น</strong></button>
+                    <button type="button" class="tap-btn" data-ico="arrowOut" data-gun-mode="withdraw"><strong>เบิกปืน (ระบุยอด)</strong></button>
+                    <button type="button" class="tap-btn" data-ico="arrowBack" data-gun-mode="return"><strong id="gunReturnBtnLabel">คืนปืน (ครบ 188)</strong></button>
                   </div>
 
                   <div class="grid-3">
@@ -2217,7 +2473,7 @@
                       <input id="gunTotal" type="number" inputmode="numeric" value="188" style="font-weight:700">
                     </div>
                     <div>
-                      <small style="color:var(--blue);font-weight:700">👉 จำนวนเบิก/คืน</small>
+                      <small style="color:var(--blue);font-weight:700">จำนวนเบิก/คืน</small>
                       <input id="gunUsed" type="number" inputmode="numeric" value="75" style="font-weight:700;border:2px solid var(--blue);background:var(--blue-soft)">
                     </div>
                     <div>
@@ -2236,38 +2492,38 @@
               </details>
             </div>
 
-            <!-- หมวด 9: 📦 พัสดุ (ครบทั้ง 9.1 – 9.8 ตามแม่แบบต้นฉบับ) -->
+            <!-- หมวด พัสดุ -->
             <div id="panel-parcel" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> 📦 พัสดุ</span>
+                <span class="step-badge"><span class="step-num">2</span> พัสดุ</span>
               </div>
 
               <div class="topic-group">
-                <div class="topic-title">เลือกรูปแบบรายงานพัสดุ (9.1 – 9.8)</div>
+                <div class="topic-title">เลือกรูปแบบรายงานพัสดุ</div>
                 <div class="tap-grid" style="margin-bottom:10px" id="parcelSubGroup">
-                  <button type="button" class="tap-btn active" data-parcel-mode="p9_1">
-                    <strong>📦 9.1 รับพัสดุ</strong>
+                  <button type="button" class="tap-btn active" data-ico="box" data-parcel-mode="p9_1">
+                    <strong>รับพัสดุ</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-parcel-mode="p9_2">
-                    <strong>🚚 9.2 พัสดุมาส่ง</strong>
+                  <button type="button" class="tap-btn" data-ico="truck" data-parcel-mode="p9_2">
+                    <strong>พัสดุมาส่ง</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-parcel-mode="p9_3">
-                    <strong>✅ 9.3 รับพัสดุครบ</strong>
+                  <button type="button" class="tap-btn" data-ico="check" data-parcel-mode="p9_3">
+                    <strong>รับพัสดุครบ</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-parcel-mode="p9_4">
-                    <strong>✅ 9.4 รับพัสดุเรียบร้อย</strong>
+                  <button type="button" class="tap-btn" data-ico="check" data-parcel-mode="p9_4">
+                    <strong>รับพัสดุเรียบร้อย</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-parcel-mode="p9_5">
-                    <strong>⚠️ 9.5 รับพัสดุไม่ครบ</strong>
+                  <button type="button" class="tap-btn" data-ico="alert" data-parcel-mode="p9_5">
+                    <strong>รับพัสดุไม่ครบ</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-parcel-mode="p9_6">
-                    <strong>📋 9.6 รายการพัสดุ</strong>
+                  <button type="button" class="tap-btn" data-ico="clipboard" data-parcel-mode="p9_6">
+                    <strong>รายการพัสดุ</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-parcel-mode="p9_7">
-                    <strong>⏳ 9.7 รับพัสดุคงค้าง</strong>
+                  <button type="button" class="tap-btn" data-ico="clock" data-parcel-mode="p9_7">
+                    <strong>รับพัสดุคงค้าง</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-parcel-mode="p9_8">
-                    <strong>📅 9.8 รับพัสดุย้อนหลัง</strong>
+                  <button type="button" class="tap-btn" data-ico="calendar" data-parcel-mode="p9_8">
+                    <strong>รับพัสดุย้อนหลัง</strong>
                   </button>
                 </div>
 
@@ -2281,9 +2537,9 @@
                 </div>
               </div>
 
-              <!-- เฉพาะ 9.5 รับพัสดุไม่ครบ -->
+              <!-- เฉพาะ รับพัสดุไม่ครบ -->
               <div id="parcelIncompleteBox" class="topic-group amber-bar" hidden>
-                <div class="topic-title">⚠️ 9.5 จำนวนที่รับจริง & เหตุผลที่ยังไม่ได้รับ</div>
+                <div class="topic-title">จำนวนที่รับจริง และเหตุผลที่ยังไม่ได้รับ</div>
                 <div class="row" style="margin-bottom:8px">
                   <span style="font-weight:700;font-size:13.5px">จำนวนที่รับแล้ว (ชิ้น):</span>
                   <input id="parcelReceivedCount" type="number" inputmode="numeric" value="18" style="width:86px;text-align:center;font-weight:700;border:2px solid var(--blue)">
@@ -2297,9 +2553,9 @@
                 <textarea id="parcelMissingLines" rows="2" placeholder="เช่น 105 - ไปพบแพทย์"></textarea>
               </div>
 
-              <!-- เฉพาะ 9.8 รับพัสดุย้อนหลัง -->
+              <!-- เฉพาะ รับพัสดุย้อนหลัง -->
               <div id="parcelLateBox" class="topic-group amber-bar" hidden>
-                <div class="topic-title">📅 9.8 รายละเอียดรับพัสดุย้อนหลัง</div>
+                <div class="topic-title">รายละเอียดรับพัสดุย้อนหลัง</div>
                 <div class="grid-2" style="margin-bottom:8px">
                   <div>
                     <small style="font-weight:700">นักเรียนหมายเลข:</small>
@@ -2314,9 +2570,9 @@
                 <textarea id="parcelLateItems" rows="2" placeholder="เช่น ขนมและของใช้ส่วนตัว"></textarea>
               </div>
 
-              <!-- รายการพัสดุรายคน (ใช้ใน 9.3, 9.4, 9.5, 9.6, 9.7) -->
+              <!-- รายการพัสดุรายคน -->
               <div id="parcelDetailBox" class="topic-group green-bar" hidden>
-                <div class="topic-title">📝 เพิ่มรายการสิ่งของรายหมายเลข</div>
+                <div class="topic-title">เพิ่มรายการสิ่งของรายหมายเลข</div>
                 <div style="display:flex;gap:6px;margin-bottom:8px">
                   <input id="parcelNumIn" type="tel" inputmode="numeric" maxlength="3" placeholder="เลข 3 หลัก" style="width:105px;font-weight:700;border:2px solid var(--blue)">
                   <input id="parcelItemIn" placeholder="พิมพ์หรือจิ้มสิ่งของด้านล่าง" style="flex:1">
@@ -2324,7 +2580,7 @@
                 </div>
 
                 <button type="button" id="toggleParcelChipsBtn" class="collapse-toggle-btn" style="margin-bottom:8px">
-                  <span>🏷️ จิ้มเลือกสิ่งของด่วน (25 รายการ)</span>
+                  <span>จิ้มเลือกสิ่งของด่วน (25 รายการ)</span>
                   <span id="parcelChipsArrow">▾</span>
                 </button>
 
@@ -2367,34 +2623,34 @@
               </div>
             </div>
 
-            <!-- หมวด 10: 🏥 การแพทย์ (10.1 – 10.4 + จำกัดสิทธิ์ข้อมูลส่วนบุคคลและอาการ) -->
+            <!-- หมวด การแพทย์ -->
             <div id="panel-med" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> 🏥 การแพทย์</span>
+                <span class="step-badge"><span class="step-num">2</span> การแพทย์</span>
               </div>
               <div class="topic-group red-bar">
-                <div class="topic-title">เลือกรูปแบบข้อความตามต้นฉบับ (10.1 – 10.4)</div>
+                <div class="topic-title">เลือกรูปแบบข้อความรายงานแพทย์</div>
                 <div class="tap-grid" data-select-target="medType">
-                  <button type="button" class="tap-btn active" data-opt-val="เดินทางไปหมวดแพทย์">
-                    <strong>🏥 เดินทางไปหมวดแพทย์</strong>
+                  <button type="button" class="tap-btn active" data-ico="med" data-opt-val="เดินทางไปหมวดแพทย์">
+                    <strong>เดินทางไปหมวดแพทย์</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="เดินทางไป มว.แพทย์">
-                    <strong>🏥 เดินทางไป มว.แพทย์</strong>
+                  <button type="button" class="tap-btn" data-ico="med" data-opt-val="เดินทางไป มว.แพทย์">
+                    <strong>เดินทางไป มว.แพทย์</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="ไปตรวจอาการที่ มว.แพทย์">
-                    <strong>🩺 ไปตรวจอาการที่ มว.แพทย์</strong>
+                  <button type="button" class="tap-btn" data-ico="med" data-opt-val="ไปตรวจอาการที่ มว.แพทย์">
+                    <strong>ไปตรวจอาการที่ มว.แพทย์</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="กลับจาก มว.แพทย์">
-                    <strong>↩️ กลับจาก มว.แพทย์</strong>
+                  <button type="button" class="tap-btn" data-ico="arrowBack" data-opt-val="กลับจาก มว.แพทย์">
+                    <strong>กลับจาก มว.แพทย์</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="เดินทางกลับจาก มว.แพทย์">
-                    <strong>↩️ เดินทางกลับจาก มว.แพทย์</strong>
+                  <button type="button" class="tap-btn" data-ico="arrowBack" data-opt-val="เดินทางกลับจาก มว.แพทย์">
+                    <strong>เดินทางกลับจาก มว.แพทย์</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="นักเรียนที่ได้รับยาจาก มว.แพทย์">
-                    <strong>💊 นร.ที่ได้รับยาจาก มว.แพทย์</strong>
+                  <button type="button" class="tap-btn" data-ico="check" data-opt-val="นักเรียนที่ได้รับยาจาก มว.แพทย์">
+                    <strong>นร.ที่ได้รับยาจาก มว.แพทย์</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="กลับมาจากกักตัวที่โรงพยาบาล" style="grid-column:1 / -1">
-                    <strong>🚑 กลับมาจากกักตัวที่โรงพยาบาล</strong>
+                  <button type="button" class="tap-btn" data-ico="arrowBack" data-opt-val="กลับมาจากกักตัวที่โรงพยาบาล" style="grid-column:1 / -1">
+                    <strong>กลับมาจากกักตัวที่โรงพยาบาล</strong>
                   </button>
                 </div>
                 <select id="medType" hidden>
@@ -2409,25 +2665,25 @@
               </div>
               <div class="num-slot"></div>
               <div class="topic-group" style="margin-top:10px">
-                <div class="topic-title">📝 หมายเหตุทั่วไป (ไม่ระบุหมายเลข อาการ หรือยาที่ได้รับในข้อความแชร์)</div>
+                <div class="topic-title">หมายเหตุทั่วไป (ไม่ระบุหมายเลข อาการ หรือยาในข้อความแชร์)</div>
                 <textarea id="medNote" rows="2" maxlength="2000" placeholder="เว้นว่างเพื่อใช้สำนวนต้นฉบับ (ข้อมูลหมายเลข อาการ และยา จำกัดเฉพาะรายงานภายใน)"></textarea>
                 <small style="color:var(--muted);display:block;margin-top:4px">* หมายเลขบุคคลบันทึกเฉพาะในฐานข้อมูลภายใน ไม่แสดงในข้อความแชร์กลุ่ม</small>
               </div>
             </div>
 
-            <!-- หมวด 11: 📅 การลา (11.1 – 11.2 + จำกัดข้อมูลรายบุคคลและกำหนดกลับไว้ภายใน) -->
+            <!-- หมวด การลา -->
             <div id="panel-leave" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> 📅 การลา</span>
+                <span class="step-badge"><span class="step-num">2</span> การลา</span>
               </div>
               <div class="topic-group amber-bar">
-                <div class="topic-title">1. เลือกสถานะการลา (11.1 – 11.2)</div>
+                <div class="topic-title">เลือกสถานะการลา</div>
                 <div class="tap-grid" data-select-target="leaveType" style="margin-bottom:10px">
-                  <button type="button" class="tap-btn center active" data-opt-val="เริ่มลา">
-                    <strong>📅 11.1 แจ้งการลา</strong>
+                  <button type="button" class="tap-btn active" data-ico="calendar" data-opt-val="เริ่มลา">
+                    <strong>แจ้งการลา</strong>
                   </button>
-                  <button type="button" class="tap-btn center" data-opt-val="กลับจากลา">
-                    <strong>↩️ 11.2 กลับจากลา</strong>
+                  <button type="button" class="tap-btn" data-ico="arrowBack" data-opt-val="กลับจากลา">
+                    <strong>กลับจากลา</strong>
                   </button>
                 </div>
                 <select id="leaveType" hidden>
@@ -2435,22 +2691,22 @@
                   <option>กลับจากลา</option>
                 </select>
 
-                <div class="topic-title">2. เลือกประเภท / เหตุผลการลา</div>
+                <div class="topic-title">เลือกประเภท / เหตุผลการลา</div>
                 <div class="tap-grid" id="leaveReasonGroup" style="margin-bottom:8px">
-                  <button type="button" class="tap-btn active" data-leave-go="ลาไปรับปริญญา" data-leave-back="รับปริญญา">
-                    <strong>🎓 รับปริญญา</strong>
+                  <button type="button" class="tap-btn active" data-ico="book" data-leave-go="ลาไปรับปริญญา" data-leave-back="รับปริญญา">
+                    <strong>รับปริญญา</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-leave-go="ลาไปตัดชุดครุย" data-leave-back="ตัดชุดครุย">
-                    <strong>👔 ตัดชุดครุย</strong>
+                  <button type="button" class="tap-btn" data-ico="sparkles" data-leave-go="ลาไปตัดชุดครุย" data-leave-back="ตัดชุดครุย">
+                    <strong>ตัดชุดครุย</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-leave-go="ลาสอบปลายภาค" data-leave-back="สอบปลายภาค">
-                    <strong>📝 สอบปลายภาค</strong>
+                  <button type="button" class="tap-btn" data-ico="clipboard" data-leave-go="ลาสอบปลายภาค" data-leave-back="สอบปลายภาค">
+                    <strong>สอบปลายภาค</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-leave-go="ลาเยี่ยมครอบครัว" data-leave-back="เยี่ยมครอบครัว">
-                    <strong>🏠 เยี่ยมครอบครัว</strong>
+                  <button type="button" class="tap-btn" data-ico="heart" data-leave-go="ลาเยี่ยมครอบครัว" data-leave-back="เยี่ยมครอบครัว">
+                    <strong>เยี่ยมครอบครัว</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-leave-go="ลากิจส่วนตัว" data-leave-back="ลากิจส่วนตัว" style="grid-column:1 / -1">
-                    <strong>📋 ลากิจส่วนตัว</strong>
+                  <button type="button" class="tap-btn" data-ico="calendar" data-leave-go="ลากิจส่วนตัว" data-leave-back="ลากิจส่วนตัว" style="grid-column:1 / -1">
+                    <strong>ลากิจส่วนตัว</strong>
                   </button>
                 </div>
                 <input id="leaveNote" maxlength="2000" placeholder="หรือพิมพ์เหตุผลการลาอื่น ๆ (เช่น ทำธุระราชการ)...">
@@ -2458,37 +2714,37 @@
 
               <div class="num-slot"></div>
               <div id="leaveDueWrap" style="margin-top:8px;padding:10px;background:var(--bg);border-radius:10px;border:1px solid var(--line)">
-                <label style="font-size:13px;font-weight:700;display:block;margin-bottom:4px">🔒 กำหนดกลับ (บันทึกเฉพาะรายงานภายในตามสิทธิ์ ไม่แสดงในข้อความแชร์)</label>
+                <label style="font-size:13px;font-weight:700;display:block;margin-bottom:4px">กำหนดกลับ (บันทึกเฉพาะรายงานภายในตามสิทธิ์ ไม่แสดงในข้อความแชร์)</label>
                 <input id="leaveDue" type="datetime-local">
               </div>
             </div>
 
-            <!-- หมวด 12: 🧹 ความสะอาดและพัฒนาพื้นที่ (12.1 – 12.6 ตามแม่แบบต้นฉบับ) -->
+            <!-- หมวด ความสะอาดและพัฒนาพื้นที่ -->
             <div id="panel-inspect" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> 🧹 ความสะอาดและพัฒนาพื้นที่</span>
+                <span class="step-badge"><span class="step-num">2</span> ความสะอาดและพัฒนาพื้นที่</span>
               </div>
 
               <div class="topic-group">
-                <div class="topic-title">🧹 เลือกรูปแบบรายงานความสะอาด (12.1 – 12.6)</div>
+                <div class="topic-title">เลือกรูปแบบรายงานความสะอาด</div>
                 <div class="tap-grid">
-                  <button type="button" class="tap-btn active" data-instant="ทำความสะอาดเขตพื้นที่รับผิดชอบ">
-                    <strong>🧹 12.1 เขตพื้นที่รับผิดชอบ</strong>
+                  <button type="button" class="tap-btn active" data-ico="sparkles" data-instant="ทำความสะอาดเขตพื้นที่รับผิดชอบ">
+                    <strong>เขตพื้นที่รับผิดชอบ</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-instant="ทำความสะอาดเขตรับผิดชอบบริเวณรอบกองร้อย">
-                    <strong>🧹 12.2 เขตรับผิดชอบรอบกองร้อย</strong>
+                  <button type="button" class="tap-btn" data-ico="sparkles" data-instant="ทำความสะอาดเขตรับผิดชอบบริเวณรอบกองร้อย">
+                    <strong>เขตรับผิดชอบรอบกองร้อย</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-instant="เวรโต๊ะทำความสะอาหน้ากองร้อยเรียบร้อย">
-                    <strong>🧽 12.3 เวรโต๊ะทำความสะอาดหน้า ร้อย.</strong>
+                  <button type="button" class="tap-btn" data-ico="check" data-instant="เวรโต๊ะทำความสะอาหน้ากองร้อยเรียบร้อย">
+                    <strong>เวรโต๊ะทำความสะอาดหน้า ร้อย.</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-instant="นักเรียนเก็บขยะและทำความสะอาดบริเวณ รอบๆ กองร้อย">
-                    <strong>🗑️ 12.4 เก็บขยะรอบๆ กองร้อย</strong>
+                  <button type="button" class="tap-btn" data-ico="sparkles" data-instant="นักเรียนเก็บขยะและทำความสะอาดบริเวณ รอบๆ กองร้อย">
+                    <strong>เก็บขยะรอบๆ กองร้อย</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-instant="รายงานทำความสะอาดพื้นที่บริเวณรอบกองร้อย">
-                    <strong>📋 12.5 รายงานทำความสะอาดรอบ ร้อย.</strong>
+                  <button type="button" class="tap-btn" data-ico="clipboard" data-instant="รายงานทำความสะอาดพื้นที่บริเวณรอบกองร้อย">
+                    <strong>รายงานทำความสะอาดรอบ ร้อย.</strong>
                   </button>
-                  <button type="button" class="tap-btn" id="inspectHourBtn" data-instant="__INSPECT_HOURLY__">
-                    <strong>⏱️ 12.6 ทำความสะอาดตามชั่วโมง</strong>
+                  <button type="button" class="tap-btn" id="inspectHourBtn" data-ico="clock" data-instant="__INSPECT_HOURLY__">
+                    <strong>ทำความสะอาดตามชั่วโมง</strong>
                   </button>
                 </div>
 
@@ -2504,37 +2760,37 @@
               </div>
             </div>
 
-            <!-- หมวด 13: ❤️ สวัสดิการและกิจกรรม (13.1 – 13.8 ตามแม่แบบต้นฉบับ) -->
+            <!-- หมวด สวัสดิการและกิจกรรม -->
             <div id="panel-welfare" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> ❤️ สวัสดิการและกิจกรรม</span>
+                <span class="step-badge"><span class="step-num">2</span> สวัสดิการและกิจกรรม</span>
               </div>
               <div class="topic-group green-bar">
-                <div class="topic-title">กดเลือกกิจกรรมสวัสดิการ (13.1 – 13.8)</div>
+                <div class="topic-title">กดเลือกกิจกรรมสวัสดิการ</div>
                 <div class="tap-grid" data-select-target="welfareType">
-                  <button type="button" class="tap-btn active" data-opt-val="นักเรียนตัดผมหลังสนามตะกร้อ">
-                    <strong>💈 13.1 ตัดผมหลังสนามตะกร้อ</strong>
+                  <button type="button" class="tap-btn active" data-ico="sparkles" data-opt-val="นักเรียนตัดผมหลังสนามตะกร้อ">
+                    <strong>ตัดผมหลังสนามตะกร้อ</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="นักเรียนเข้าแถวสนามตระก้อ แจ้งรายละเอียดเรื่องการส่งซักผ้า">
-                    <strong>🧺 13.2 แจ้งเรื่องส่งซักผ้า</strong>
+                  <button type="button" class="tap-btn" data-ico="megaphone" data-opt-val="นักเรียนเข้าแถวสนามตระก้อ แจ้งรายละเอียดเรื่องการส่งซักผ้า">
+                    <strong>แจ้งเรื่องส่งซักผ้า</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="กิจกรรมจิตอาสาเขตพื้นที่ได้รับผิดชอบ">
-                    <strong>🤝 13.3 กิจกรรมจิตอาสา</strong>
+                  <button type="button" class="tap-btn" data-ico="heart" data-opt-val="กิจกรรมจิตอาสาเขตพื้นที่ได้รับผิดชอบ">
+                    <strong>กิจกรรมจิตอาสา</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="__WELFARE_VOL_HR__">
-                    <strong>⏱️ 13.4 จิตอาสาตามชั่วโมง</strong>
+                  <button type="button" class="tap-btn" data-ico="clock" data-opt-val="__WELFARE_VOL_HR__">
+                    <strong>จิตอาสาตามชั่วโมง</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="ออกกำลังกายเล่นกีฬาพักผ่อนตามอัธยาศัย">
-                    <strong>⚽ 13.5 ออกกำลังกาย/เล่นกีฬา</strong>
+                  <button type="button" class="tap-btn" data-ico="run" data-opt-val="ออกกำลังกายเล่นกีฬาพักผ่อนตามอัธยาศัย">
+                    <strong>ออกกำลังกาย / เล่นกีฬา</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="ทำอาหารเลี้ยงกองร้อยบริเวณสนามตะกร้อ">
-                    <strong>🍲 13.6 ทำอาหารเลี้ยงกองร้อย</strong>
+                  <button type="button" class="tap-btn" data-ico="utensils" data-opt-val="ทำอาหารเลี้ยงกองร้อยบริเวณสนามตะกร้อ">
+                    <strong>ทำอาหารเลี้ยงกองร้อย</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="กิจกรรมญาติเยี่ยม" data-notime="1">
-                    <strong>👨‍👩‍👦 13.7 กิจกรรมญาติเยี่ยม</strong>
+                  <button type="button" class="tap-btn" data-ico="users" data-opt-val="กิจกรรมญาติเยี่ยม" data-notime="1">
+                    <strong>กิจกรรมญาติเยี่ยม</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="ร้านค้าสวัสดิการศูนย์ฝึกทหารใหม่" data-notime="1">
-                    <strong>🛒 13.8 ร้านค้าสวัสดิการ</strong>
+                  <button type="button" class="tap-btn" data-ico="box" data-opt-val="ร้านค้าสวัสดิการศูนย์ฝึกทหารใหม่" data-notime="1">
+                    <strong>ร้านค้าสวัสดิการ</strong>
                   </button>
                 </div>
                 <select id="welfareType" hidden>
@@ -2559,42 +2815,42 @@
                 </div>
               </div>
               <div class="topic-group">
-                <div class="topic-title">📝 รายละเอียดเพิ่มเติม (ถ้ามี)</div>
+                <div class="topic-title">รายละเอียดเพิ่มเติม (ถ้ามี)</div>
                 <textarea id="welfareNote" rows="2" maxlength="2000" placeholder="เว้นว่างได้หากต้องการส่งตามแม่แบบต้นฉบับ..."></textarea>
               </div>
             </div>
 
-            <!-- หมวด 14: 📋 ธุรการและประกาศ (14.1 – 14.8 ตามแม่แบบต้นฉบับ) -->
+            <!-- หมวด ธุรการและประกาศ -->
             <div id="panel-office" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> 📋 ธุรการและประกาศ</span>
+                <span class="step-badge"><span class="step-num">2</span> ธุรการและประกาศ</span>
               </div>
               <div class="topic-group">
-                <div class="topic-title">กดเลือกรูปแบบประกาศ / ธุรการ (14.1 – 14.8)</div>
+                <div class="topic-title">กดเลือกรูปแบบประกาศ / ธุรการ</div>
                 <div class="tap-grid" data-select-target="officeType">
-                  <button type="button" class="tap-btn active" data-opt-val="o14_1" data-notime="1">
-                    <strong>📅 14.1 ตารางปฏิบัติ</strong>
+                  <button type="button" class="tap-btn active" data-ico="calendar" data-opt-val="o14_1" data-notime="1">
+                    <strong>ตารางปฏิบัติ</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="o14_2" data-notime="1">
-                    <strong>📚 14.2 ตารางเรียน</strong>
+                  <button type="button" class="tap-btn" data-ico="book" data-opt-val="o14_2" data-notime="1">
+                    <strong>ตารางเรียน</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="o14_3" data-notime="1">
-                    <strong>➕ 14.3 เพิ่มเติมตารางปฏิบัติ</strong>
+                  <button type="button" class="tap-btn" data-ico="clipboard" data-opt-val="o14_3" data-notime="1">
+                    <strong>เพิ่มเติมตารางปฏิบัติ</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="o14_4" data-notime="1">
-                    <strong>🏫 14.4 ประกาศแผนกศึกษา</strong>
+                  <button type="button" class="tap-btn" data-ico="megaphone" data-opt-val="o14_4" data-notime="1">
+                    <strong>ประกาศแผนกศึกษา</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="o14_5" data-notime="1">
-                    <strong>🫡 14.5 แจ้งผู้บังคับบัญชา</strong>
+                  <button type="button" class="tap-btn" data-ico="users" data-opt-val="o14_5" data-notime="1">
+                    <strong>แจ้งผู้บังคับบัญชา</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="o14_6" data-notime="1">
-                    <strong>📣 14.6 แจ้งประชาสัมพันธ์</strong>
+                  <button type="button" class="tap-btn" data-ico="megaphone" data-opt-val="o14_6" data-notime="1">
+                    <strong>แจ้งประชาสัมพันธ์</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="o14_7" data-notime="1">
-                    <strong>❌ 14.7 แจ้งยกเลิกกิจกรรม</strong>
+                  <button type="button" class="tap-btn" data-ico="xCircle" data-opt-val="o14_7" data-notime="1">
+                    <strong>แจ้งยกเลิกกิจกรรม</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="o14_8" data-notime="1">
-                    <strong>✅ 14.8 รับทราบครับ</strong>
+                  <button type="button" class="tap-btn" data-ico="check" data-opt-val="o14_8" data-notime="1">
+                    <strong>รับทราบครับ</strong>
                   </button>
                 </div>
                 <select id="officeType" hidden>
@@ -2610,7 +2866,7 @@
               </div>
 
               <div id="officeDateBox" class="topic-group" style="margin-top:8px">
-                <div class="topic-title">📅 ระบุวันที่ในตาราง</div>
+                <div class="topic-title">ระบุวันที่ในตาราง</div>
                 <div style="display:flex;gap:6px;align-items:center">
                   <input id="officeDateInput" placeholder="เช่น 30 พ.ย. 69" style="flex:1;min-height:40px;font-weight:700">
                   <button type="button" class="chip active" id="officeDateTodayBtn">วันนี้</button>
@@ -2619,7 +2875,7 @@
               </div>
 
               <div id="officeDetailBox" class="topic-group amber-bar" style="margin-top:8px" hidden>
-                <div class="topic-title" id="officeDetailLabel">📝 รายละเอียดประกาศ</div>
+                <div class="topic-title" id="officeDetailLabel">รายละเอียดประกาศ</div>
                 <div class="chip-bar" id="officeCancelChips" style="margin-bottom:6px" hidden>
                   <button type="button" class="chip" data-office-act="แถววิ่งออกกำลังกาย">แถววิ่งออกกำลังกาย</button>
                   <button type="button" class="chip" data-office-act="การฝึกภาคบ่าย">การฝึกภาคบ่าย</button>
@@ -2629,22 +2885,22 @@
               </div>
             </div>
 
-            <!-- หมวด 15: ⚠️ เหตุการณ์ผิดปกติ (15.1 – 15.3 + จำกัดข้อมูลส่วนบุคคล) -->
+            <!-- หมวด เหตุการณ์ผิดปกติ -->
             <div id="panel-incident" class="card" hidden>
               <div class="cat-header">
-                <span class="step-badge"><span class="step-num">2</span> ⚠️ เหตุการณ์ผิดปกติ</span>
+                <span class="step-badge"><span class="step-num">2</span> เหตุการณ์ผิดปกติ</span>
               </div>
               <div class="topic-group red-bar">
-                <div class="topic-title">เลือกรูปแบบรายงานเหตุการณ์ (15.1 – 15.3)</div>
+                <div class="topic-title">เลือกรูปแบบรายงานเหตุการณ์</div>
                 <div class="tap-grid" data-select-target="incidentType">
-                  <button type="button" class="tap-btn active" data-opt-val="มีการกลั่นแกล้งเล่นแป้งใส่กัน">
-                    <strong>⚠️ 15.1 มีการกลั่นแกล้งเล่นแป้งใส่กัน</strong>
+                  <button type="button" class="tap-btn active" data-ico="alert" data-opt-val="มีการกลั่นแกล้งเล่นแป้งใส่กัน">
+                    <strong>มีการกลั่นแกล้งเล่นแป้งใส่กัน</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="เรียกมาคุยถึงปัญหา">
-                    <strong>🗣️ 15.2 เรียกมาคุยถึงปัญหา</strong>
+                  <button type="button" class="tap-btn" data-ico="users" data-opt-val="เรียกมาคุยถึงปัญหา">
+                    <strong>เรียกมาคุยถึงปัญหา</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-opt-val="__INCIDENT_OTHER__" style="grid-column:1 / -1">
-                    <strong>📝 15.3 เหตุการณ์อื่น ๆ (ระบุรายละเอียด)</strong>
+                  <button type="button" class="tap-btn" data-ico="clipboard" data-opt-val="__INCIDENT_OTHER__" style="grid-column:1 / -1">
+                    <strong>เหตุการณ์อื่น ๆ (ระบุรายละเอียด)</strong>
                   </button>
                 </div>
                 <select id="incidentType" hidden>
@@ -2654,7 +2910,7 @@
                 </select>
               </div>
               <div class="topic-group">
-                <div class="topic-title">📝 รายละเอียดเหตุการณ์ (ห้ามระบุชื่อหรือหมายเลขผู้เกี่ยวข้องในข้อความแชร์)</div>
+                <div class="topic-title">รายละเอียดเหตุการณ์ (ห้ามระบุชื่อหรือหมายเลขผู้เกี่ยวข้องในข้อความแชร์)</div>
                 <textarea id="incidentNote" rows="2" maxlength="2000" placeholder="ระบุรายละเอียดเหตุการณ์โดยไม่เปิดเผยข้อมูลส่วนบุคคล..."></textarea>
                 <small style="color:var(--muted);display:block;margin-top:4px">* จำกัดการเข้าถึงข้อมูลผู้เกี่ยวข้องและรายละเอียดส่วนบุคคลตามระเบียบ</small>
               </div>
@@ -2664,10 +2920,10 @@
             <div id="sharedNumbersBox" class="fast-num-box" hidden>
               <div class="row" style="margin-bottom:5px;flex-wrap:nowrap">
                 <span style="font-weight:700;font-size:13.5px;color:var(--navy);white-space:nowrap">
-                  🔢 หมายเลข (<strong id="count" style="color:var(--green-dark)">0</strong> นาย)
+                  หมายเลข (<strong id="count" style="color:var(--green-dark)">0</strong> นาย)
                 </span>
                 <div style="display:flex;gap:5px">
-                  <button type="button" id="toggleNumpadBtn" class="btn-sm">⌨️ แป้นกด</button>
+                  <button type="button" id="toggleNumpadBtn" class="btn-sm">แป้นกด</button>
                   <button type="button" id="clearNumbers" class="btn-sm" hidden>ล้าง</button>
                 </div>
               </div>
@@ -2697,7 +2953,7 @@
               <textarea id="numbers" hidden></textarea>
             </div>
 
-            <!-- หมวดเพิ่มเติมที่ Admin สร้างใหม่ (กดปุ่มแทน Dropdown 100%) -->
+            <!-- หมวดเพิ่มเติมที่ Admin สร้างใหม่ -->
             <div id="panel-custom" class="card" hidden>
               <div class="cat-header">
                 <span class="step-badge"><span class="step-num">2</span> หมวดหมู่เพิ่มเติม</span>
@@ -2705,7 +2961,7 @@
               <div class="topic-group">
                 <div class="topic-title">กดเลือกรูปแบบรายงาน</div>
                 <div class="tap-grid" data-select-target="customType">
-                  <button type="button" class="tap-btn active" data-opt-val="รายงานทั่วไป"><strong>📝 รายงานทั่วไป</strong></button>
+                  <button type="button" class="tap-btn active" data-ico="clipboard" data-opt-val="รายงานทั่วไป"><strong>รายงานทั่วไป</strong></button>
                 </div>
                 <select id="customType" hidden><option>รายงานทั่วไป</option></select>
                 <label style="display:block;margin-top:10px;font-weight:700;font-size:13.5px">รายละเอียดเพิ่มเติม (ถ้ามี)</label>
@@ -2714,72 +2970,94 @@
             </div>
 
             <div id="extraTemplates" class="topic-group amber-bar" style="margin-top:12px" hidden>
-              <div class="topic-title">⚡ ปุ่มลัดแม่แบบเพิ่มเติม (ตั้งค่าโดย Admin)</div>
+              <div class="topic-title">ปุ่มลัดแม่แบบเพิ่มเติม (ตั้งค่าโดย Admin)</div>
               <div id="extraTemplateButtons" class="cmd-list"></div>
             </div>
           </div>
 
           <!-- =================================================
-               DESIGN #3: LINE CHAT WINDOW (Recent Sent Feed + Outgoing Green Chat Bubble)
+               HIGH-CONTRAST BOLD SEND CARD (Navy Header + Bold Preview + Original Send Buttons)
                ================================================= -->
           <div class="live-dock" id="step3Dock">
-            <!-- Recent sent reports today (Chat Feed) -->
-            <div id="chatHistoryFeed" class="chat-history-feed"></div>
-
-            <!-- Outgoing Chat Bubble -->
-            <div class="chat-draft-wrap">
-              <div class="chat-draft-label">
-                <span>💬 ข้อความที่จะส่งตอนนี้:</span>
-                <span id="chatBubbleCatBadge" style="opacity:0.9">🪖 กิจวัตร</span>
-              </div>
-              <div id="preview" class="preview-screen" aria-live="polite"></div>
-              <textarea id="manualMessage" class="preview-edit" hidden></textarea>
-            </div>
-
-            <!-- Compact Composer Toolbar (Time + Photo + Edit) -->
+            <!-- Deep Navy Header Bar: Time + Edit + Copy + Clear -->
             <div class="dock-top">
-              <div class="clock-pill">
-                <input id="eventTime" type="time" required>
-                <button type="button" id="nowBtn" class="btn-sm" style="background:#2ee59d;color:#082032;border:0;min-height:25px;padding:2px 8px;font-weight:700;font-size:12px">ตอนนี้</button>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap">
+                <div class="clock-pill">
+                  <input id="eventTime" type="time" required>
+                  <button type="button" id="nowBtn" class="btn-sm" style="background:#2ee59d;color:#082032;border:0;min-height:24px;padding:2px 8px;font-weight:700;font-size:11.5px">ตอนนี้</button>
+                </div>
+                <label style="font-size:12px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;color:#e2e8f0;white-space:nowrap;font-weight:600">
+                  <input type="checkbox" id="showTimeLine" checked style="width:15px;height:15px;min-height:auto">
+                  <span>เวลา</span>
+                </label>
               </div>
 
               <div class="dock-right-tools">
-                <label style="font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer;color:#f0f9ff;white-space:nowrap">
-                  <input type="checkbox" id="showTimeLine" checked style="width:16px;height:16px;min-height:auto">
-                  <span>เวลา</span>
-                </label>
-                <button type="button" id="cameraTopBtn" class="upload-main">📷 <span id="photoBadgeText">0/30</span></button>
-                <button type="button" id="toggleEditBtn" class="btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;border:0;min-height:30px;padding:3px 9px;font-size:12.5px;white-space:nowrap">
-                  ✏️ แก้
+                <button type="button" id="toggleEditBtn" class="dock-util-btn" title="แก้ไขข้อความ">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                  <span id="toggleEditLabel">แก้</span>
+                </button>
+                <button type="button" id="fastCopyBtn" class="dock-util-btn" title="คัดลอกข้อความ">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  <span>คัดลอก</span>
+                </button>
+                <button type="button" id="clearComposeBtn" class="dock-util-btn" title="ล้างข้อความและรูป" style="padding:4px 8px">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
                 </button>
               </div>
             </div>
 
-            <p class="upload-help" id="photoProgress" aria-live="polite">เลือกได้หลายรูปพร้อมกัน • สูงสุด 30 รูปต่อรายงาน</p>
-            <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
-
-            <div class="dock-btn-row">
-              <button type="button" id="fastSendLineBtn" class="btn-line-big">
-                ① 💬 ส่งข้อความ
-              </button>
-              <button type="button" id="sendPhotosBtn" class="btn-copy-big" disabled>
-                ② 📷 ส่งรูป
-              </button>
-            </div>
-            <button type="button" id="sendBothBtn" class="btn-line-big" style="width:100%;margin-top:7px;background:#0f766e;box-shadow:none" disabled>
-              ⚡ ส่งข้อความ แล้วตามด้วยรูป
-            </button>
-            <p id="sendModeHint" class="upload-help" style="margin:5px 0 0"></p>
-            <button type="button" id="fastCopyBtn" class="btn-sm" style="margin-top:4px;min-height:30px">📋 คัดลอกข้อความ</button>
-            <button type="button" id="clearComposeBtn" class="btn-sm" style="margin:4px 0 0 6px;min-height:30px">🗑️ ล้างข้อความและรูป</button>
-
-            <section id="photoContainer" hidden>
-              <div class="row" style="margin-bottom:4px">
-                <strong id="photoTitle" style="font-size:12.5px">รูปภาพแนบ</strong>
-                <button type="button" id="removePhoto" class="btn-sm" style="min-height:28px;padding:2px 8px;font-size:12px">ลบทั้งหมด</button>
+            <!-- Send Card Body -->
+            <div class="dock-body">
+              <!-- Bold High-Contrast Preview Box -->
+              <div class="chat-draft-wrap">
+                <div class="chat-draft-label">
+                  <span>ข้อความพร้อมส่งเข้า LINE</span>
+                  <span id="chatBubbleCatBadge" style="color:var(--green-dark);font-weight:700">กิจวัตร</span>
+                </div>
+                <div id="preview" class="preview-screen" aria-live="polite"></div>
+                <textarea id="manualMessage" class="preview-edit" hidden></textarea>
               </div>
-              <div id="photoGrid"></div>
-            </section>
+
+              <!-- Prominent Full-Width Photo Attach Bar -->
+              <button type="button" id="cameraTopBtn" class="upload-main">
+                <span style="display:inline-flex;align-items:center;gap:8px">
+                  <span style="width:28px;height:28px;border-radius:8px;background:#f59e0b;color:#fff;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                  </span>
+                  <span>แนบรูปภาพประกอบรายงาน</span>
+                </span>
+                <span id="photoBadgeText" class="photo-badge-pill">0/30</span>
+              </button>
+
+              <p class="upload-help" id="photoProgress" aria-live="polite">เลือกได้หลายรูปพร้อมกัน • สูงสุด 30 รูปต่อรายงาน</p>
+              <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+
+              <section id="photoContainer" hidden>
+                <div class="row" style="margin-bottom:4px">
+                  <strong id="photoTitle" style="font-size:12.5px">รูปภาพแนบ</strong>
+                  <button type="button" id="removePhoto" class="btn-sm" style="min-height:28px;padding:2px 8px;font-size:12px">ลบทั้งหมด</button>
+                </div>
+                <div id="photoGrid"></div>
+              </section>
+
+              <!-- Bold High-Contrast ORIGINAL Send Buttons -->
+              <div class="dock-btn-row">
+                <button type="button" id="fastSendLineBtn" class="btn-line-big">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                  <span>① ส่งข้อความ</span>
+                </button>
+                <button type="button" id="sendPhotosBtn" class="btn-copy-big" disabled>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                  <span id="sendPhotosLabel">② ส่งรูป</span>
+                </button>
+              </div>
+              <button type="button" id="sendBothBtn" class="btn-line-big btn-both-big" style="width:100%" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <span>ส่งข้อความ แล้วตามด้วยรูป</span>
+              </button>
+              <p id="sendModeHint" class="upload-help"></p>
+            </div>
           </div>
 
         </form>
@@ -3123,7 +3401,7 @@
     let formMode = 'f6_1';
     let formPreset = 'rehab_train';
     let formDir = 'go';
-    let flagSubTab = 'flag';
+    let flagMode = 'up';
     let comboRoundNum = '1';
     let comboWaterNum = '1';
     let inspectHrVal = '1';
@@ -3189,8 +3467,8 @@
       document.title = `SMART REPORT V1.1.1 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
 
       if ($('gunTotal')) $('gunTotal').value = unitConfig.gunTotal || 188;
-      if ($('gunCheckBtnLabel')) $('gunCheckBtnLabel').textContent = `✅ เช็คปืน ${unitConfig.gunTotal || 188} กระบอก`;
-      if ($('gunReturnBtnLabel')) $('gunReturnBtnLabel').textContent = `🔵 คืนปืน (ครบ ${unitConfig.gunTotal || 188})`;
+      if ($('gunCheckBtnLabel')) $('gunCheckBtnLabel').textContent = `เช็คปืน ${unitConfig.gunTotal || 188} กระบอก`;
+      if ($('gunReturnBtnLabel')) $('gunReturnBtnLabel').textContent = `คืนปืน (ครบ ${unitConfig.gunTotal || 188})`;
 
       // Update Phone Defaults & Swap Labels (Admin UnitConfig takes priority, staff roster adds quick chips)
       const staffClerkNums = (DUTY_TEAMS?.phone_staff?.nums || DUTY_TEAMS?.clerk?.nums || '').trim();
@@ -3219,13 +3497,13 @@
       }
       if ($('phoneSwapBtn1Label')) {
         $('phoneSwapBtn1Label').textContent = (effRet || effBor)
-          ? `🔄 4.6 สับเปลี่ยน (${effRet || '...'}→${effBor || '...'})`
-          : '🔄 4.6 สับเปลี่ยนประจำวัน';
+          ? `สับเปลี่ยน (${effRet || '...'}→${effBor || '...'})`
+          : 'สับเปลี่ยนประจำวัน';
       }
       if ($('phoneSwapBtn2Label')) {
         $('phoneSwapBtn2Label').textContent = (effRet || effBor)
-          ? `🔄 4.7 คืน ${effRet || '...'} • เบิก ${effBor || '...'}`
-          : '🔄 4.7 คืนและเบิกโทรศัพท์';
+          ? `คืน ${effRet || '...'} • เบิก ${effBor || '...'}`
+          : 'คืนและเบิกโทรศัพท์';
       }
 
       if ($('routineEatCount')) $('routineEatCount').value = unitConfig.fullCount || 100;
@@ -3531,7 +3809,7 @@
     let isManualEdit = false;
     let autoClockEnabled = true;
 
-    const BASE_CATS = [{"id":"routine","name":"กิจวัตรประจำวัน","icon":"🪖","color":"#2563eb","active":true,"templates":"","summaryMode":"always"},{"id":"round","name":"รายงานรอบและน้ำ","icon":"⏰","color":"#0284c7","active":true,"templates":"","summaryMode":"always"},{"id":"flag","name":"ธงและสภาพอากาศ","icon":"🚩","color":"#d97706","active":true,"templates":"","summaryMode":"always"},{"id":"phone","name":"โทรศัพท์","icon":"📱","color":"#7c3aed","active":true,"templates":"","summaryMode":"off"},{"id":"duty","name":"เจ้าหน้าที่","icon":"👥","color":"#2563eb","active":true,"templates":"","summaryMode":"always"},{"id":"formation","name":"แถวและการเดินทาง","icon":"🚶","color":"#0891b2","active":true,"templates":"","summaryMode":"off"},{"id":"study","name":"การเรียนและการฝึก","icon":"📚","color":"#4f46e5","active":true,"templates":"","summaryMode":"when_data"},{"id":"gun","name":"คลังอาวุธ","icon":"🔒","color":"#475569","active":true,"templates":"","summaryMode":"off"},{"id":"parcel","name":"พัสดุ","icon":"📦","color":"#b45309","active":true,"templates":"","summaryMode":"when_data"},{"id":"med","name":"การแพทย์","icon":"🏥","color":"#dc2626","active":true,"templates":"","summaryMode":"always"},{"id":"leave","name":"การลา","icon":"📅","color":"#9333ea","active":true,"templates":"","summaryMode":"when_data"},{"id":"inspect","name":"ความสะอาดและพัฒนาพื้นที่","icon":"🧹","color":"#059669","active":true,"templates":"","summaryMode":"always"},{"id":"welfare","name":"สวัสดิการและกิจกรรม","icon":"❤️","color":"#db2777","active":true,"templates":"","summaryMode":"when_data"},{"id":"office","name":"ธุรการและประกาศ","icon":"📋","color":"#0369a1","active":true,"templates":"","summaryMode":"when_data"},{"id":"incident","name":"เหตุการณ์ผิดปกติ","icon":"⚠️","color":"#ea580c","active":true,"templates":"","summaryMode":"when_data"}];
+    const BASE_CATS = [{"id":"routine","name":"กิจวัตรประจำวัน","icon":"🪖","color":"#2563eb","active":true,"templates":"","summaryMode":"always"},{"id":"round","name":"รายงานรอบและน้ำ","icon":"⏰","color":"#0284c7","active":true,"templates":"","summaryMode":"always"},{"id":"flag","name":"ธงสีตาม มว.แพทย์","icon":"🚩","color":"#d97706","active":true,"templates":"","summaryMode":"always"},{"id":"phone","name":"โทรศัพท์","icon":"📱","color":"#7c3aed","active":true,"templates":"","summaryMode":"off"},{"id":"duty","name":"เจ้าหน้าที่","icon":"👥","color":"#4338ca","active":true,"templates":"","summaryMode":"always"},{"id":"formation","name":"แถวและการเดินทาง","icon":"🚶","color":"#0891b2","active":true,"templates":"","summaryMode":"off"},{"id":"study","name":"การเรียนและการฝึก","icon":"📚","color":"#4f46e5","active":true,"templates":"","summaryMode":"when_data"},{"id":"gun","name":"คลังอาวุธ","icon":"🔒","color":"#475569","active":true,"templates":"","summaryMode":"off"},{"id":"parcel","name":"พัสดุ","icon":"📦","color":"#b45309","active":true,"templates":"","summaryMode":"when_data"},{"id":"med","name":"การแพทย์","icon":"🏥","color":"#dc2626","active":true,"templates":"","summaryMode":"always"},{"id":"leave","name":"การลา","icon":"📅","color":"#9333ea","active":true,"templates":"","summaryMode":"when_data"},{"id":"inspect","name":"ความสะอาดและพัฒนาพื้นที่","icon":"🧹","color":"#059669","active":true,"templates":"","summaryMode":"always"},{"id":"welfare","name":"สวัสดิการและกิจกรรม","icon":"❤️","color":"#db2777","active":true,"templates":"","summaryMode":"when_data"},{"id":"office","name":"ธุรการและประกาศ","icon":"📋","color":"#0369a1","active":true,"templates":"","summaryMode":"when_data"},{"id":"incident","name":"เหตุการณ์ผิดปกติ","icon":"⚠️","color":"#ea580c","active":true,"templates":"","summaryMode":"when_data"}];
     const ALL_CATS = [...BASE_CATS.map(c=>c.id),'custom'];
     let categoryConfig = {revision:0,items:BASE_CATS};
     let categoryDraft = null, categoryBusy=false, categoryDirty=false;
@@ -3850,32 +4128,9 @@
         if (timeLine) lines.push(timeLine);
 
       } else if (currentCat === 'flag') {
-        // หมวด 3: ธงและสภาพอากาศ (3.1 – 3.5)
-        if (flagSubTab === 'temp') {
-          const dry = ($('tempDry')?.value || '').trim() || '-';
-          const wet = ($('tempWet')?.value || '').trim() || '-';
-          const hum = ($('tempHumid')?.value || '').trim() || '-';
-          const hi = ($('tempHeatIdx')?.value || '').trim() || '-';
-          const guide = ($('tempGuideline')?.value || '').trim() || '-';
-          lines.push('มว.แพทย์และเวชกรรมป้องกัน ฯ ขอแจ้งอุณหภูมิ');
-          lines.push('');
-          lines.push(`อุณหภูมิกระเปาะแห้ง (Dry Bulb) : ${dry} °C`);
-          lines.push('');
-          lines.push(`อุณหภูมิกระเปาะเปียก (Wet Bulb) : ${wet} °C`);
-          lines.push('');
-          lines.push(`ความชื้นสัมพัทธ์ (Relative humidity) : ${hum} เปอร์เซ็นต์`);
-          lines.push('');
-          lines.push(`ดัชนีความร้อน (Heat Index) : ${hi} °C`);
-          lines.push('');
-          lines.push(`แนวทางการปฏิบัติขณะดำเนินการฝึก ดังนี้ : ${guide}`);
-          if (timeLine) {
-            lines.push('');
-            lines.push(timeLine);
-          }
-        } else {
-          lines.push(instantText);
-          if (timeLine) lines.push(timeLine);
-        }
+        // หมวด ธงสีตาม มว.แพทย์ (5 สีเดิม)
+        lines.push(instantText);
+        if (timeLine) lines.push(timeLine);
 
       } else if (currentCat === 'inspect') {
         // หมวด 12: ความสะอาดและพัฒนาพื้นที่ (12.1 – 12.6)
@@ -4355,7 +4610,7 @@
       const recent = (history || []).slice(0, 2).reverse();
       if (!recent.length) {
         const row = elem('div', undefined, 'chat-sent-row');
-        const meta = elem('span', '🟢 ห้องรายงานสด • เลือกคำสั่งจากแป้นด้านล่าง', 'chat-sent-meta');
+        const meta = elem('span', 'พร้อมรายงาน • แตะเลือกหมวดด้านล่าง', 'chat-sent-meta');
         row.append(meta);
         feed.append(row);
         return;
@@ -4453,7 +4708,8 @@
         fb.hidden = !show;
         if (show) fb.textContent = '📷 แตะที่นี่เพื่อส่งรูป ' + n + ' รูป ต่อจากข้อความ';
       }
-      b.textContent = (draft && draft.photosShared) ? '② 📷 ส่งรูปอีกครั้ง (' + n + ')' : '② 📷 ส่งรูป' + (n ? ' (' + n + ')' : '');
+      const photoLbl = $('sendPhotosLabel') || b;
+      photoLbl.textContent = (draft && draft.photosShared) ? '② ส่งรูปอีกครั้ง (' + n + ')' : '② ส่งรูป' + (n ? ' (' + n + ')' : '');
       $('sendModeHint').textContent = liffMode()
         ? 'ส่งเข้ากลุ่มที่เปิดหน้านี้ทันที • ⚡ ส่งข้อความแล้วตามด้วยรูปในการกดครั้งเดียว หรือแยกกดทีละปุ่ม ①②'
         : (isAndroid() && androidOrder() === 'photos') ? 'Android: ⚡ ส่งรูปก่อน แล้วในแชท LINE กดค้างช่องพิมพ์ → วาง (ระบบคัดลอกข้อความให้แล้ว) → ส่ง' : 'เปิด LINE ให้เลือกกลุ่มและกดส่งเอง • ⚡ เปิด LINE ส่งข้อความก่อน แล้วกลับมากดส่งรูปต่อ';
@@ -4739,17 +4995,85 @@
     $('toggleCatGridModeBtn').onclick = () => {
       catGridExpanded = !catGridExpanded;
       $('catGrid').classList.toggle('grid-expanded', catGridExpanded);
-      $('toggleCatGridModeBtn').textContent = catGridExpanded ? '▴ ย่อแถบหมวด' : '⊞ กางหมวดทั้งหมด';
+      $('toggleCatGridModeBtn').textContent = catGridExpanded ? 'ย่อแถบหมวด' : 'กางหมวดทั้งหมด';
     };
+
+    // Clean Lucide-style inline SVG icon set (zero raw emojis)
+    const SR_ICONS = {
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+      clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      droplet: '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>',
+      flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
+      phone: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+      users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+      route: '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+      book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+      box: '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+      med: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 8v6"/><path d="M9 11h6"/>',
+      calendar: '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+      sparkles: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
+      heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+      clipboard: '<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/>',
+      alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+      check: '<path d="M20 6 9 17l-5-5"/>',
+      arrowOut: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+      arrowBack: '<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
+      swap: '<path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>',
+      utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+      moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+      run: '<circle cx="17" cy="4" r="2"/><path d="M15.59 13.51l-3.09-2.29a2 2 0 0 0-2.5.14L7 14"/><path d="m14 21-1-5-3-2 2-4 3 2 4-2"/>',
+      music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+      lock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+      unlock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
+      truck: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+      megaphone: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+      xCircle: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>'
+    };
+
+    function srSvg(name, size = 20) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">${SR_ICONS[name] || SR_ICONS.clipboard}</svg>`;
+    }
+
+    const CAT_STYLE_MAP = {
+      routine:   { ico: 'sun',       grad: 'linear-gradient(135deg,#3b82f6,#1d4ed8)', color: '#2563eb', soft: '#eff6ff', shadow: 'rgba(37,99,235,0.35)' },
+      round:     { ico: 'clock',     grad: 'linear-gradient(135deg,#0ea5e9,#0369a1)', color: '#0284c7', soft: '#f0f9ff', shadow: 'rgba(2,132,199,0.35)' },
+      flag:      { ico: 'flag',      grad: 'linear-gradient(135deg,#f59e0b,#d97706)', color: '#d97706', soft: '#fffbeb', shadow: 'rgba(217,119,6,0.35)' },
+      phone:     { ico: 'phone',     grad: 'linear-gradient(135deg,#8b5cf6,#6d28d9)', color: '#7c3aed', soft: '#f5f3ff', shadow: 'rgba(124,58,237,0.35)' },
+      duty:      { ico: 'users',     grad: 'linear-gradient(135deg,#4f46e5,#3730a3)', color: '#4338ca', soft: '#eef2ff', shadow: 'rgba(67,56,202,0.35)' },
+      formation: { ico: 'route',     grad: 'linear-gradient(135deg,#06b6d4,#0e7490)', color: '#0891b2', soft: '#ecfeff', shadow: 'rgba(8,145,178,0.35)' },
+      study:     { ico: 'book',      grad: 'linear-gradient(135deg,#6366f1,#4338ca)', color: '#4f46e5', soft: '#eef2ff', shadow: 'rgba(79,70,229,0.35)' },
+      gun:       { ico: 'shield',    grad: 'linear-gradient(135deg,#64748b,#334155)', color: '#475569', soft: '#f1f5f9', shadow: 'rgba(71,85,105,0.35)' },
+      parcel:    { ico: 'box',       grad: 'linear-gradient(135deg,#d97706,#92400e)', color: '#b45309', soft: '#fffbeb', shadow: 'rgba(180,83,9,0.35)' },
+      med:       { ico: 'med',       grad: 'linear-gradient(135deg,#ef4444,#b91c1c)', color: '#dc2626', soft: '#fef2f2', shadow: 'rgba(220,38,38,0.35)' },
+      leave:     { ico: 'calendar',  grad: 'linear-gradient(135deg,#a855f7,#7e22ce)', color: '#9333ea', soft: '#faf5ff', shadow: 'rgba(147,51,234,0.35)' },
+      inspect:   { ico: 'sparkles',  grad: 'linear-gradient(135deg,#10b981,#047857)', color: '#059669', soft: '#ecfdf5', shadow: 'rgba(5,150,105,0.35)' },
+      welfare:   { ico: 'heart',     grad: 'linear-gradient(135deg,#ec4899,#be185d)', color: '#db2777', soft: '#fdf2f8', shadow: 'rgba(219,39,119,0.35)' },
+      office:    { ico: 'clipboard', grad: 'linear-gradient(135deg,#0284c7,#1e3a8a)', color: '#0369a1', soft: '#f0f9ff', shadow: 'rgba(3,105,161,0.35)' },
+      incident:  { ico: 'alert',     grad: 'linear-gradient(135deg,#f97316,#c2410c)', color: '#ea580c', soft: '#fff7ed', shadow: 'rgba(234,88,12,0.35)' }
+    };
+
+    function getCatStyle(id, fallbackColor) {
+      if (CAT_STYLE_MAP[id]) return CAT_STYLE_MAP[id];
+      const col = fallbackColor || '#2563eb';
+      return { ico: 'clipboard', grad: `linear-gradient(135deg,${col},#1e293b)`, color: col, soft: '#eff6ff', shadow: 'rgba(37,99,235,0.3)' };
+    }
+
+    const CAT_GROUPS = [
+      { title: 'ประจำวันและเวรยาม', accent: '#2563eb', ids: ['routine', 'round', 'flag', 'phone', 'duty', 'inspect'] },
+      { title: 'การฝึกและคลังอาวุธ', accent: '#4f46e5', ids: ['formation', 'study', 'gun'] },
+      { title: 'ดูแลกำลังพล', accent: '#dc2626', ids: ['med', 'leave', 'welfare'] },
+      { title: 'พัสดุ ธุรการ และเหตุการณ์', accent: '#d97706', ids: ['parcel', 'office', 'incident'] }
+    ];
 
     const SHORT_CAT_NAMES = {
       routine: 'กิจวัตร',
-      round: 'รอบ/น้ำ',
-      flag: 'ธง/อากาศ',
+      round: 'รอบและน้ำ',
+      flag: 'ธงสี',
       phone: 'โทรศัพท์',
       duty: 'เจ้าหน้าที่',
       formation: 'แถว/เดินทาง',
-      study: 'เรียน/ฝึก',
+      study: 'เรียนและฝึก',
       gun: 'คลังอาวุธ',
       parcel: 'พัสดุ',
       med: 'การแพทย์',
@@ -4761,6 +5085,7 @@
     };
     const KNOWN_STD_CAT_NAMES = new Set([
       ...BASE_CATS.map(c => c.name),
+      'ธงและสภาพอากาศ',
       'เจ้าหน้าที่ปฏิบัติงาน',
       'มว.แพทย์และโรงพยาบาล',
       'สวัสดิการและกิจกรรมพิเศษ',
@@ -4768,41 +5093,81 @@
       'เหตุการณ์ทั่วไปและผิดปกติ'
     ]);
 
+    function setMobileStep(step) {
+      const rf = $('reportForm');
+      if (rf) rf.dataset.mobileStep = String(step);
+      if (window.innerWidth < 900) {
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { window.scrollTo(0, 0); }
+      }
+    }
+
+    if ($('mobileBackBtn')) {
+      $('mobileBackBtn').onclick = () => setMobileStep(1);
+    }
+
+    // Inject crisp SVG icon badge (.tap-ico) + check badge (.tap-chk) into every standard command button
+    function decorateTapButtons(scope) {
+      const root = scope || document;
+      root.querySelectorAll('[id^="panel-"]').forEach(panel => {
+        const catId = panel.id.replace('panel-', '');
+        const st = getCatStyle(catId);
+        panel.style.setProperty('--btn-accent', st.color);
+        panel.style.setProperty('--btn-soft', st.soft);
+        panel.style.setProperty('--btn-grad', st.grad);
+        panel.querySelectorAll('.tap-btn').forEach(btn => {
+          if (btn.closest('.tap-grid-3, .tap-grid-4, #dutyTeamGrid')) return;
+          if (btn.querySelector('.tap-ico')) return;
+          const icoName = btn.dataset.ico || st.ico;
+          const icoEl = document.createElement('span');
+          icoEl.className = 'tap-ico';
+          icoEl.innerHTML = srSvg(icoName, 18);
+          const chkEl = document.createElement('span');
+          chkEl.className = 'tap-chk';
+          chkEl.innerHTML = srSvg('check', 12);
+          btn.prepend(icoEl);
+          btn.append(chkEl);
+        });
+      });
+    }
+
     function setCategory(cat, fromUserTap = false) {
       if(!categoryConfig.items.some(c=>c.id===cat&&c.active)) return;
       const previous=currentCat;
       currentCat = cat;
       extraTemplateOverride = '';
-      $('toggleEditBtn').textContent='✏️ แก้';
+      if ($('toggleEditLabel')) $('toggleEditLabel').textContent = 'แก้';
+      else if ($('toggleEditBtn')) $('toggleEditBtn').textContent = 'แก้';
       $('kbdNumInput').value='';
       if (cat!==previous) $('numbers').value='';
       isManualEdit = false;
       $('manualMessage').hidden = true;
       $('preview').hidden = false;
 
-      let activeTabBtn = null;
       document.querySelectorAll('#catGrid .mode-tab').forEach(b => {
-        const isMatch = b.dataset.cat === cat;
-        b.classList.toggle('active', isMatch);
-        if (isMatch) activeTabBtn = b;
+        b.classList.toggle('active', b.dataset.cat === cat);
       });
-      if (activeTabBtn && !catGridExpanded && window.innerWidth < 900) {
-        try { activeTabBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
-      }
 
       ALL_CATS.forEach(c => {
         $('panel-' + c).hidden = (c !== (ALL_CATS.includes(cat)?cat:'custom'));
       });
 
-      const cfg=categoryConfig.items.find(c=>c.id===cat);
+      const cfg = categoryConfig.items.find(c=>c.id===cat);
+      const st = getCatStyle(cat, cfg?.color);
       if (cfg) {
         const shortName = (KNOWN_STD_CAT_NAMES.has(cfg.name) && SHORT_CAT_NAMES[cfg.id]) ? SHORT_CAT_NAMES[cfg.id] : cfg.name;
-        const badgeText = `${cfg.icon} ${shortName}`;
-        if ($('kbdActiveCatLabel')) $('kbdActiveCatLabel').textContent = badgeText;
-        if ($('chatBubbleCatBadge')) $('chatBubbleCatBadge').textContent = badgeText;
+        const displayName = (cat === 'flag' && cfg.name === 'ธงและสภาพอากาศ') ? 'ธงสีตาม มว.แพทย์' : cfg.name;
+        if ($('kbdActiveCatLabel')) $('kbdActiveCatLabel').textContent = shortName;
+        if ($('chatBubbleCatBadge')) $('chatBubbleCatBadge').textContent = shortName;
+        if ($('mobileBackTitle')) {
+          $('mobileBackTitle').innerHTML = `<span class="mobile-back-ico" style="background:${st.grad}">${srSvg(st.ico, 16)}</span><span class="txt">${displayName}</span>`;
+        }
       }
 
       const panel=$('panel-'+(ALL_CATS.includes(cat)?cat:'custom'));
+      panel.style.setProperty('--btn-accent', st.color);
+      panel.style.setProperty('--btn-soft', st.soft);
+      panel.style.setProperty('--btn-grad', st.grad);
+
       const slot = panel.querySelector('.num-slot');
       if (slot) {
         slot.append($('sharedNumbersBox'));
@@ -4816,7 +5181,8 @@
 
       const catHeader = panel.querySelector('.cat-header');
       const head = catHeader.querySelector('.step-badge');
-      head.replaceChildren(elem('span','2','step-num'),document.createTextNode(` ${cfg.icon} ${cfg.name}`));
+      const displayTitle = (cat === 'flag' && cfg?.name === 'ธงและสภาพอากาศ') ? 'ธงสีตาม มว.แพทย์' : (cfg?.name || '');
+      head.innerHTML = `<span class="mobile-back-ico" style="background:${st.grad};width:26px;height:26px;border-radius:8px">${srSvg(st.ico, 15)}</span><span>${displayTitle}</span>`;
 
       drawExtraTemplates(cfg, panel);
 
@@ -4845,16 +5211,15 @@
         }
         $('showTimeLine').checked = false;
       } else if (cat === 'flag') {
-        if (flagSubTab === 'temp') {
-          $('showTimeLine').checked = false;
-        } else {
-          const activeBtn = document.querySelector('#flagPaneColor [data-instant].active') || document.querySelector('#flagPaneColor [data-instant]');
-          if (activeBtn) {
-            activeBtn.classList.add('active');
-            instantText = activeBtn.dataset.instant;
-          }
-          $('showTimeLine').checked = true;
+        document.querySelectorAll('#flagColorGrid .flag-pill').forEach(pill => {
+          pill.dataset.instant = pill.dataset[flagMode] || pill.dataset.up || '';
+        });
+        const activeBtn = document.querySelector('#flagColorGrid .flag-pill.active') || document.querySelector('#flagColorGrid .flag-pill');
+        if (activeBtn) {
+          activeBtn.classList.add('active');
+          instantText = activeBtn.dataset.instant;
         }
+        $('showTimeLine').checked = true;
       } else if (cat === 'duty') {
         $('numbers').value = DUTY_TEAMS[dutyTeam]?.nums || '001';
         syncDutyPlaceUI(DUTY_TEAMS[dutyTeam]?.place || '');
@@ -4886,23 +5251,56 @@
         $('showTimeLine').checked = true;
       }
 
+      if (fromUserTap && window.innerWidth < 900) {
+        setMobileStep(2);
+      }
+
       render();
     }
 
     function drawCategoryMenu() {
-      const grid=$('catGrid'); grid.replaceChildren();
-      const active=categoryConfig.items.filter(c=>c.active);
+      const grid = $('catGrid'); grid.replaceChildren();
+      const active = categoryConfig.items.filter(c=>c.active);
+      const activeMap = new Map(active.map(c => [c.id, c]));
+      const groupedIds = new Set();
 
-      active.forEach(c => {
-        const b=elem('button',undefined,'mode-tab');
-        b.type='button';
-        b.dataset.cat=c.id;
-        b.style.borderBottomColor = c.color;
-        const shortLabel = (KNOWN_STD_CAT_NAMES.has(c.name) && SHORT_CAT_NAMES[c.id]) ? SHORT_CAT_NAMES[c.id] : c.name;
-        b.append(elem('span',c.icon,'ico'),elem('span',shortLabel));
-        b.onclick=()=>setCategory(c.id, true);
-        grid.append(b);
+      const buildGroupCard = (title, accent, items) => {
+        if (!items.length) return;
+        const card = document.createElement('div');
+        card.className = 'cat-group-card';
+
+        const head = document.createElement('div');
+        head.className = 'cat-group-head';
+        head.innerHTML = `<span class="cat-group-title"><span class="cat-group-bar" style="background:${accent}"></span><span>${title}</span></span><span class="cat-group-cnt">${items.length} หมวด</span>`;
+
+        const inner = document.createElement('div');
+        inner.className = 'cat-group-grid';
+
+        items.forEach(c => {
+          const st = getCatStyle(c.id, c.color);
+          const b = elem('button', undefined, 'mode-tab');
+          b.type = 'button';
+          b.dataset.cat = c.id;
+          const shortLabel = (KNOWN_STD_CAT_NAMES.has(c.name) && SHORT_CAT_NAMES[c.id]) ? SHORT_CAT_NAMES[c.id] : c.name;
+          b.innerHTML = `<span class="app-icon-squircle" style="background:${st.grad};--ic-shadow:${st.shadow}">${srSvg(st.ico, 26)}</span><span class="cat-lbl">${shortLabel}</span>`;
+          b.onclick = () => setCategory(c.id, true);
+          inner.append(b);
+        });
+
+        card.append(head, inner);
+        grid.append(card);
+      };
+
+      CAT_GROUPS.forEach(g => {
+        const items = g.ids.map(id => activeMap.get(id)).filter(Boolean);
+        items.forEach(c => groupedIds.add(c.id));
+        buildGroupCard(g.title, g.accent, items);
       });
+
+      const extraCats = active.filter(c => !groupedIds.has(c.id));
+      if (extraCats.length) {
+        buildGroupCard('หมวดเพิ่มเติม', '#0f766e', extraCats);
+      }
 
       const filter=$('historyCat'), prev=filter.value;
       filter.replaceChildren(
@@ -4917,9 +5315,9 @@
       if (chipBox) {
         chipBox.replaceChildren();
         const opts = [
-          { val: '', label: '📋 ทุกหมวดหมู่' },
-          ...categoryConfig.items.map(c => ({ val: c.id, label: `${c.icon} ${c.name}` })),
-          { val: 'legacy', label: '🗂️ รายงานเดิม' }
+          { val: '', label: 'ทุกหมวดหมู่' },
+          ...categoryConfig.items.map(c => ({ val: c.id, label: (c.id === 'flag' && c.name === 'ธงและสภาพอากาศ') ? 'ธงสีตาม มว.แพทย์' : c.name })),
+          { val: 'legacy', label: 'รายงานเดิม' }
         ];
         opts.forEach(o => {
           const ch = elem('button', o.label, 'chip' + (filter.value === o.val ? ' active' : ''));
@@ -4946,7 +5344,15 @@
       ts.forEach(t=>{
         const b=elem('button',undefined,'tap-btn');
         b.type='button';
-        b.append(elem('strong', '⚡ ' + t));
+        b.dataset.ico='sparkles';
+        const st = getCatStyle(c?.id || 'custom', c?.color);
+        const icoEl = document.createElement('span');
+        icoEl.className = 'tap-ico';
+        icoEl.innerHTML = srSvg('sparkles', 18);
+        const chkEl = document.createElement('span');
+        chkEl.className = 'tap-chk';
+        chkEl.innerHTML = srSvg('check', 12);
+        b.append(icoEl, elem('strong', t), chkEl);
         b.onclick=async ()=>{
           if (panel) panel.querySelectorAll('.tap-btn, .flag-pill').forEach(x=>x.classList.remove('active'));
           b.classList.add('active');
@@ -4954,15 +5360,17 @@
           isManualEdit = false;
           $('manualMessage').hidden = true;
           $('preview').hidden = false;
-          $('toggleEditBtn').textContent = '✏️ แก้';
+          if ($('toggleEditLabel')) $('toggleEditLabel').textContent = 'แก้';
           if (autoClockEnabled) $('eventTime').value = thaiTime();
           render();
           await copyText(buildCommandMessage());
-          toast('⚡ เลือกและคัดลอกแม่แบบแล้ว!');
+          toast('เลือกและคัดลอกแม่แบบแล้ว');
         };
         root.append(b);
       });
     }
+
+    decorateTapButtons();
 
     function syncOfficeSubUI(val) {
       if ($('officeDateBox')) $('officeDateBox').hidden = !['o14_1', 'o14_2', 'o14_3'].includes(val);
@@ -5081,26 +5489,22 @@
       }
     }, true);
 
-    // Category 3: 🚩 ธงและสภาพอากาศ (สลับแท็บ ธงสี 3.1–3.4 vs รายงานอุณหภูมิ 3.5)
-    document.querySelectorAll('#flagModeTabs [data-flag-tab]').forEach(mBtn => {
+    // Category 3: ธงสีตาม มว.แพทย์ (5 สีเดิม: ขึ้นธง / เปลี่ยนธง)
+    document.querySelectorAll('#flagModeTabs [data-flag-mode]').forEach(mBtn => {
       mBtn.onclick = () => {
-        flagSubTab = mBtn.dataset.flagTab;
-        document.querySelectorAll('#flagModeTabs .sub-tab-btn').forEach(x => x.classList.toggle('active', x.dataset.flagTab === flagSubTab));
-        $('flagPaneColor').hidden = flagSubTab !== 'flag';
-        $('flagPaneTemp').hidden = flagSubTab !== 'temp';
-        $('showTimeLine').checked = flagSubTab !== 'temp';
+        flagMode = mBtn.dataset.flagMode || 'up';
+        document.querySelectorAll('#flagModeTabs .sub-tab-btn').forEach(x => x.classList.toggle('active', x.dataset.flagMode === flagMode));
+        document.querySelectorAll('#flagColorGrid .flag-pill').forEach(pill => {
+          pill.dataset.instant = pill.dataset[flagMode] || pill.dataset.up || '';
+        });
+        const activePill = document.querySelector('#flagColorGrid .flag-pill.active') || document.querySelector('#flagColorGrid .flag-pill');
+        if (activePill) instantText = activePill.dataset.instant;
+        $('showTimeLine').checked = true;
         render();
       };
     });
 
-    document.querySelectorAll('[data-temp-guide]').forEach(ch => {
-      ch.onclick = () => {
-        $('tempGuideline').value = ch.dataset.tempGuide;
-        render();
-      };
-    });
-
-    // Category 2: ⏰ รอบและน้ำพร้อมกัน (2.8)
+    // Category 2: รอบและน้ำพร้อมกัน
     document.querySelectorAll('#comboRoundPick [data-c-round]').forEach(b => {
       b.onclick = () => {
         document.querySelectorAll('#comboRoundPick .tap-btn').forEach(x => x.classList.remove('active'));
@@ -5118,7 +5522,7 @@
       };
     });
 
-    // Category 12: 🧹 ทำความสะอาดตามชั่วโมง (12.6)
+    // Category 12: ทำความสะอาดตามชั่วโมง
     document.querySelectorAll('#inspectHourPills [data-ins-hr]').forEach(b => {
       b.onclick = () => {
         document.querySelectorAll('#inspectHourPills .tap-btn').forEach(x => x.classList.remove('active'));
@@ -5133,8 +5537,7 @@
       const panelEl = $('panel-' + panelName);
       panelEl.querySelectorAll('[data-instant]').forEach(btn => {
         btn.onclick = async () => {
-          const scopeEl = panelName === 'flag' ? $('flagPaneColor') : panelEl;
-          scopeEl.querySelectorAll('[data-instant]').forEach(x => x.classList.remove('active'));
+          panelEl.querySelectorAll('[data-instant]').forEach(x => x.classList.remove('active'));
           btn.classList.add('active');
           if (autoClockEnabled) $('eventTime').value = thaiTime();
           instantText = btn.dataset.instant;
@@ -5151,7 +5554,7 @@
           render();
           const text = buildCommandMessage();
           await copyText(text);
-          toast('⚡ เลือกและคัดลอกข้อความแล้ว!');
+          toast('เลือกและคัดลอกข้อความแล้ว');
         };
       });
     });
@@ -5519,7 +5922,7 @@
       isManualEdit = !isManualEdit;
       $('manualMessage').hidden = !isManualEdit;
       $('preview').hidden = isManualEdit;
-      $('toggleEditBtn').textContent = isManualEdit ? '🔄 อัตโนมัติ' : '✏️ แก้';
+      ($('toggleEditLabel') || $('toggleEditBtn')).textContent = isManualEdit ? 'อัตโนมัติ' : 'แก้';
       if (isManualEdit) {
         $('manualMessage').value = $('preview').textContent;
         $('manualMessage').focus();
