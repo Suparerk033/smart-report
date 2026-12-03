@@ -5395,50 +5395,57 @@
       const numRows = rowCounts.length;
       const maxCols = Math.max(...rowCounts);
       const canvasW = n <= 4 ? 1440 : (n <= 9 ? 1500 : 1600);
-      const pad = n <= 9 ? 12 : 10;
-      const gap = n <= 9 ? 8 : 6;
-      const radius = n <= 9 ? 12 : 8;
+      const pad = 0; // Full-bleed edge-to-edge like LINE native photo grid
+      const gap = n <= 9 ? 4 : 3; // Crisp hairline divider between photos
       let rowH;
       if (n === 2) {
-        rowH = 920;
-      } else if (numRows === 2) {
-        rowH = Math.round((canvasW - pad * 2 - gap) / 2);
+        rowH = 860;
+      } else if (numRows === 2 && maxCols === 2) {
+        rowH = Math.round((canvasW - gap) / 2); // Exact 2x2 square grid like LINE
       } else {
-        const ideal = Math.round((canvasW - pad * 2 - gap * (maxCols - 1)) / maxCols);
-        const maxPerRow = Math.floor((2360 - pad * 2 - gap * (numRows - 1)) / numRows);
-        rowH = Math.max(200, Math.min(ideal, maxPerRow));
+        const ideal = Math.round((canvasW - gap * (maxCols - 1)) / maxCols);
+        const maxPerRow = Math.floor((2360 - gap * (numRows - 1)) / numRows);
+        rowH = Math.max(220, Math.min(ideal, maxPerRow));
       }
       const canvasH = pad * 2 + rowH * numRows + gap * (numRows - 1);
       const c = document.createElement('canvas');
       c.width = canvasW;
       c.height = canvasH;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = '#111111';
       ctx.fillRect(0, 0, canvasW, canvasH);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
 
       let idx = 0;
       for (let r = 0; r < numRows; r++) {
         const cols = rowCounts[r];
-        const cellW = (canvasW - pad * 2 - gap * (cols - 1)) / cols;
-        const y = pad + r * (rowH + gap);
+        const y = Math.round(pad + r * (rowH + gap));
+        const h = (r === numRows - 1) ? (canvasH - y) : rowH;
+        const totalGapW = gap * (cols - 1);
         for (let col = 0; col < cols; col++) {
           const im = imgs[idx++];
           if (!im) break;
-          const x = pad + col * (cellW + gap);
-          const scale = Math.max(cellW / im.width, rowH / im.height);
+          const x = Math.round(pad + col * ((canvasW - totalGapW) / cols + gap));
+          const nextX = (col === cols - 1)
+            ? canvasW
+            : Math.round(pad + (col + 1) * ((canvasW - totalGapW) / cols) + col * gap);
+          const w = Math.max(1, nextX - x);
+          const scale = Math.max(w / im.width, h / im.height);
           const drawW = im.width * scale;
           const drawH = im.height * scale;
-          const dx = x + (cellW - drawW) / 2;
-          const dy = y + (rowH - drawH) / 2;
+          const dx = x + (w - drawW) / 2;
+          const dy = y + (h - drawH) / 2;
           ctx.save();
-          drawRoundedRectPath(ctx, x, y, cellW, rowH, radius);
+          ctx.beginPath();
+          ctx.rect(x, y, w, h);
           ctx.clip();
           ctx.drawImage(im, dx, dy, drawW, drawH);
           ctx.restore();
         }
       }
-      let out = c.toDataURL('image/jpeg', 0.86);
-      for (let q = 0.78; out.length > 1800000 && q >= 0.45; q -= 0.08) {
+      let out = c.toDataURL('image/jpeg', 0.88);
+      for (let q = 0.80; out.length > 1900000 && q >= 0.45; q -= 0.08) {
         out = c.toDataURL('image/jpeg', q);
       }
       return out;
