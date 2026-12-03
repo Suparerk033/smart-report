@@ -14,27 +14,39 @@
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
   <title>SMART REPORT V1.1.1 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/gh/lazywasabi/thai-web-fonts@7/fonts/LINESeedSansTH/LINESeedSansTH.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #0c2238;
-      --navy-2: #15385a;
-      --blue: #1664c0;
-      --blue-soft: #e8f2ff;
-      --blue-border: #9ec5f8;
+      --navy: #0f2238;
+      --navy-2: #183758;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --blue-border: #93c5fd;
       --green: #06c755;
       --green-dark: #059941;
       --green-soft: #e5f9ed;
       --amber: #d97706;
       --amber-soft: #fef3c7;
-      --red: #d92638;
+      --red: #dc2626;
       --red-soft: #fee2e2;
-      --ink: #0f2133;
-      --ink-sub: #3a5066;
+      --ink: #0f172a;
+      --ink-sub: #3b4f68;
       --muted: #64748b;
-      --line: #d4dfe9;
-      --bg: #f1f5f9;
+      --line: #dce4ef;
+      --bg: #f1f5fa;
       --card: #ffffff;
+      --chat-canvas: #dce8f8;
+      --chat-bubble-bg: #dcfce7;
+      --chat-bubble-bd: #86efac;
+      --chat-bubble-ink: #052e16;
+      --composer-bg: rgba(255, 255, 255, 0.96);
+      --composer-bd: #d6e0ec;
+      --ico-surface: #ffffff;
+      --ico-bd: #dce4ef;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -50,10 +62,22 @@
       padding: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: 'IBM Plex Sans Thai', system-ui, -apple-system, Tahoma, sans-serif;
-      font-size: 16px;
-      line-height: 1.45;
+      font-family: 'LINE Seed Sans TH', 'IBM Plex Sans Thai', system-ui, -apple-system, Tahoma, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.46;
+      -webkit-font-smoothing: antialiased;
       overscroll-behavior-y: none;
+    }
+
+    .tab-nums,
+    .clock-pill,
+    .clock-pill input,
+    .photo-badge-pill,
+    .chat-sent-meta,
+    .metric strong,
+    .numpad-key,
+    .cat-group-cnt {
+      font-variant-numeric: tabular-nums;
     }
 
     input, select, textarea {
@@ -220,11 +244,79 @@
     }
 
     /* =====================================================
-       2-STEP MODERN ICON LAUNCHER + HIGH-CONTRAST SEND CARD
+       CHAT-COMPOSER MOBILE-FIRST + MICRO-MOTION ICONS
        ===================================================== */
+    @keyframes srSpinSoft {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(90deg); }
+    }
+    @keyframes srWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-10deg); }
+      75% { transform: rotate(10deg); }
+    }
+    @keyframes srPopBeat {
+      0%, 100% { transform: scale(1); }
+      45% { transform: scale(1.18); }
+    }
+    @keyframes srFloatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @keyframes srFlagWave {
+      0%, 100% { transform: skewY(0deg); }
+      50% { transform: skewY(-6deg) translateX(1px); }
+    }
+
+    .sr-ico-svg {
+      display: block;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mode-tab:hover .sr-anim-spin,
+    .mode-tab.active .sr-anim-spin,
+    .quick-cat-chip:hover .sr-anim-spin,
+    .quick-cat-chip.active .sr-anim-spin,
+    .tap-btn:hover .sr-anim-spin,
+    .tap-btn.active .sr-anim-spin { animation: srSpinSoft 0.65s ease-out; }
+
+    .mode-tab:hover .sr-anim-wiggle,
+    .mode-tab.active .sr-anim-wiggle,
+    .quick-cat-chip:hover .sr-anim-wiggle,
+    .quick-cat-chip.active .sr-anim-wiggle,
+    .tap-btn:hover .sr-anim-wiggle,
+    .tap-btn.active .sr-anim-wiggle { animation: srWiggle 0.45s ease-in-out 2; }
+
+    .mode-tab:hover .sr-anim-beat,
+    .mode-tab.active .sr-anim-beat,
+    .quick-cat-chip:hover .sr-anim-beat,
+    .quick-cat-chip.active .sr-anim-beat,
+    .tap-btn:hover .sr-anim-beat,
+    .tap-btn.active .sr-anim-beat { animation: srPopBeat 0.5s ease-in-out 2; }
+
+    .mode-tab:hover .sr-anim-float,
+    .mode-tab.active .sr-anim-float,
+    .quick-cat-chip:hover .sr-anim-float,
+    .quick-cat-chip.active .sr-anim-float,
+    .tap-btn:hover .sr-anim-float,
+    .tap-btn.active .sr-anim-float { animation: srFloatY 0.6s ease-in-out 2; }
+
+    .mode-tab:hover .sr-anim-wave,
+    .mode-tab.active .sr-anim-wave,
+    .quick-cat-chip:hover .sr-anim-wave,
+    .quick-cat-chip.active .sr-anim-wave,
+    .tap-btn:hover .sr-anim-wave,
+    .tap-btn.active .sr-anim-wave { animation: srFlagWave 0.55s ease-in-out 2; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sr-anim-spin, .sr-anim-wiggle, .sr-anim-beat, .sr-anim-float, .sr-anim-wave {
+        animation: none !important;
+      }
+    }
+
     @media (max-width: 899px) {
       main {
-        padding: 10px 10px calc(28px + var(--safe-bottom));
+        padding: 8px 10px calc(24px + var(--safe-bottom));
       }
 
       .live-dock {
@@ -232,25 +324,58 @@
       }
 
       .workspace-controls {
-        gap: 12px !important;
+        gap: 10px !important;
+        order: 1;
       }
 
       .workspace-controls > .card:not([hidden]) {
         border-radius: 16px;
-        padding: 14px 12px 16px;
+        padding: 13px 12px 15px;
       }
 
-      /* Mobile Step 1: Show Home 4-Group Icon Launcher + Recent Feed */
+      /* Mobile Step 1: Home 4-Group Micro-Motion Icon Launcher + Recent Feed */
       #reportForm[data-mobile-step="1"] #mobileBackBar,
+      #reportForm[data-mobile-step="1"] #chatQuickStrip,
       #reportForm[data-mobile-step="1"] #step3Dock,
       #reportForm[data-mobile-step="1"] .workspace-controls > .card,
       #reportForm[data-mobile-step="1"] #extraTemplates {
         display: none !important;
       }
 
-      /* Mobile Step 2: Hide Home Launcher, Show Back Bar + Send Card + Commands */
+      /* Mobile Step 2: LINE Chat-Composer (Bubble Top + Quick Strip + Deck + Fixed Bottom Bar) */
+      #reportForm[data-mobile-step="2"] {
+        padding-bottom: calc(96px + var(--safe-bottom));
+      }
+
+      #reportForm[data-mobile-step="2"].has-photos {
+        padding-bottom: calc(152px + var(--safe-bottom));
+      }
+
       #reportForm[data-mobile-step="2"] #step1Card {
         display: none !important;
+      }
+
+      #reportForm[data-mobile-step="2"] .composer-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 45;
+        background: var(--composer-bg);
+        border-top: 1px solid var(--composer-bd);
+        padding: 9px 12px calc(10px + var(--safe-bottom));
+        box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      #reportForm[data-mobile-step="2"] .composer-meta-line,
+      #reportForm[data-mobile-step="2"] .composer-hint-line {
+        display: none;
+      }
+
+      #photoFollowBar {
+        bottom: calc(74px + var(--safe-bottom)) !important;
       }
     }
 
@@ -263,7 +388,7 @@
     .workspace-layout {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .live-dock {
@@ -271,29 +396,29 @@
       flex-shrink: 0;
     }
 
-    /* Mobile Back Bar (Step 2) */
+    /* Mobile Back Bar (Step 2 Chat Room Header) */
     .mobile-back-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       background: var(--card);
-      border: 1.5px solid var(--line);
-      border-radius: 15px;
-      padding: 8px 10px;
-      box-shadow: 0 2px 8px rgba(12, 34, 56, 0.06);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 7px 10px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
       order: -2;
     }
 
     .mobile-back-btn {
-      background: #f1f5f9;
+      background: var(--bg);
       color: var(--ink);
-      border: 1.5px solid #cbd5e1;
-      border-radius: 11px;
-      padding: 6px 12px;
-      min-height: 38px;
-      font-size: 13.5px;
-      font-weight: 700;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 12px 5px 8px;
+      min-height: 36px;
+      font-size: 13px;
+      font-weight: 600;
       flex-shrink: 0;
     }
 
@@ -301,7 +426,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--ink);
       min-width: 0;
@@ -316,12 +441,72 @@
     .mobile-back-ico {
       width: 30px;
       height: 30px;
-      border-radius: 9px;
-      color: #fff;
+      border-radius: 10px;
+      background: var(--ic-soft, var(--blue-soft));
+      color: var(--ic-color, var(--blue));
+      border: 1px solid color-mix(in srgb, var(--ic-color, var(--blue)) 24%, transparent);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+    }
+
+    /* 1-Tap Horizontal Category Strip (LINE Keyboard Category Bar) */
+    .chat-quick-strip {
+      order: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      padding: 2px 1px 4px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chat-quick-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-cat-chip {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px 6px 8px;
+      min-height: 36px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex: 0 0 auto;
+      gap: 6px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+    }
+
+    .quick-cat-chip .quick-cat-ico {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--ic-soft, var(--blue-soft));
+      color: var(--ic-color, var(--blue));
+      flex-shrink: 0;
+    }
+
+    .quick-cat-chip.active {
+      background: var(--ic-soft, var(--blue-soft));
+      border-color: var(--ic-color, var(--blue));
+      color: var(--ic-color, var(--blue));
+      font-weight: 700;
+      box-shadow: 0 0 0 1px var(--ic-color, var(--blue));
+    }
+
+    .quick-cat-chip.active .quick-cat-ico {
+      background: var(--ic-color, var(--blue));
+      color: #ffffff;
     }
 
     /* 4 Grouped Category Launcher Cards (Step 1) */
@@ -340,15 +525,15 @@
     .mode-tabs-grid {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .cat-group-card {
       background: var(--card);
-      border: 1.5px solid var(--line);
+      border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 12px 12px 14px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      padding: 12px 12px 13px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
     .cat-group-head {
@@ -363,28 +548,28 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--ink);
     }
 
     .cat-group-bar {
-      width: 5px;
-      height: 16px;
+      width: 4px;
+      height: 15px;
       border-radius: 99px;
       display: inline-block;
     }
 
     .cat-group-cnt {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--muted);
     }
 
     .cat-group-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px 8px;
+      gap: 8px 6px;
     }
 
     .mode-tab {
@@ -394,14 +579,18 @@
       justify-content: flex-start;
       gap: 7px;
       background: transparent;
-      border: 2px solid transparent;
+      border: 1.5px solid transparent;
       border-radius: 16px;
-      padding: 6px 4px;
-      min-height: 86px;
+      padding: 8px 4px;
+      min-height: 84px;
       color: var(--ink);
       text-align: center;
       min-width: 0;
-      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mode-tab:hover {
+      background: var(--bg);
     }
 
     .mode-tab:active {
@@ -409,36 +598,57 @@
     }
 
     .mode-tab.active {
-      background: var(--blue-soft);
-      border-color: var(--blue);
+      background: var(--ic-soft, var(--blue-soft));
+      border-color: var(--ic-color, var(--blue));
     }
 
+    /* Micro-Motion Clean Duotone Squircle (zero saturated rainbow glare) */
     .app-icon-squircle {
-      width: 56px;
-      height: 56px;
-      border-radius: 17px;
-      color: #ffffff;
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      background: var(--ico-surface);
+      border: 1.5px solid var(--ico-bd);
+      color: var(--ic-color, var(--blue));
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 14px -3px var(--ic-shadow, rgba(15, 23, 42, 0.25)), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      box-shadow: 0 2px 6px -2px rgba(15, 23, 42, 0.07);
       flex-shrink: 0;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .mode-tab:hover .app-icon-squircle {
+      transform: translateY(-2px);
+      background: var(--ic-soft, var(--blue-soft));
+      border-color: var(--ic-color, var(--blue));
+    }
+
+    .mode-tab.active .app-icon-squircle {
+      background: var(--ic-soft, var(--blue-soft));
+      border-color: var(--ic-color, var(--blue));
+      box-shadow: 0 4px 12px -4px var(--ic-glow, rgba(37, 99, 235, 0.28));
     }
 
     .app-icon-squircle svg {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
     }
 
     .mode-tab span.cat-lbl {
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 600;
       color: var(--ink);
       line-height: 1.2;
       max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+    }
+
+    .mode-tab.active span.cat-lbl {
+      font-weight: 700;
+      color: var(--ic-color, var(--blue));
     }
 
     /* Collapsible Admin Cards & Segmented Tap Buttons (No Dropdowns!) */
@@ -556,23 +766,28 @@
     }
 
     .tap-btn {
-      background: #ffffff;
-      border: 2px solid #dce5ef;
-      border-radius: 14px;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 13px;
       padding: 9px 10px;
       text-align: left;
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--ink);
-      min-height: 54px;
+      min-height: 50px;
       display: flex;
       flex-direction: row;
       align-items: center;
       justify-content: flex-start;
       gap: 9px;
-      line-height: 1.28;
+      line-height: 1.3;
       min-width: 0;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, transform 0.08s ease;
+    }
+
+    .tap-btn:hover {
+      background: var(--bg);
     }
 
     .tap-btn strong {
@@ -581,29 +796,31 @@
       min-width: 0;
       max-width: 100%;
       word-break: break-word;
-      font-weight: 700;
+      font-weight: 500;
     }
 
     .tap-ico {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      background: var(--btn-soft, #eff6ff);
+      background: var(--bg);
       color: var(--btn-accent, var(--blue));
+      border: 1px solid var(--line);
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
 
     .tap-ico svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
     }
 
     .tap-chk {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       border-radius: 50%;
       background: var(--btn-accent, var(--blue));
       color: #fff;
@@ -614,8 +831,8 @@
     }
 
     .tap-chk svg {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
     }
 
     .tap-btn small,
@@ -624,14 +841,20 @@
     }
 
     .tap-btn.active {
-      background: #eff6ff;
+      background: var(--btn-soft, var(--blue-soft));
       border-color: var(--btn-accent, var(--blue));
-      color: #0b1f33;
-      box-shadow: 0 3px 10px rgba(22, 100, 192, 0.16);
+      color: var(--ink);
+      font-weight: 700;
+      box-shadow: 0 0 0 1px var(--btn-accent, var(--blue));
+    }
+
+    .tap-btn.active strong {
+      font-weight: 700;
     }
 
     .tap-btn.active .tap-ico {
-      background: var(--btn-grad, var(--blue));
+      background: var(--btn-accent, var(--blue));
+      border-color: var(--btn-accent, var(--blue));
       color: #ffffff;
     }
 
@@ -946,23 +1169,31 @@
     }
 
     /* =====================================================
-       HIGH-CONTRAST BOLD SEND CARD (CLEAN, ZERO CLUTTER)
+       LINE-STYLE CHAT-COMPOSER (Bubble Canvas + Clean Bottom Bar)
        ===================================================== */
     .live-dock {
       background: var(--card);
       color: var(--ink);
       border-radius: 18px;
       padding: 0;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(12, 34, 56, 0.13);
-      border: 2px solid var(--navy);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--line);
     }
 
     .dock-body {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .chat-canvas-area {
+      background: var(--chat-canvas);
       padding: 11px 12px 12px;
       display: flex;
       flex-direction: column;
       gap: 9px;
+      border-radius: 0 0 17px 17px;
     }
 
     .chat-history-feed {
@@ -971,10 +1202,10 @@
       gap: 4px;
       margin-bottom: 8px;
       background: var(--card);
-      border: 1.5px solid var(--line);
+      border: 1px solid var(--line);
       border-radius: 14px;
       padding: 7px 10px;
-      max-height: 68px;
+      max-height: 64px;
       overflow-y: auto;
       scrollbar-width: none;
     }
@@ -999,10 +1230,10 @@
     }
 
     .chat-sent-bubble {
-      background: #f1f5f9;
-      color: var(--ink);
-      padding: 3px 9px;
-      border-radius: 10px;
+      background: var(--chat-bubble-bg);
+      color: var(--chat-bubble-ink);
+      padding: 3px 10px;
+      border-radius: 12px 12px 3px 12px;
       max-width: 72%;
       white-space: nowrap;
       overflow: hidden;
@@ -1020,12 +1251,43 @@
 
     .chat-draft-label {
       font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 5px;
+      font-weight: 600;
+      color: var(--ink-sub);
+      margin-bottom: 6px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      width: 100%;
+    }
+
+    .chat-room-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .chat-room-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 0 3px rgba(6, 199, 85, 0.22);
+    }
+
+    .chat-cat-pill {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--navy);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .chat-bubble-row {
+      display: flex;
+      justify-content: flex-end;
       width: 100%;
     }
 
@@ -1039,7 +1301,7 @@
       background: var(--navy);
       color: #fff;
       padding: 8px 11px;
-      border-radius: 0;
+      border-radius: 17px 17px 0 0;
     }
 
     .dock-right-tools {
@@ -1050,14 +1312,14 @@
     }
 
     .dock-util-btn {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.14);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 9px;
-      min-height: 32px;
+      min-height: 31px;
       padding: 4px 9px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       white-space: nowrap;
     }
 
@@ -1066,7 +1328,7 @@
       align-items: center;
       gap: 5px;
       background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 2px 7px;
       border-radius: 99px;
       color: #fff;
@@ -1091,59 +1353,111 @@
       cursor: pointer;
     }
 
-    /* Bold High-Contrast Preview Box */
+    /* Authentic LINE-Style Outgoing Chat Bubble Preview */
     .preview-screen {
-      width: 100%;
-      background: #dcfce7;
-      border: 2px solid #22c55e;
-      border-left: 6px solid #06c755;
-      border-radius: 13px;
-      padding: 11px 13px;
-      color: #052e16;
+      width: 96%;
+      background: var(--chat-bubble-bg);
+      border: 1px solid var(--chat-bubble-bd);
+      border-radius: 18px 18px 4px 18px;
+      padding: 10px 13px;
+      color: var(--chat-bubble-ink);
       white-space: pre-wrap;
-      font-size: 15.5px;
-      line-height: 1.48;
-      min-height: 62px;
-      max-height: 148px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      min-height: 58px;
+      max-height: 150px;
       overflow-y: auto;
-      font-weight: 700;
-      box-shadow: 0 2px 8px rgba(6, 199, 85, 0.14);
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
     }
 
     .preview-edit {
       width: 100%;
-      background: #fff;
+      background: var(--card);
       color: var(--ink);
-      border: 2px solid #06c755;
-      border-radius: 13px;
+      border: 1.5px solid var(--green);
+      border-radius: 14px;
       padding: 10px 12px;
-      font-size: 15.5px !important;
+      font-size: 15px !important;
       line-height: 1.48;
-      min-height: 88px;
+      min-height: 86px;
+    }
+
+    /* Clean LINE Composer Action Bar */
+    .composer-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px 12px 12px;
+      background: var(--card);
+      border-top: 1px solid var(--line);
+    }
+
+    .composer-primary-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
     }
 
     .upload-main {
-      background: #fffbeb !important;
-      color: #78350f !important;
-      border: 2px solid #fcd34d !important;
-      font-size: 13.5px;
-      font-weight: 700;
-      border-radius: 12px;
-      min-height: 44px;
+      background: var(--bg) !important;
+      color: var(--ink) !important;
+      border: 1.5px solid var(--line) !important;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 999px;
+      min-height: 46px;
       padding: 6px 12px;
-      width: 100%;
+      width: auto;
+      flex-shrink: 0;
       margin: 0;
-      justify-content: space-between;
+      justify-content: center;
+      gap: 6px;
       white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .upload-main .cam-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-sub);
+    }
+
+    .upload-main.has-photos {
+      background: var(--blue-soft) !important;
+      border-color: var(--blue) !important;
+      color: var(--blue) !important;
+    }
+
+    .upload-main.has-photos .cam-ico {
+      color: var(--blue);
     }
 
     .photo-badge-pill {
-      background: #f59e0b;
-      color: #fff;
-      padding: 2px 9px;
+      background: rgba(15, 23, 42, 0.08);
+      color: var(--ink-sub);
+      padding: 1px 7px;
       border-radius: 99px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
+    }
+
+    .upload-main.has-photos .photo-badge-pill {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .composer-photo-actions {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      width: 100%;
+    }
+
+    .live-dock.has-photos .composer-photo-actions {
+      display: grid;
     }
 
     .upload-help {
@@ -1217,54 +1531,63 @@
     }
 
     .btn-copy-big {
-      background: #1e3a5f;
+      background: var(--navy);
       color: #fff;
       border: 0;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 14px;
-      min-height: 48px;
-      padding: 8px 10px;
-      box-shadow: 0 3px 8px rgba(30, 58, 95, 0.22);
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+      min-height: 40px;
+      padding: 6px 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
     }
 
     .btn-copy-big:disabled {
-      background: #e2e8f0;
-      color: #64748b;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--line);
       box-shadow: none;
     }
 
     .btn-line-big {
-      background: linear-gradient(180deg, #07d15a 0%, #05b34c 100%);
+      flex: 1;
+      background: var(--green);
       color: #fff;
       border: 0;
-      border-radius: 12px;
+      border-radius: 999px;
       font-weight: 700;
       font-size: 14.5px;
-      min-height: 48px;
-      padding: 8px 10px;
-      box-shadow: 0 4px 12px rgba(6, 199, 85, 0.34);
+      min-height: 46px;
+      padding: 8px 16px;
+      box-shadow: 0 4px 12px rgba(6, 199, 85, 0.28);
+    }
+
+    .btn-line-big:hover {
+      filter: brightness(0.96);
     }
 
     .btn-both-big {
-      background: linear-gradient(180deg, #0d9488 0%, #0f766e 100%) !important;
-      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.25) !important;
+      background: #0d9488 !important;
+      font-size: 13px;
+      min-height: 40px;
+      padding: 6px 12px;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.22) !important;
     }
 
     .btn-both-big:disabled {
       background: #f0fdfa !important;
       color: #0f766e !important;
-      border: 2px solid #99f6e4 !important;
+      border: 1.5px solid #99f6e4 !important;
       box-shadow: none !important;
-      opacity: 0.8;
+      opacity: 0.78;
     }
 
-    /* Compact Horizontal Photo Strip inside Live Dock so photos never swallow the screen */
+    /* Compact Horizontal Photo Strip inside Chat Canvas */
     #photoContainer {
       margin: 0;
       padding: 8px;
-      background: #f8fafc;
-      border: 1.5px solid var(--line);
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--line);
       border-radius: 12px;
       color: var(--ink);
     }
@@ -1483,10 +1806,11 @@
     /* =====================================================
        DESKTOP / COMPUTER RESPONSIVE LAYOUT (>= 900px)
        ===================================================== */
-    /* Phone: keep the sticky preview/save dock shorter so more preset buttons stay visible */
+    /* Phone: keep chat bubble preview compact so command buttons stay thumb-reachable */
     @media (max-width: 899px) {
-      .chat-history-feed { max-height: 34px; margin-bottom: 4px; }
-      .preview-screen { max-height: 88px; }
+      .chat-history-feed { max-height: 36px; margin-bottom: 6px; }
+      .chat-canvas-area { padding: 9px 10px 10px; gap: 7px; }
+      .preview-screen { max-height: 96px; font-size: 14px; padding: 9px 11px; }
       .upload-help { margin: 2px 0; }
     }
 
@@ -1509,40 +1833,91 @@
       }
 
       main {
-        padding: 20px 24px 40px;
+        padding: 18px 22px 36px;
       }
 
       .workspace-layout {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 440px;
-        gap: 24px;
+        grid-template-columns: minmax(0, 1fr) 416px;
+        grid-template-areas:
+          "strip dock"
+          "work  dock";
+        gap: 12px 20px;
         align-items: start;
       }
 
+      .chat-quick-strip {
+        grid-area: strip;
+        order: 0;
+        flex-wrap: wrap;
+        overflow: visible;
+        padding: 0;
+        gap: 7px;
+      }
+
+      .workspace-controls {
+        grid-area: work;
+        order: 0;
+      }
+
       .live-dock {
+        grid-area: dock;
         order: 0;
         position: sticky;
-        top: 20px;
+        top: 16px;
+        overflow: hidden;
+      }
+
+      .chat-canvas-area {
+        border-radius: 0;
+        min-height: 220px;
+      }
+
+      .composer-bar {
+        border-radius: 0 0 17px 17px;
       }
 
       .preview-screen {
-        min-height: 170px;
-        max-height: 360px;
-        font-size: 17px;
+        min-height: 150px;
+        max-height: 330px;
+        font-size: 15.5px;
       }
 
-      .mode-tabs-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-
-      .step-1-card {
-        margin-bottom: 6px;
+      .kbd-deck-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+        font-size: 12.5px;
+        color: var(--muted);
       }
 
       .kbd-expand-cats-btn {
+        display: inline-flex;
+        min-height: 30px;
+        padding: 3px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 999px;
+        background: var(--card);
+        color: var(--ink-sub);
+        border: 1px solid var(--line);
+      }
+
+      .mode-tabs-grid {
         display: none;
+      }
+
+      .mode-tabs-grid.grid-expanded {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 8px;
+      }
+
+      .step-1-card {
+        margin-bottom: 0;
       }
 
       .cmd-list {
@@ -1587,18 +1962,26 @@
     [data-theme="dark"] {
       --navy: #0f1c2e;
       --navy-2: #1e3a5f;
-      --blue: #0284c7;
+      --blue: #38bdf8;
       --blue-soft: #0c2d48;
       --blue-border: #38bdf8;
-      --green: #059669;
+      --green: #10b981;
       --green-dark: #34d399;
       --green-soft: #064e3b;
       --ink: #e2e8f0;
       --ink-sub: #94a3b8;
       --muted: #64748b;
-      --line: #1e293b;
+      --line: #23354d;
       --bg: #080f17;
       --card: #111c2d;
+      --chat-canvas: #0b1628;
+      --chat-bubble-bg: #064e3b;
+      --chat-bubble-bd: #10b981;
+      --chat-bubble-ink: #ecfdf5;
+      --composer-bg: rgba(17, 28, 45, 0.96);
+      --composer-bd: #243752;
+      --ico-surface: #162235;
+      --ico-bd: #263a56;
     }
 
     [data-theme="dark"] .modal-sheet {
@@ -1618,10 +2001,16 @@
     [data-theme="dark"] input,
     [data-theme="dark"] select,
     [data-theme="dark"] textarea,
-    [data-theme="dark"] button:not(.primary):not(.green):not(.btn-line-big):not(.btn-copy-big):not(.pair-both):not(.active):not(.upload-main) {
+    [data-theme="dark"] button:not(.primary):not(.green):not(.btn-line-big):not(.btn-copy-big):not(.pair-both):not(.active):not(.upload-main):not(.mode-tab):not(.quick-cat-chip):not(.dock-util-btn) {
       background: #162235;
       color: #e2e8f0;
       border-color: #23354d;
+    }
+
+    [data-theme="dark"] .dock-util-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f1f5f9;
+      border-color: rgba(255, 255, 255, 0.18);
     }
 
     [data-theme="dark"] .status-btn.go.active {
@@ -1661,10 +2050,17 @@
     [data-theme="dark"] .live-dock,
     [data-theme="dark"] .cat-group-card,
     [data-theme="dark"] .mobile-back-bar,
-    [data-theme="dark"] .chat-history-feed {
+    [data-theme="dark"] .chat-history-feed,
+    [data-theme="dark"] .composer-bar {
       background: #111c2d;
       border-color: #263d5c;
       color: #e2e8f0;
+    }
+
+    [data-theme="dark"] .chat-cat-pill {
+      background: rgba(17, 28, 45, 0.85);
+      color: #38bdf8;
+      border: 1px solid #263d5c;
     }
 
     [data-theme="dark"] .mobile-back-btn,
@@ -1674,29 +2070,83 @@
       color: #f8fafc;
     }
 
+    [data-theme="dark"] .mobile-back-ico {
+      background: color-mix(in srgb, var(--ic-color, #38bdf8) 18%, #162235);
+      border-color: color-mix(in srgb, var(--ic-color, #38bdf8) 40%, transparent);
+    }
+
+    [data-theme="dark"] .quick-cat-chip {
+      background: #111c2d;
+      color: #e2e8f0;
+      border-color: #243752;
+    }
+
+    [data-theme="dark"] .quick-cat-chip .quick-cat-ico {
+      background: color-mix(in srgb, var(--ic-color, #38bdf8) 18%, #162235);
+    }
+
+    [data-theme="dark"] .quick-cat-chip.active {
+      background: color-mix(in srgb, var(--ic-color, #38bdf8) 20%, #111c2d);
+      border-color: var(--ic-color, #38bdf8);
+      color: #f8fafc;
+    }
+
     [data-theme="dark"] .tap-btn {
       background: #162235;
       border-color: #243752;
       color: #e2e8f0;
     }
 
+    [data-theme="dark"] .tap-btn:hover {
+      background: #1b2b42;
+    }
+
+    [data-theme="dark"] .tap-ico {
+      background: #0f1a2b;
+      border-color: #243752;
+    }
+
     [data-theme="dark"] .tap-btn.active {
       background: #0c2d48;
       border-color: #38bdf8;
       color: #f0f9ff;
+      box-shadow: 0 0 0 1px #38bdf8;
     }
 
-    [data-theme="dark"] .preview-screen {
-      background: #064e3b;
-      border-color: #10b981;
-      border-left-color: #34d399;
-      color: #ecfdf5;
+    [data-theme="dark"] .tap-btn.active .tap-ico {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
     }
 
     [data-theme="dark"] .upload-main {
-      background: #2b2109 !important;
-      color: #fde68a !important;
-      border-color: #b45309 !important;
+      background: #162235 !important;
+      color: #e2e8f0 !important;
+      border-color: #263d5c !important;
+    }
+
+    [data-theme="dark"] .upload-main .cam-ico {
+      color: #94a3b8;
+    }
+
+    [data-theme="dark"] .photo-badge-pill {
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+    }
+
+    [data-theme="dark"] .upload-main.has-photos {
+      background: #0c2d48 !important;
+      border-color: #38bdf8 !important;
+      color: #bae6fd !important;
+    }
+
+    [data-theme="dark"] .upload-main.has-photos .cam-ico {
+      color: #38bdf8;
+    }
+
+    [data-theme="dark"] .upload-main.has-photos .photo-badge-pill {
+      background: #0284c7;
+      color: #ffffff;
     }
 
     [data-theme="dark"] #photoContainer {
@@ -1706,8 +2156,8 @@
     }
 
     [data-theme="dark"] .chat-sent-bubble {
-      background: #1e293b;
-      color: #cbd5e1;
+      background: #064e3b;
+      color: #d1fae5;
     }
 
     [data-theme="dark"] .mode-tab {
@@ -1715,9 +2165,19 @@
       border-color: transparent !important;
     }
 
+    [data-theme="dark"] .mode-tab:hover {
+      background: #162235 !important;
+    }
+
     [data-theme="dark"] .mode-tab.active {
-      background: #0c2d48 !important;
-      border-color: #38bdf8 !important;
+      background: color-mix(in srgb, var(--ic-color, #38bdf8) 18%, #111c2d) !important;
+      border-color: var(--ic-color, #38bdf8) !important;
+    }
+
+    [data-theme="dark"] .mode-tab:hover .app-icon-squircle,
+    [data-theme="dark"] .mode-tab.active .app-icon-squircle {
+      background: color-mix(in srgb, var(--ic-color, #38bdf8) 22%, #111c2d);
+      border-color: var(--ic-color, #38bdf8);
     }
 
     [data-theme="dark"] .mode-tab span.cat-lbl,
@@ -1748,6 +2208,14 @@
       --line: #cec8b8;
       --bg: #eae7dc;
       --card: #f9f8f3;
+      --chat-canvas: #dfe5d9;
+      --chat-bubble-bg: #dcfce7;
+      --chat-bubble-bd: #86efac;
+      --chat-bubble-ink: #14331d;
+      --composer-bg: rgba(249, 248, 243, 0.96);
+      --composer-bd: #cec8b8;
+      --ico-surface: #ffffff;
+      --ico-bd: #d5d0c0;
     }
 
     [data-theme="army"] .topic-group,
@@ -1771,13 +2239,45 @@
       --line: #dce3ec;
       --bg: #8cabd9;
       --card: #ffffff;
+      --chat-canvas: #8cabd9;
+      --chat-bubble-bg: #85e249;
+      --chat-bubble-bd: #6bc532;
+      --chat-bubble-ink: #0f172a;
+      --composer-bg: rgba(255, 255, 255, 0.97);
+      --composer-bd: #dce3ec;
+      --ico-surface: #ffffff;
+      --ico-bd: #dce3ec;
+    }
+
+    [data-theme="line"] .chat-draft-label {
+      color: #0f172a;
+    }
+
+    [data-theme="line"] .upload-main,
+    [data-theme="line"] .mobile-back-btn,
+    [data-theme="line"] .tap-ico,
+    [data-theme="line"] .btn-copy-big:disabled {
+      background: #f1f5f9 !important;
+      color: #111827 !important;
+      border-color: #dce3ec !important;
+    }
+
+    [data-theme="line"] .upload-main.has-photos {
+      background: #e6f9ed !important;
+      color: #048a3a !important;
+      border-color: #06c755 !important;
+    }
+
+    [data-theme="line"] .tap-btn:hover,
+    [data-theme="line"] .mode-tab:hover {
+      background: #f8fafc !important;
     }
 
     [data-theme="line"] .preview-screen {
       background: #85e249;
       border-color: #6bc532;
       color: #0f172a;
-      border-radius: 14px 14px 4px 14px;
+      border-radius: 18px 18px 4px 18px;
       font-weight: 600;
     }
   </style>
@@ -1852,6 +2352,9 @@
               <span class="txt">กิจวัตรประจำวัน</span>
             </div>
           </div>
+
+          <!-- 1-TAP CHAT-COMPOSER QUICK CATEGORY STRIP (Mobile Step 2 & Desktop) -->
+          <div id="chatQuickStrip" class="chat-quick-strip" aria-label="สลับหมวดหมู่ด่วน"></div>
 
           <!-- =================================================
                LEFT / TOP COLUMN: STEP 1 (4 กลุ่มไอคอน) -> STEP 2 (คำสั่งรายหมวด)
@@ -2976,10 +3479,10 @@
           </div>
 
           <!-- =================================================
-               HIGH-CONTRAST BOLD SEND CARD (Navy Header + Bold Preview + Original Send Buttons)
+               LINE-STYLE CHAT-COMPOSER (Bubble Canvas + Bottom Composer Bar)
                ================================================= -->
           <div class="live-dock" id="step3Dock">
-            <!-- Deep Navy Header Bar: Time + Edit + Copy + Clear -->
+            <!-- Chat Room Top Bar: Time + Edit + Copy + Clear -->
             <div class="dock-top">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap">
                 <div class="clock-pill">
@@ -2994,69 +3497,79 @@
 
               <div class="dock-right-tools">
                 <button type="button" id="toggleEditBtn" class="dock-util-btn" title="แก้ไขข้อความ">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
                   <span id="toggleEditLabel">แก้</span>
                 </button>
                 <button type="button" id="fastCopyBtn" class="dock-util-btn" title="คัดลอกข้อความ">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                   <span>คัดลอก</span>
                 </button>
                 <button type="button" id="clearComposeBtn" class="dock-util-btn" title="ล้างข้อความและรูป" style="padding:4px 8px">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
                 </button>
               </div>
             </div>
 
-            <!-- Send Card Body -->
+            <!-- Chat Bubble Canvas -->
             <div class="dock-body">
-              <!-- Bold High-Contrast Preview Box -->
-              <div class="chat-draft-wrap">
-                <div class="chat-draft-label">
-                  <span>ข้อความพร้อมส่งเข้า LINE</span>
-                  <span id="chatBubbleCatBadge" style="color:var(--green-dark);font-weight:700">กิจวัตร</span>
+              <div class="chat-canvas-area">
+                <div class="chat-draft-wrap">
+                  <div class="chat-draft-label">
+                    <span class="chat-room-pill">
+                      <span class="chat-room-dot"></span>
+                      <span>พร้อมส่งเข้า LINE</span>
+                    </span>
+                    <span id="chatBubbleCatBadge" class="chat-cat-pill">กิจวัตร</span>
+                  </div>
+                  <div class="chat-bubble-row">
+                    <div id="preview" class="preview-screen" aria-live="polite"></div>
+                  </div>
+                  <textarea id="manualMessage" class="preview-edit" hidden></textarea>
                 </div>
-                <div id="preview" class="preview-screen" aria-live="polite"></div>
-                <textarea id="manualMessage" class="preview-edit" hidden></textarea>
+
+                <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+
+                <section id="photoContainer" hidden>
+                  <div class="row" style="margin-bottom:4px">
+                    <strong id="photoTitle" style="font-size:12.5px">รูปภาพแนบ</strong>
+                    <button type="button" id="removePhoto" class="btn-sm" style="min-height:28px;padding:2px 8px;font-size:12px">ลบทั้งหมด</button>
+                  </div>
+                  <div id="photoGrid"></div>
+                </section>
               </div>
 
-              <!-- Prominent Full-Width Photo Attach Bar -->
-              <button type="button" id="cameraTopBtn" class="upload-main">
-                <span style="display:inline-flex;align-items:center;gap:8px">
-                  <span style="width:28px;height:28px;border-radius:8px;background:#f59e0b;color:#fff;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-                  </span>
-                  <span>แนบรูปภาพประกอบรายงาน</span>
-                </span>
-                <span id="photoBadgeText" class="photo-badge-pill">0/30</span>
-              </button>
+              <!-- LINE-Style Bottom Composer Action Bar (Fixed on Mobile Step 2, Docked on Desktop) -->
+              <div class="composer-bar" id="composerActionBar">
+                <div class="composer-primary-row">
+                  <button type="button" id="cameraTopBtn" class="upload-main" title="แนบรูปภาพประกอบรายงาน">
+                    <span class="cam-ico">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                    </span>
+                    <span class="cam-lbl">รูป</span>
+                    <span id="photoBadgeText" class="photo-badge-pill">0/30</span>
+                  </button>
 
-              <p class="upload-help" id="photoProgress" aria-live="polite">เลือกได้หลายรูปพร้อมกัน • สูงสุด 30 รูปต่อรายงาน</p>
-              <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
-
-              <section id="photoContainer" hidden>
-                <div class="row" style="margin-bottom:4px">
-                  <strong id="photoTitle" style="font-size:12.5px">รูปภาพแนบ</strong>
-                  <button type="button" id="removePhoto" class="btn-sm" style="min-height:28px;padding:2px 8px;font-size:12px">ลบทั้งหมด</button>
+                  <button type="button" id="fastSendLineBtn" class="btn-line-big">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                    <span>ส่งข้อความไป LINE</span>
+                  </button>
                 </div>
-                <div id="photoGrid"></div>
-              </section>
 
-              <!-- Bold High-Contrast ORIGINAL Send Buttons -->
-              <div class="dock-btn-row">
-                <button type="button" id="fastSendLineBtn" class="btn-line-big">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-                  <span>① ส่งข้อความ</span>
-                </button>
-                <button type="button" id="sendPhotosBtn" class="btn-copy-big" disabled>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                  <span id="sendPhotosLabel">② ส่งรูป</span>
-                </button>
+                <!-- Photo follow-up actions (smoothly revealed only when 1+ photos are attached) -->
+                <div class="composer-photo-actions">
+                  <button type="button" id="sendPhotosBtn" class="btn-copy-big" disabled>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                    <span id="sendPhotosLabel">② ส่งรูป</span>
+                  </button>
+                  <button type="button" id="sendBothBtn" class="btn-line-big btn-both-big" disabled>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span>ส่งข้อความ+รูป</span>
+                  </button>
+                </div>
+
+                <p class="upload-help composer-meta-line" id="photoProgress" aria-live="polite">เลือกได้หลายรูปพร้อมกัน • สูงสุด 30 รูปต่อรายงาน</p>
+                <p id="sendModeHint" class="upload-help composer-hint-line"></p>
               </div>
-              <button type="button" id="sendBothBtn" class="btn-line-big btn-both-big" style="width:100%" disabled>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                <span>ส่งข้อความ แล้วตามด้วยรูป</span>
-              </button>
-              <p id="sendModeHint" class="upload-help"></p>
             </div>
           </div>
 
@@ -4700,6 +5213,11 @@
     function updateSendButtons() {
       const b = $('sendPhotosBtn'); if (!b) return;
       const busy = processingPhotos || savingReport, n = photos.length;
+      const dock = $('step3Dock');
+      if (dock) dock.classList.toggle('has-photos', n > 0);
+      const rf = $('reportForm');
+      if (rf) rf.classList.toggle('has-photos', n > 0);
+      if ($('cameraTopBtn')) $('cameraTopBtn').classList.toggle('has-photos', n > 0);
       b.disabled = busy || !n || (!(draft && draft.textSent) && !isIOS());
       const bb = $('sendBothBtn'); if (bb) bb.disabled = busy || !n;
       const fb = $('photoFollowBar');
@@ -4998,7 +5516,7 @@
       $('toggleCatGridModeBtn').textContent = catGridExpanded ? 'ย่อแถบหมวด' : 'กางหมวดทั้งหมด';
     };
 
-    // Clean Lucide-style inline SVG icon set (zero raw emojis)
+    // Modern Micro-Motion Duotone SVG icon set (zero external image/icon dependencies)
     const SR_ICONS = {
       sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
       clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -5031,8 +5549,50 @@
       xCircle: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>'
     };
 
-    function srSvg(name, size = 20) {
-      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">${SR_ICONS[name] || SR_ICONS.clipboard}</svg>`;
+    const SR_ICON_DUO = {
+      sun: '<circle cx="12" cy="12" r="4.3" fill="currentColor" fill-opacity="0.24" stroke="none"/>',
+      clock: '<circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.16" stroke="none"/>',
+      droplet: '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" fill="currentColor" fill-opacity="0.22" stroke="none"/>',
+      flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" fill="currentColor" fill-opacity="0.22" stroke="none"/>',
+      phone: '<rect width="14" height="20" x="5" y="2" rx="2" fill="currentColor" fill-opacity="0.16" stroke="none"/>',
+      users: '<circle cx="9" cy="7" r="4" fill="currentColor" fill-opacity="0.22" stroke="none"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2z" fill="currentColor" fill-opacity="0.16" stroke="none"/>',
+      route: '<circle cx="6" cy="19" r="3" fill="currentColor" fill-opacity="0.24" stroke="none"/><circle cx="18" cy="5" r="3" fill="currentColor" fill-opacity="0.24" stroke="none"/>',
+      book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" fill="currentColor" fill-opacity="0.16" stroke="none"/>',
+      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="currentColor" fill-opacity="0.20" stroke="none"/>',
+      box: '<polygon points="12,2.4 20.6,7.2 12,12 3.4,7.2" fill="currentColor" fill-opacity="0.24" stroke="none"/>',
+      med: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="currentColor" fill-opacity="0.20" stroke="none"/>',
+      calendar: '<rect width="18" height="6" x="3" y="4" rx="2" fill="currentColor" fill-opacity="0.24" stroke="none"/>',
+      sparkles: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" fill="currentColor" fill-opacity="0.22" stroke="none"/>',
+      heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="currentColor" fill-opacity="0.22" stroke="none"/>',
+      clipboard: '<rect width="16" height="18" x="4" y="4" rx="2" fill="currentColor" fill-opacity="0.14" stroke="none"/>',
+      alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" fill="currentColor" fill-opacity="0.22" stroke="none"/>',
+      moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" fill="currentColor" fill-opacity="0.22" stroke="none"/>',
+      lock: '<rect width="18" height="11" x="3" y="11" rx="2" fill="currentColor" fill-opacity="0.20" stroke="none"/>',
+      unlock: '<rect width="18" height="11" x="3" y="11" rx="2" fill="currentColor" fill-opacity="0.20" stroke="none"/>',
+      truck: '<rect width="12" height="11" x="2" y="6" rx="2" fill="currentColor" fill-opacity="0.16" stroke="none"/>',
+      megaphone: '<path d="m3 11 18-5v12L3 14v-3z" fill="currentColor" fill-opacity="0.20" stroke="none"/>',
+      xCircle: '<circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.16" stroke="none"/>'
+    };
+
+    const SR_ICON_ANIM = {
+      sun: 'sr-anim-spin',
+      clock: 'sr-anim-wiggle',
+      phone: 'sr-anim-wiggle',
+      alert: 'sr-anim-wiggle',
+      megaphone: 'sr-anim-wiggle',
+      flag: 'sr-anim-wave',
+      sparkles: 'sr-anim-beat',
+      shield: 'sr-anim-beat',
+      med: 'sr-anim-beat',
+      heart: 'sr-anim-beat'
+    };
+
+    function srSvg(name, size = 20, opts = {}) {
+      const useDuo = opts.duo !== false && name !== 'check';
+      const animCls = opts.anim ? (' ' + (SR_ICON_ANIM[name] || 'sr-anim-float')) : '';
+      const sw = name === 'check' ? '2.8' : '1.95';
+      const duo = useDuo ? (SR_ICON_DUO[name] || '') : '';
+      return `<svg class="sr-ico-svg${animCls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${duo}${SR_ICONS[name] || SR_ICONS.clipboard}</svg>`;
     }
 
     const CAT_STYLE_MAP = {
@@ -5120,10 +5680,10 @@
           const icoName = btn.dataset.ico || st.ico;
           const icoEl = document.createElement('span');
           icoEl.className = 'tap-ico';
-          icoEl.innerHTML = srSvg(icoName, 18);
+          icoEl.innerHTML = srSvg(icoName, 17, { duo: true, anim: true });
           const chkEl = document.createElement('span');
           chkEl.className = 'tap-chk';
-          chkEl.innerHTML = srSvg('check', 12);
+          chkEl.innerHTML = srSvg('check', 11, { duo: false });
           btn.prepend(icoEl);
           btn.append(chkEl);
         });
@@ -5146,6 +5706,13 @@
       document.querySelectorAll('#catGrid .mode-tab').forEach(b => {
         b.classList.toggle('active', b.dataset.cat === cat);
       });
+      document.querySelectorAll('#chatQuickStrip .quick-cat-chip').forEach(ch => {
+        const isOn = ch.dataset.cat === cat;
+        ch.classList.toggle('active', isOn);
+        if (isOn) {
+          try { ch.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch (_) {}
+        }
+      });
 
       ALL_CATS.forEach(c => {
         $('panel-' + c).hidden = (c !== (ALL_CATS.includes(cat)?cat:'custom'));
@@ -5159,7 +5726,7 @@
         if ($('kbdActiveCatLabel')) $('kbdActiveCatLabel').textContent = shortName;
         if ($('chatBubbleCatBadge')) $('chatBubbleCatBadge').textContent = shortName;
         if ($('mobileBackTitle')) {
-          $('mobileBackTitle').innerHTML = `<span class="mobile-back-ico" style="background:${st.grad}">${srSvg(st.ico, 16)}</span><span class="txt">${displayName}</span>`;
+          $('mobileBackTitle').innerHTML = `<span class="mobile-back-ico" style="--ic-color:${st.color};--ic-soft:${st.soft}">${srSvg(st.ico, 16, { duo: true, anim: true })}</span><span class="txt">${displayName}</span>`;
         }
       }
 
@@ -5182,7 +5749,7 @@
       const catHeader = panel.querySelector('.cat-header');
       const head = catHeader.querySelector('.step-badge');
       const displayTitle = (cat === 'flag' && cfg?.name === 'ธงและสภาพอากาศ') ? 'ธงสีตาม มว.แพทย์' : (cfg?.name || '');
-      head.innerHTML = `<span class="mobile-back-ico" style="background:${st.grad};width:26px;height:26px;border-radius:8px">${srSvg(st.ico, 15)}</span><span>${displayTitle}</span>`;
+      head.innerHTML = `<span class="mobile-back-ico" style="--ic-color:${st.color};--ic-soft:${st.soft};width:28px;height:28px;border-radius:9px">${srSvg(st.ico, 16, { duo: true, anim: true })}</span><span>${displayTitle}</span>`;
 
       drawExtraTemplates(cfg, panel);
 
@@ -5281,8 +5848,11 @@
           const b = elem('button', undefined, 'mode-tab');
           b.type = 'button';
           b.dataset.cat = c.id;
+          b.style.setProperty('--ic-color', st.color);
+          b.style.setProperty('--ic-soft', st.soft);
+          b.style.setProperty('--ic-glow', st.shadow);
           const shortLabel = (KNOWN_STD_CAT_NAMES.has(c.name) && SHORT_CAT_NAMES[c.id]) ? SHORT_CAT_NAMES[c.id] : c.name;
-          b.innerHTML = `<span class="app-icon-squircle" style="background:${st.grad};--ic-shadow:${st.shadow}">${srSvg(st.ico, 26)}</span><span class="cat-lbl">${shortLabel}</span>`;
+          b.innerHTML = `<span class="app-icon-squircle">${srSvg(st.ico, 24, { duo: true, anim: true })}</span><span class="cat-lbl">${shortLabel}</span>`;
           b.onclick = () => setCategory(c.id, true);
           inner.append(b);
         });
@@ -5300,6 +5870,27 @@
       const extraCats = active.filter(c => !groupedIds.has(c.id));
       if (extraCats.length) {
         buildGroupCard('หมวดเพิ่มเติม', '#0f766e', extraCats);
+      }
+
+      // Build 1-Tap Horizontal Chat-Composer Quick Category Strip (Mobile Step 2 & Desktop)
+      const qStrip = $('chatQuickStrip');
+      if (qStrip) {
+        qStrip.replaceChildren();
+        const ordered = [];
+        CAT_GROUPS.forEach(g => g.ids.forEach(id => { const item = activeMap.get(id); if (item) ordered.push(item); }));
+        extraCats.forEach(item => ordered.push(item));
+        ordered.forEach(c => {
+          const st = getCatStyle(c.id, c.color);
+          const shortLabel = (KNOWN_STD_CAT_NAMES.has(c.name) && SHORT_CAT_NAMES[c.id]) ? SHORT_CAT_NAMES[c.id] : c.name;
+          const ch = elem('button', undefined, 'quick-cat-chip');
+          ch.type = 'button';
+          ch.dataset.cat = c.id;
+          ch.style.setProperty('--ic-color', st.color);
+          ch.style.setProperty('--ic-soft', st.soft);
+          ch.innerHTML = `<span class="quick-cat-ico">${srSvg(st.ico, 15, { duo: true, anim: true })}</span><span>${shortLabel}</span>`;
+          ch.onclick = () => setCategory(c.id, true);
+          qStrip.append(ch);
+        });
       }
 
       const filter=$('historyCat'), prev=filter.value;
