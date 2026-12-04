@@ -8,12 +8,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="SMART REPORT">
+  <meta name="apple-mobile-web-app-title" content="ฟSMART REPORT">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#0c2238">
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
-  <title>SMART REPORT V1.1.3 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
+  <title>SMART REPORT V1.1.4 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3974,7 +3974,7 @@
     function applyUnitConfigToUI() {
       unitName = unitConfig.unitName || 'ร้อย 5 พัน 4';
       $('unitNameLabel').textContent = unitName;
-      document.title = `SMART REPORT V1.1.3 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
+      document.title = `SMART REPORT V1.1.4 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
 
       if ($('gunTotal')) $('gunTotal').value = unitConfig.gunTotal || 188;
       if ($('gunCheckBtnLabel')) $('gunCheckBtnLabel').textContent = `เช็คปืน ${unitConfig.gunTotal || 188} กระบอก`;
@@ -5226,13 +5226,12 @@
       const photoLbl = $('sendPhotosLabel') || b;
       photoLbl.textContent = (draft && draft.photosShared) ? '② ส่งรูปอีกครั้ง (' + n + ')' : '② ส่งรูป' + (n ? ' (' + n + ')' : '');
       const bothLbl = $('sendBothLabel');
-      if (bothLbl) bothLbl.textContent = (!demo && iphoneMultiPhoto(n)) ? '① ส่งข้อความก่อน' : 'ส่งข้อความ+รูป';
+      if (bothLbl) bothLbl.textContent = 'ส่งข้อความ+รูป';
       $('sendModeHint').textContent = !n
         ? ''
-        : (!demo && iphoneMultiPhoto(n))
-          ? 'iPhone: ส่งข้อความก่อน แล้วกลับมากด ② ส่งรูปทั้งหมดพร้อมกัน (LINE เป็นผู้จัดกลุ่มรูปเอง)'
         : liffMode()
           ? 'ส่งเข้ากลุ่มที่เปิดหน้านี้ทันที • ⚡ ส่งข้อความแล้วตามด้วยรูปในการกดครั้งเดียว หรือแยกกดทีละปุ่ม ①②'
+          : (/iPhone/i.test(navigator.userAgent) && n > 1) ? 'iPhone: กดส่งข้อความ+รูป เพื่อแชร์ทั้งชุดในคำขอเดียว หรือเลือกส่งข้อความและรูปแยกกัน • LINE เป็นผู้จัดกลุ่มรูปเอง'
           : (isAndroid() && androidOrder() === 'photos') ? 'Android: ⚡ ส่งรูปก่อน แล้วในแชท LINE กดค้างช่องพิมพ์ → วาง (ระบบคัดลอกข้อความให้แล้ว) → ส่ง' : 'เปิด LINE ให้เลือกกลุ่มและกดส่งเอง • ⚡ เปิด LINE ส่งข้อความก่อน แล้วกลับมากดส่งรูปต่อ';
     }
     async function openPhotoFallback(imgs) {
@@ -5318,8 +5317,6 @@
 
     // iPhone/iPad: LINE accepts text + photos from one share. Android: LINE keeps only the photos, so Android uses the text-then-photos flow below.
     const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    // iPhone-only trial: separate text from a single multi-file share request. LINE controls the final image grouping.
-    function iphoneMultiPhoto(count) { return /iPhone/i.test(navigator.userAgent) && count > 1; }
     function precheckReport() { // same checks as savePreparedReport, run BEFORE the share sheet opens
       const numbers = (['duty','med','leave'].includes(currentCat) || (currentCat === 'phone' && !phoneSwapMode && !phoneSwapOverride)) ? [...new Set(ids().map(normalizeToken))] : [];
       if (numbers.some(x => !/^\d{3}$/.test(x))) throw Error('หมายเลขต้องเป็นเลข 3 หลัก');
@@ -5368,17 +5365,6 @@
     async function handleSendBoth() {
       if (savingReport || processingPhotos) return;
       if (!photos.length) return toast('ยังไม่ได้แนบรูป — ใช้ปุ่ม ① ส่งข้อความ');
-      // On iPhone only, multiple photos must use a fresh, files-only share tap after the text step.
-      // Never clear photos or automatically open a second share sheet here.
-      if (!demo && iphoneMultiPhoto(photos.length)) {
-        await handleFastSend();
-        if (draft && draft.textSent && !draft.photosShared) {
-          draft.followPrompt = true;
-          updateSendButtons();
-          highlightFollowPhotoBtns();
-        }
-        return;
-      }
       if (!demo && !liffMode() && isIOS() && !restrictedShare({ activity: 'CAT:' + currentCat }) && typeof navigator.share === 'function' && !sharePolicyBlocked()) {
         const text = reportText();
         if (!text) return toast('กรุณากรอกข้อความ');
@@ -7135,10 +7121,6 @@
       if(!allowed)$('browserFallback').hidden=true;
       for(const id of ['nativeShare','copy','lineShare','browserOpenLine','browserCopyText','browserManualText']){if(sentMode)$(id).hidden=true;else if(id.startsWith('browser'))$(id).hidden=false;}
       const hasPhotos=preparedFiles.length>0;
-      if (allowed && !demo && !sentMode && iphoneMultiPhoto(preparedFiles.length) && shareReady && !shareBusy) {
-        $('nativeShare').textContent='① 💬 ส่งข้อความก่อน (iPhone)';
-        $('browserShareMode').textContent='iPhone: ส่งข้อความก่อน แล้วกลับมาแชร์เฉพาะรูปทั้งหมดในชุดเดียว • LINE อาจยังแยกรูป';
-      }
       $('lineShare').textContent=hasPhotos?'① 💬 ส่งข้อความก่อน (เปิด LINE)':'💬 เปิด LINE (ข้อความเท่านั้น)';
       $('shareFilesOnly').textContent=hasPhotos?(sentMode?'📷 ส่งรูป (เลือกกลุ่มเดียวกับข้อความ)':'② 📷 ส่งรูปต่อ (เลือกกลุ่มเดิม)'):'📷 แชร์เฉพาะรูปแนบ';
       $('shareFallbackHint').textContent=sentMode?'ข้อความส่งแล้ว • กดแชร์เฉพาะรูปแนบ หรือบันทึกรูปลงเครื่องแล้วแนบใน LINE เอง ตรวจสอบห้องปลายทางทุกครั้ง':FALLBACK_HINT;
@@ -7234,8 +7216,6 @@
     }
     $('nativeShare').onclick=()=>{
       if(!mayTransfer())return;
-      // Same iPhone-only policy for the existing share dialog. Do not send a mixed text/files payload.
-      if(!demo && iphoneMultiPhoto(preparedFiles.length))return $('lineShare').onclick();
       const data={text:String(activeReport.message||'')};
       if(preparedFiles.length)data.files=preparedFiles.slice();
       const route=currentBrowserRoute();
