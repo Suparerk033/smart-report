@@ -3624,7 +3624,7 @@
                   </button>
                 </div>
 
-                <p class="upload-help composer-meta-line" id="photoProgress" aria-live="polite">เลือกได้หลายรูปพร้อมกัน • สูงสุด 30 รูปต่อรายงาน</p>
+                <p class="upload-help composer-meta-line" id="photoProgress" aria-live="polite">ส่งหลายรูปเป็นกรอบรวมแท้: กด "ส่งข้อความไป LINE" แล้วเลือกรูปหลายใบในห้องแชท LINE ได้เลย</p>
                 <p id="sendModeHint" class="upload-help composer-hint-line"></p>
               </div>
             </div>
@@ -3781,7 +3781,7 @@
           <div class="cfg-acc-body">
             <div id="photoMergeBox" style="border-bottom:1px dashed var(--line);padding-bottom:10px">
               <strong style="display:block;margin-bottom:4px;color:var(--navy)">รูปแบบการส่งเมื่อแนบหลายรูป</strong>
-              <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)">รวมหลายรูปเป็นภาพกริด 1 ใบ เพื่อไม่ให้แอป LINE แยกส่งทีละบับเบิล</p>
+              <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)">แนะนำ: หากต้องการกรอบรวมรูปแท้ของ LINE (กดปัดทีละใบ/สร้างอัลบั้มได้) ให้กด "ส่งข้อความไป LINE" โดยไม่ต้องแนบรูปในเว็บ แล้วเลือกรูปหลายใบในห้องแชท LINE โดยตรง • ส่วนตัวเลือกนี้ใช้เมื่อแนบรูปจากหน้าเว็บ:</p>
               <select id="photoMergeSel" style="width:100%">
                 <option value="grid">รวมเป็นภาพกริด 1 ใบ (แนะนำ — ไม่แยกรูป)</option>
                 <option value="separate">ส่งแยกทีละรูป (ต้นฉบับ)</option>
@@ -5524,9 +5524,11 @@
       if (bothLbl) {
         bothLbl.textContent = mergedMode ? 'ส่งข้อความ+ภาพรวม' : 'ส่งข้อความ+รูป';
       }
-      $('sendModeHint').textContent = liffMode()
-        ? 'ส่งเข้ากลุ่มที่เปิดหน้านี้ทันที • ⚡ ส่งข้อความแล้วตามด้วยรูปในการกดครั้งเดียว หรือแยกกดทีละปุ่ม ①②'
-        : (isAndroid() && androidOrder() === 'photos') ? 'Android: ⚡ ส่งรูปก่อน แล้วในแชท LINE กดค้างช่องพิมพ์ → วาง (ระบบคัดลอกข้อความให้แล้ว) → ส่ง' : 'เปิด LINE ให้เลือกกลุ่มและกดส่งเอง • ⚡ เปิด LINE ส่งข้อความก่อน แล้วกลับมากดส่งรูปต่อ';
+      $('sendModeHint').textContent = !n
+        ? ''
+        : liffMode()
+          ? 'ส่งเข้ากลุ่มที่เปิดหน้านี้ทันที • ⚡ ส่งข้อความแล้วตามด้วยรูปในการกดครั้งเดียว หรือแยกกดทีละปุ่ม ①②'
+          : (isAndroid() && androidOrder() === 'photos') ? 'Android: ⚡ ส่งรูปก่อน แล้วในแชท LINE กดค้างช่องพิมพ์ → วาง (ระบบคัดลอกข้อความให้แล้ว) → ส่ง' : 'เปิด LINE ให้เลือกกลุ่มและกดส่งเอง • ⚡ เปิด LINE ส่งข้อความก่อน แล้วกลับมากดส่งรูปต่อ';
     }
     async function openPhotoFallback(imgs) {
       const shareImgs = getSharePhotoImages(imgs);
@@ -5748,9 +5750,9 @@
       if (localShareDraft && !window.confirm('ยังมีรูปชั่วคราวของรายงานก่อนหน้า หากสร้างรายงานใหม่ รูปชุดเดิมจะไม่สามารถเปิดแชร์จากเว็บได้ ต้องการทำต่อหรือไม่?')) return;
       const text = reportText();
       if (!text) return toast('กรุณากรอกข้อความ');
-      if (!demo && !liffMode() && isIOS() && typeof navigator.share === 'function' && !sharePolicyBlocked() && !restrictedShare({activity:'CAT:'+currentCat}) && !savingReport) {
-        const text = reportText();
-        if (!text) return toast('กรุณากรอกข้อความ');
+      // Only use iOS native share sheet for text when photos are ALSO attached inside web.html.
+      // For text-only (Mode 2: attach multiple photos natively inside LINE), open the LINE app directly via line.me so iPhone jumps straight into the LINE chat room!
+      if (!demo && !liffMode() && isIOS() && photos.length > 0 && typeof navigator.share === 'function' && !sharePolicyBlocked() && !restrictedShare({activity:'CAT:'+currentCat}) && !savingReport) {
         try { precheckReport(); } catch (e) { return toast(e.message); }
         if (canNative({ text })) return sendTextFirstNative(text);
       }
@@ -5758,15 +5760,20 @@
         if (!window.confirm('ส่งข้อความนี้เข้ากลุ่ม LINE ที่เปิดหน้านี้ ในนามบัญชี LINE ของคุณ?\n(ถามครั้งเดียวต่อการเปิดหน้านี้)')) return;
         liffConsented = true;
       }
-      savingReport = true;
       const snapshot = photos.slice();
-      if(restrictedShare({activity:'CAT:'+currentCat}) && snapshot.length && !window.confirm('หมวดนี้บันทึกเฉพาะข้อความภายใน รูปใหม่ไม่บันทึกและไม่เปิดแชร์ LINE ต้องการบันทึกต่อหรือไม่?')) {savingReport=false;return;}
+      if (restrictedShare({activity:'CAT:'+currentCat}) && snapshot.length && !window.confirm('หมวดนี้บันทึกเฉพาะข้อความภายใน รูปใหม่ไม่บันทึกและไม่เปิดแชร์ LINE ต้องการบันทึกต่อหรือไม่?')) return;
+      try { precheckReport(); } catch (e) { return toast(e.message); }
+      savingReport = true;
       updatePhotoControls();
       try {
-        // Speed: the LINE window opens inside the tap; the report is saved while the user is already in LINE.
-        const earlyOpened = !demo && !liffMode() && !lineAutoOn && !isIOS() && !restrictedShare({activity:'CAT:'+currentCat});
+        const canDirectOpenLine = !demo && !liffMode() && !lineAutoOn && !restrictedShare({activity:'CAT:'+currentCat});
+        const earlyOpened = canDirectOpenLine && (!isIOS() || snapshot.length === 0);
+        // Fire-and-forget clipboard backup so text is always ready even if user switches groups manually
+        if (earlyOpened) { try { navigator.clipboard.writeText(String(text)).catch(() => {}); } catch (_) {} }
+        // Start saving to server BEFORE switching to LINE app so iOS/Android dispatches the request immediately
+        const savePromise = savePreparedReport(text, snapshot);
         if (earlyOpened) openLineWithText(text);
-        const r = await savePreparedReport(text, snapshot);
+        const r = await savePromise;
         pendingSave = null;
         if (!history.some(x => x.id === r.id)) history.unshift(r);
         renderChatHistoryFeed();
@@ -5791,12 +5798,12 @@
           await openShare(r, snapshot);
         }
         updateSendButtons();
-        const more = snapshot.length ? ' • กด ② ส่งรูปต่อ' : '';
+        const more = snapshot.length ? ' • กด ② ส่งรูปต่อ' : ' • แตะปุ่มรูปในแชท LINE เพื่อแนบหลายรูปเป็นกรอบรวมแท้';
         toast(how === 'demo' ? 'บันทึกตัวอย่างแล้ว — ไม่มีการส่ง LINE จริง'
           : (how === 'liff' || how === 'bot') ? '✅ ส่งข้อความเข้ากลุ่มแล้ว' + more
           : how === 'liffFailed' ? 'ส่งตรงเข้ากลุ่มไม่สำเร็จ จึงเปิด LINE ให้แทน • เลือกกลุ่มและกดส่ง' + more
           : how === 'needTap' ? 'บันทึกแล้ว • กด "① ส่งข้อความก่อน" ในหน้าต่างที่เปิดขึ้น'
-          : 'เปิด LINE แล้ว • เลือกกลุ่มและกดส่งข้อความ' + more);
+          : 'เปิดแอป LINE แล้ว • เลือกกลุ่ม กดส่งข้อความ' + more);
       } catch (e) {
         autoClockEnabled = false;
         toast((e.message || 'บันทึกไม่สำเร็จ') + ' — กดบันทึกอีกครั้งเพื่อทำต่อ');
@@ -6844,11 +6851,11 @@
         if (mergingPhotos && photos.length >= 2) {
           $('photoProgress').textContent = 'กำลังรวม ' + photos.length + ' รูปเป็นภาพกริด 1 ใบ...';
         } else if (photos.length >= 2 && isPhotoMergeActive() && mergedPhotoDataUrl) {
-          $('photoProgress').textContent = 'แนบแล้ว ' + photos.length + ' รูป • รวมเป็น 1 ภาพพร้อมส่งเข้า LINE ไม่แยกบับเบิล';
+          $('photoProgress').textContent = 'แนบแล้ว ' + photos.length + ' รูป • รวมเป็น 1 ภาพพร้อมส่งเข้า LINE';
         } else {
           $('photoProgress').textContent = photos.length
             ? 'แนบแล้ว ' + photos.length + ' รูป • สูงสุด 30 รูป'
-            : 'เลือกได้หลายรูปพร้อมกัน • สูงสุด 30 รูปต่อรายงาน';
+            : 'ส่งหลายรูปเป็นกรอบรวมแท้: กด "ส่งข้อความไป LINE" แล้วเลือกรูปหลายใบในห้องแชท LINE ได้เลย';
         }
       }
     }
