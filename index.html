@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0c2238">
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
-  <title>SMART REPORT V1.1.1 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
+  <title>SMART REPORT V1.1.2 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3723,13 +3723,10 @@
           <summary>📷 ตั้งค่าการส่งรูป & Android</summary>
           <div class="cfg-acc-body">
             <div id="photoBatchBox">
-              <strong style="display:block;margin-bottom:4px;color:var(--navy)">ส่งรูปครั้งละกี่รูป</strong>
-              <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)">ค่าเริ่มต้นส่งทั้งหมดทีเดียว ถ้า LINE รับรูปไม่ครบให้ลดจำนวนลง</p>
-              <select id="photoBatchSel" style="width:100%">
+              <strong style="display:block;margin-bottom:4px;color:var(--navy)">ส่งรูปทั้งหมดพร้อมกัน</strong>
+              <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)">ส่งไฟล์รูปทั้งหมดในคำขอแชร์เดียว สูงสุด 30 รูป ไม่แบ่งชุด หากแชร์ไม่ได้ให้แนบรูปทั้งหมดใน LINE เอง การจัดกลุ่มรูปขึ้นอยู่กับ LINE</p>
+              <select id="photoBatchSel" style="width:100%" disabled>
                 <option value="30">ทั้งหมดทีเดียว (สูงสุด 30 รูป)</option>
-                <option value="20">ครั้งละ 20 รูป</option>
-                <option value="10">ครั้งละ 10 รูป</option>
-                <option value="5">ครั้งละ 5 รูป</option>
               </select>
             </div>
 
@@ -3977,7 +3974,7 @@
     function applyUnitConfigToUI() {
       unitName = unitConfig.unitName || 'ร้อย 5 พัน 4';
       $('unitNameLabel').textContent = unitName;
-      document.title = `SMART REPORT V1.1.1 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
+      document.title = `SMART REPORT V1.1.2 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
 
       if ($('gunTotal')) $('gunTotal').value = unitConfig.gunTotal || 188;
       if ($('gunCheckBtnLabel')) $('gunCheckBtnLabel').textContent = `เช็คปืน ${unitConfig.gunTotal || 188} กระบอก`;
@@ -5258,13 +5255,13 @@
           await navigator.share({ files });
           if (draft) { draft.photosShared = true; persistDraft(); }
           updateSendButtons();
-          toast('เปิดเมนูแชร์รูป ' + imgs.length + ' รูปแล้ว • เลือกกลุ่มเดียวกับข้อความ แล้วกดส่งใน LINE • ตรวจว่ารูปครบ' + (imgs.length > 9 ? ' (ไม่ครบ: ลดที่ ⚙️ ตั้งค่า → ส่งรูปครั้งละ)' : '') + ' • เสร็จแล้วกด "ลบทั้งหมด"');
+          toast('ส่งคำขอแชร์รูปทั้งหมด ' + imgs.length + ' รูปในชุดเดียวแล้ว • ตรวจใน LINE ว่ารูปครบและเข้ากลุ่มถูกต้อง • หากไม่ครบให้แนบใน LINE เอง • เสร็จแล้วกด "ลบทั้งหมด"');
         } catch (e) {
           if (e.name === 'AbortError') toast('ยกเลิกการแชร์รูป'); else await openPhotoFallback(imgs);
         }
         return;
       }
-      await openPhotoFallback(imgs); // more than 5 photos or no file sharing here: batches / save-to-device options
+      await openPhotoFallback(imgs); // unsupported full-set share: manual attachment fallback, never split automatically
     }
 
     // Remember the login for this browser TAB only (sessionStorage: not shared with other pages on github.io, gone when the tab closes).
@@ -5289,11 +5286,9 @@
       catch (e) { token = ''; clearSession(); hint.textContent = old; }
     }
 
-    // How many photos go into ONE share. LINE's per-share limit is not documented, so this is adjustable (default: everything at once).
-    const PHOTO_BATCH_KEY = 'sr_photo_batch';
-    function photoBatchSize() { try { const v = parseInt(localStorage.getItem(PHOTO_BATCH_KEY), 10); if ([5, 10, 20, 30].includes(v)) return v; } catch (_) {} return 30; }
+    // Group all local photos into ONE Web Share request. Ignore old saved batch preferences.
+    function photoBatchSize() { return MAX_PHOTOS; }
     $('photoBatchSel').value = String(photoBatchSize());
-    $('photoBatchSel').onchange = () => { try { localStorage.setItem(PHOTO_BATCH_KEY, $('photoBatchSel').value); } catch (_) {} toast('ตั้งส่งรูปครั้งละ ' + $('photoBatchSel').value + ' รูปแล้ว'); };
 
     function isAndroid() { return /Android/i.test(navigator.userAgent); }
     const ANDROID_ORDER_KEY = 'sr_android_order2'; // new key on purpose: old saved choices must not override the new default
@@ -7178,11 +7173,7 @@
         else{
           $('imageShareInfo').textContent='ข้อความจริง + รูปแนบ '+images.length+' รูป • ไม่สร้างภาพข้อความและไม่บันทึกรูปใหม่ลง Drive';
           $('shareFallback').hidden=!images.length;
-          for(let i=0,B=photoBatchSize();i<preparedFiles.length;i+=B){
-            if(preparedFiles.length<=B)break;
-            const files=preparedFiles.slice(i,i+B),b=elem('button',`แชร์รูป ${i+1}–${i+files.length}`,'btn-sm');b.type='button';
-            b.onclick=()=>transferShare({files},'รูปชุด '+(i+1)+'–'+(i+files.length));$('shareBatches').append(b);
-          }
+          // All prepared files are shared together; no split-batch buttons.
           shareStatus(shareMissing?'รูปเดิมไม่ได้เก็บไว้ • ใช้คัดลอกข้อความหรือเปิด LINE ได้เท่านั้น':demo?'โหมดทดลอง — ไม่ส่ง LINE จริง':sharePolicyBlocked()?'เบราว์เซอร์แจ้งว่าหน้านี้ถูกจำกัด Web Share • ใช้เปิด LINE หรือบันทึกรูปเอง':'พร้อมให้ตรวจสอบและกดแชร์ • LINE อาจรับข้อความหรือรูปเพียงอย่างเดียว');
         }
         $('sharePhotoStatus').textContent=shareMissing?`เดิมมีรูปแนบ ${expected} รูป • ไม่ได้เก็บรูปในระบบ`:`รูปแนบพร้อม ${images.length} รูป`;
@@ -7207,7 +7198,7 @@
       if(demo){shareAlert('ทดลองแชร์ '+label+' — ไม่ส่ง LINE จริง');return;}
       if(typeof navigator.share!=='function'){shareAlert('เครื่องหรือเบราว์เซอร์นี้ไม่มี Web Share API\nใช้เปิด LINE (ข้อความเท่านั้น) แล้วแนบรูปใน LINE เอง');return;}
       if(sharePolicyBlocked()){shareAlert('Web Share ถูกจำกัดในหน้านี้ (Permissions Policy / iframe)\nใช้เปิด LINE เพื่อส่งข้อความ แล้วบันทึกรูปแนบลงเครื่องและแนบใน LINE เอง');return;}
-      if(data.files?.length&&!canNative({files:data.files})){shareAlert('เบราว์เซอร์ไม่รองรับการแชร์ไฟล์ชุดนี้ (canShare = false)\nลองแชร์รูปเป็นชุดเล็ก หรือบันทึกรูปแล้วแนบใน LINE เอง');return;}
+      if(data.files?.length&&!canNative({files:data.files})){shareAlert('เบราว์เซอร์ไม่รองรับการแชร์ไฟล์ชุดนี้ (canShare = false)\nบันทึกรูปแล้วเลือกแนบทั้งหมดพร้อมกันใน LINE เอง');return;}
       shareBusy=true;shareControls();shareStatus('กำลังเปิดเมนูแชร์…');
       try{
         // Call immediately in click activation; no RPC, copy or file conversion before share.
