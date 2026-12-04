@@ -5231,7 +5231,7 @@
         ? ''
         : liffMode()
           ? 'ส่งเข้ากลุ่มที่เปิดหน้านี้ทันที • ⚡ ส่งข้อความแล้วตามด้วยรูปในการกดครั้งเดียว หรือแยกกดทีละปุ่ม ①②'
-          : (isIOS() && n > 1) ? 'iPhone: ส่งรูปทั้ง ' + n + ' รูปพร้อมกันแบบแยกใบ (ไม่อัดกรอบ) • กด "ส่งข้อความ+รูป" (แชร์รูปทั้งชุด + คัดลอกข้อความให้วาง) หรือกด ① ส่งข้อความ แล้ว ② ส่งรูป'
+          : (isIOS() && n > 1) ? 'iPhone: กด "ส่งข้อความ+รูป" เพื่อแชร์ข้อความพร้อมรูปทั้ง ' + n + ' รูปในครั้งเดียว (หรือกด ① ส่งข้อความ แล้ว ② ส่งรูป)'
           : (isAndroid() && androidOrder() === 'photos') ? 'Android: ⚡ ส่งรูปก่อน แล้วในแชท LINE กดค้างช่องพิมพ์ → วาง (ระบบคัดลอกข้อความให้แล้ว) → ส่ง' : 'เปิด LINE ให้เลือกกลุ่มและกดส่งเอง • ⚡ เปิด LINE ส่งข้อความก่อน แล้วกลับมากดส่งรูปต่อ';
     }
     async function openPhotoFallback(imgs) {
@@ -5373,9 +5373,8 @@
         let files = null;
         try { files = getReadyPhotoFiles(photos); } catch (_) { files = null; }
         if (files && files.length <= photoBatchSize()) {
-          // On iOS Safari, mixing text + multiple image files often fails or causes LINE to drop photos.
-          // For 2+ photos on iPhone, share a pure { files } array (all original separate images at once, no collage frame) and copy the text to clipboard.
-          if (files.length === 1 && canNative({ text, files })) {
+          // On iPhone/iPad: send text + all original separate photos together when supported (no collage frame).
+          if (canNative({ text, files })) {
             try { precheckReport(); } catch (e) { return toast(e.message); }
             return sendBothNative(text, files, true);
           }
@@ -7114,12 +7113,15 @@
       return 'native';
     }
     function currentBrowserRoute() {
-      const filesOnlyIOS = isIOS() && preparedFiles.length > 1;
-      const data = filesOnlyIOS ? { files: preparedFiles.slice() } : { text: String(activeReport?.message || '') };
-      if (!filesOnlyIOS && preparedFiles.length) data.files = preparedFiles.slice();
-      let supported=false;
-      try {supported=typeof navigator.canShare==='function'?navigator.canShare(data):!data.files?.length;}catch(_){}
-      return browserRoute(data,typeof navigator.share==='function',sharePolicyBlocked(),supported);
+      const data = { text: String(activeReport?.message || '') };
+      if (preparedFiles.length) data.files = preparedFiles.slice();
+      let supported = false;
+      try {
+        supported = typeof navigator.canShare === 'function'
+          ? (navigator.canShare(data) || (isIOS() && preparedFiles.length > 0 && navigator.canShare({ files: preparedFiles.slice() })))
+          : !data.files?.length;
+      } catch (_) {}
+      return browserRoute(data, typeof navigator.share === 'function', sharePolicyBlocked(), supported);
     }
     function showBrowserFallback(reason) {
       if(restrictedShare(activeReport))return;
@@ -7261,12 +7263,12 @@
       const route=currentBrowserRoute();
       if(route==='lineText')return openBrowserText();
       if(route==='manualPhotos'){showBrowserFallback('เครื่องนี้ไม่รองรับ Web Share สำหรับข้อความพร้อมรูป');$('browserFallback').scrollIntoView({block:'nearest'});return;}
-      if (isIOS() && preparedFiles.length > 1) {
+      const data={text:String(activeReport.message||'')};
+      if(preparedFiles.length)data.files=preparedFiles.slice();
+      if (isIOS() && preparedFiles.length && !canNative(data) && canNative({ files: preparedFiles.slice() })) {
         try { navigator.clipboard.writeText(String(activeReport.message || '')).catch(() => {}); } catch (_) {}
         return transferShare({ files: preparedFiles.slice() }, 'รูปทั้งหมด ' + preparedFiles.length + ' รูปพร้อมกัน (คัดลอกข้อความให้แล้ว)');
       }
-      const data={text:String(activeReport.message||'')};
-      if(preparedFiles.length)data.files=preparedFiles.slice();
       return transferShare(data,'ข้อความ'+(preparedFiles.length?'และรูป '+preparedFiles.length+' รูป':''));
     };
     $('shareFilesOnly').onclick=()=>{if(!mayTransfer())return;if(!preparedFiles.length)return shareAlert('ไม่มีรูปแนบ');if(sharePolicyBlocked()||!canNative({files:preparedFiles})){showBrowserFallback('เครื่องนี้ไม่รองรับการแชร์ไฟล์ • บันทึกรูปด้านล่าง');$('browserFallback').scrollIntoView({block:'nearest'});return;}return transferShare({files:preparedFiles.slice()},'รูป '+preparedFiles.length+' รูป (ไม่รวมข้อความ)');};
