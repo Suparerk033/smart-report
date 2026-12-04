@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0c2238">
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
-  <title>SMART REPORT V1.1.5 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
+  <title>SMART REPORT V1.1.4 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3974,7 +3974,7 @@
     function applyUnitConfigToUI() {
       unitName = unitConfig.unitName || 'ร้อย 5 พัน 4';
       $('unitNameLabel').textContent = unitName;
-      document.title = `SMART REPORT V1.1.5 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
+      document.title = `SMART REPORT V1.1.4 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
 
       if ($('gunTotal')) $('gunTotal').value = unitConfig.gunTotal || 188;
       if ($('gunCheckBtnLabel')) $('gunCheckBtnLabel').textContent = `เช็คปืน ${unitConfig.gunTotal || 188} กระบอก`;
@@ -5227,14 +5227,11 @@
       photoLbl.textContent = (draft && draft.photosShared) ? '② ส่งรูปอีกครั้ง (' + n + ')' : '② ส่งรูป' + (n ? ' (' + n + ')' : '');
       const bothLbl = $('sendBothLabel');
       if (bothLbl) bothLbl.textContent = 'ส่งข้อความ+รูป';
-      if (bb && /iPhone/i.test(navigator.userAgent) && !liffMode()) {
-        bb.title = n > 1 ? 'คัดลอกข้อความ + แชร์รูปทั้งชุด • วางข้อความใน LINE เอง' : 'ส่งข้อความพร้อมรูป';
-      }
       $('sendModeHint').textContent = !n
         ? ''
         : liffMode()
           ? 'ส่งเข้ากลุ่มที่เปิดหน้านี้ทันที • ⚡ ส่งข้อความแล้วตามด้วยรูปในการกดครั้งเดียว หรือแยกกดทีละปุ่ม ①②'
-          : (/iPhone/i.test(navigator.userAgent) && n > 1) ? 'iPhone: ส่งข้อความ+รูป = คัดลอกข้อความ + แชร์รูปทั้งชุดเหมือนปุ่ม ② • วางข้อความใน LINE แล้วกดส่งเอง'
+          : (/iPhone/i.test(navigator.userAgent) && n > 1) ? 'iPhone: กดส่งข้อความ+รูป เพื่อแชร์ทั้งชุดในคำขอเดียว หรือเลือกส่งข้อความและรูปแยกกัน • LINE เป็นผู้จัดกลุ่มรูปเอง'
           : (isAndroid() && androidOrder() === 'photos') ? 'Android: ⚡ ส่งรูปก่อน แล้วในแชท LINE กดค้างช่องพิมพ์ → วาง (ระบบคัดลอกข้อความให้แล้ว) → ส่ง' : 'เปิด LINE ให้เลือกกลุ่มและกดส่งเอง • ⚡ เปิด LINE ส่งข้อความก่อน แล้วกลับมากดส่งรูปต่อ';
     }
     async function openPhotoFallback(imgs) {
@@ -5327,14 +5324,11 @@
       if (['duty','med','leave'].includes(currentCat) && !numbers.length) throw Error('กรุณากรอกหมายเลขก่อนบันทึก');
       if (!categoryConfig.items.some(c => c.id === currentCat && c.active)) throw Error('หมวดนี้ถูกปิดใช้งาน');
     }
-    async function sendBothNative(text, files, withText = true, iphoneGroup = false) {
+    async function sendBothNative(text, files, withText = true) {
       const snapshot = photos.slice();
       savingReport = true; updatePhotoControls();
       // Android + LINE keeps only the photos when text comes along, so there the text is copied to the clipboard instead (to be pasted in the chat).
-      // iPhone multi-photo trial: copy text, share ONLY files, exactly like button ②.
-      // Do not await clipboard before share; both start inside the original tap.
-      const copyAttempt = iphoneGroup ? copyText(text).catch(() => false) : null;
-      if (!withText && !iphoneGroup) { try { navigator.clipboard.writeText(String(text)).catch(() => {}); } catch (_) {} }
+      if (!withText) { try { navigator.clipboard.writeText(String(text)).catch(() => {}); } catch (_) {} }
       const sharing = navigator.share(withText ? { text, files } : { files }); // must be called inside the tap, before any await
       let shareErr = null; sharing.catch(e => { shareErr = e; });
       try {
@@ -5344,13 +5338,7 @@
         renderChatHistoryFeed();
         if (!shareErr) {
           pendingSave = null; draft = null; localShareDraft = null; clearPhoto();
-          if (iphoneGroup) {
-            const copied = await copyAttempt;
-            toast(copied ? 'แชร์รูปทั้งชุดแล้ว • ข้อความอยู่ในคลิปบอร์ด ไปที่ LINE → วาง → ส่งข้อความ • ตรวจว่ารูปครบ'
-              : 'แชร์รูปทั้งชุดแล้ว แต่คัดลอกข้อความไม่สำเร็จ • ใช้ข้อความจากประวัติรายงานแล้ววางใน LINE');
-          } else {
-            toast(withText ? '✅ ส่งข้อความและรูปไปที่ LINE แล้ว • ตรวจในกลุ่มว่าครบ' : '✅ ส่งรูปแล้ว • ข้อความถูกคัดลอกไว้ ในแชทกดค้างช่องพิมพ์ → วาง → ส่ง');
-          }
+          toast(withText ? '✅ ส่งข้อความและรูปไปที่ LINE แล้ว • ตรวจในกลุ่มว่าครบ' : '✅ ส่งรูปแล้ว • ข้อความถูกคัดลอกไว้ ในแชทกดค้างช่องพิมพ์ → วาง → ส่ง');
         } else {
           draft = { id: r.id, report: r, photoCount: snapshot.length, textSent: false, photosShared: false, followPrompt: snapshot.length > 0 };
           localShareDraft = { id: r.id, images: snapshot.slice() };
@@ -5382,16 +5370,10 @@
         if (!text) return toast('กรุณากรอกข้อความ');
         let files = null;
         try { files = photos.map((p, i) => photoFile(p, i)); } catch (_) { files = null; }
-        const iphoneGroup = /iPhone/i.test(navigator.userAgent) && photos.length > 1;
-        if (files && files.length <= photoBatchSize() && canNative(iphoneGroup ? { files } : { text, files })) {
+        if (files && files.length <= photoBatchSize() && canNative({ text, files })) {
           try { precheckReport(); } catch (e) { return toast(e.message); }
-          if (iphoneGroup) {
-            toast('กำลังคัดลอกข้อความและแชร์รูปทั้งชุด • วางข้อความใน LINE แล้วกดส่งเอง');
-            return sendBothNative(text, files, false, true);
-          }
           return sendBothNative(text, files);
         }
-        if (iphoneGroup) return toast('iPhone เครื่องนี้แชร์ไฟล์ทั้งชุดไม่ได้ • ลองปุ่ม ② ส่งรูป หรือแนบจาก LINE โดยตรง');
       }
       if (!demo && !liffMode() && isAndroid() && androidOrder() === 'photos' && !restrictedShare({ activity: 'CAT:' + currentCat }) && typeof navigator.share === 'function' && !sharePolicyBlocked()) {
         const text = reportText();
