@@ -3527,7 +3527,7 @@
                   <textarea id="manualMessage" class="preview-edit" hidden></textarea>
                 </div>
 
-                <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+                <input id="photoInput" type="file" accept="image/*" multiple hidden>
 
                 <section id="photoContainer" hidden>
                   <div class="row" style="margin-bottom:4px">
@@ -5231,7 +5231,7 @@
         ? ''
         : liffMode()
           ? 'ส่งเข้ากลุ่มที่เปิดหน้านี้ทันที • ⚡ ส่งข้อความแล้วตามด้วยรูปในการกดครั้งเดียว หรือแยกกดทีละปุ่ม ①②'
-          : (/iPhone/i.test(navigator.userAgent) && n > 1) ? 'iPhone: กดส่งข้อความ+รูป เพื่อแชร์ทั้งชุดในคำขอเดียว หรือเลือกส่งข้อความและรูปแยกกัน • LINE เป็นผู้จัดกลุ่มรูปเอง'
+          : (isIOS() && n > 1) ? 'iPhone: ส่งรูปทั้ง ' + n + ' รูปพร้อมกันแบบแยกใบ (ไม่อัดกรอบ) • กด "ส่งข้อความ+รูป" (แชร์รูปทั้งชุด + คัดลอกข้อความให้วาง) หรือกด ① ส่งข้อความ แล้ว ② ส่งรูป'
           : (isAndroid() && androidOrder() === 'photos') ? 'Android: ⚡ ส่งรูปก่อน แล้วในแชท LINE กดค้างช่องพิมพ์ → วาง (ระบบคัดลอกข้อความให้แล้ว) → ส่ง' : 'เปิด LINE ให้เลือกกลุ่มและกดส่งเอง • ⚡ เปิด LINE ส่งข้อความก่อน แล้วกลับมากดส่งรูปต่อ';
     }
     async function openPhotoFallback(imgs) {
@@ -5247,16 +5247,16 @@
       if (demo) return toast('โหมดตัวอย่าง — ไม่ส่งรูปจริง');
       const imgs = photos.slice();
       let files = null;
-      // Call navigator.share straight from the click (no awaits before it) so the browser keeps the user activation.
+      // Call navigator.share straight from the click using pre-cached File objects (zero heavy decoding lag) so iOS Safari keeps user activation.
       if (imgs.length <= photoBatchSize() && typeof navigator.share === 'function' && !sharePolicyBlocked()) {
-        try { files = imgs.map((p, i) => photoFile(p, i)); } catch (_) { files = null; }
+        try { files = getReadyPhotoFiles(imgs); } catch (_) { files = null; }
       }
       if (files && canNative({ files })) {
         try {
           await navigator.share({ files });
           if (draft) { draft.photosShared = true; persistDraft(); }
           updateSendButtons();
-          toast('ส่งคำขอแชร์รูปทั้งหมด ' + imgs.length + ' รูปในชุดเดียวแล้ว • ตรวจใน LINE ว่ารูปครบและเข้ากลุ่มถูกต้อง • หากไม่ครบให้แนบใน LINE เอง • เสร็จแล้วกด "ลบทั้งหมด"');
+          toast('ส่งคำขอแชร์รูปทั้งหมด ' + imgs.length + ' รูปพร้อมกัน (แบบแยกใบ) แล้ว • ตรวจใน LINE ว่ารูปครบและเข้ากลุ่มถูกต้อง • เสร็จแล้วกด "ลบทั้งหมด"');
         } catch (e) {
           if (e.name === 'AbortError') toast('ยกเลิกการแชร์รูป'); else await openPhotoFallback(imgs);
         }
@@ -5338,7 +5338,9 @@
         renderChatHistoryFeed();
         if (!shareErr) {
           pendingSave = null; draft = null; localShareDraft = null; clearPhoto();
-          toast(withText ? '✅ ส่งข้อความและรูปไปที่ LINE แล้ว • ตรวจในกลุ่มว่าครบ' : '✅ ส่งรูปแล้ว • ข้อความถูกคัดลอกไว้ ในแชทกดค้างช่องพิมพ์ → วาง → ส่ง');
+          toast(withText
+            ? '✅ ส่งข้อความและรูปไปที่ LINE แล้ว • ตรวจในกลุ่มว่าครบ'
+            : '✅ ส่งรูปทั้งหมด ' + snapshot.length + ' รูปพร้อมกันแล้ว • ข้อความคัดลอกไว้ให้แล้ว ในแชท LINE กดค้างช่องพิมพ์ → วาง → ส่ง');
         } else {
           draft = { id: r.id, report: r, photoCount: snapshot.length, textSent: false, photosShared: false, followPrompt: snapshot.length > 0 };
           localShareDraft = { id: r.id, images: snapshot.slice() };
@@ -5369,17 +5371,25 @@
         const text = reportText();
         if (!text) return toast('กรุณากรอกข้อความ');
         let files = null;
-        try { files = photos.map((p, i) => photoFile(p, i)); } catch (_) { files = null; }
-        if (files && files.length <= photoBatchSize() && canNative({ text, files })) {
-          try { precheckReport(); } catch (e) { return toast(e.message); }
-          return sendBothNative(text, files);
+        try { files = getReadyPhotoFiles(photos); } catch (_) { files = null; }
+        if (files && files.length <= photoBatchSize()) {
+          // On iOS Safari, mixing text + multiple image files often fails or causes LINE to drop photos.
+          // For 2+ photos on iPhone, share a pure { files } array (all original separate images at once, no collage frame) and copy the text to clipboard.
+          if (files.length === 1 && canNative({ text, files })) {
+            try { precheckReport(); } catch (e) { return toast(e.message); }
+            return sendBothNative(text, files, true);
+          }
+          if (canNative({ files })) {
+            try { precheckReport(); } catch (e) { return toast(e.message); }
+            return sendBothNative(text, files, false);
+          }
         }
       }
       if (!demo && !liffMode() && isAndroid() && androidOrder() === 'photos' && !restrictedShare({ activity: 'CAT:' + currentCat }) && typeof navigator.share === 'function' && !sharePolicyBlocked()) {
         const text = reportText();
         if (!text) return toast('กรุณากรอกข้อความ');
         let files = null;
-        try { files = photos.map((p, i) => photoFile(p, i)); } catch (_) { files = null; }
+        try { files = getReadyPhotoFiles(photos); } catch (_) { files = null; }
         if (files && files.length <= photoBatchSize() && canNative({ files })) {
           try { precheckReport(); } catch (e) { return toast(e.message); }
           return sendBothNative(text, files, false);
@@ -6611,12 +6621,14 @@
       $('photoContainer').hidden = !photos.length;
       $('photoTitle').textContent = 'รูปภาพแนบ ' + photos.length + ' รูป';
       renderPhotoGrid($('photoGrid'), photos, true);
+      if (!processingPhotos) warmPhotoFileCache(photos);
       updatePhotoControls();
     }
 
     function clearPhoto() {
       photoSeq++;
       photos = [];
+      photoFileCache.clear();
       processingPhotos = false;
       pendingClear();
       if (draft) draft.followPrompt = false;
@@ -6628,8 +6640,10 @@
     $('removePhoto').onclick = () => { if (!processingPhotos && !savingReport) clearPhoto(); };
 
     async function compressImage(file) {
-      if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 15000000) {
-        throw Error('รองรับ JPEG/PNG/WebP ไม่เกิน 15 MB');
+      const nameOk = /\.(jpe?g|png|webp|heic|heif)$/i.test(String(file.name || ''));
+      const typeOk = !file.type ? nameOk : /^image\/(jpeg|jpg|png|webp|heic|heif)$/i.test(file.type);
+      if (!typeOk || file.size > 25000000) {
+        throw Error('รองรับไฟล์รูปภาพ (JPEG/PNG/WebP/HEIC) ไม่เกิน 25 MB');
       }
       const url = URL.createObjectURL(file);
       const im = new Image();
@@ -6965,10 +6979,37 @@
       try { return typeof navigator.share === 'function' && (!data.files || (typeof navigator.canShare === 'function' && navigator.canShare(data))); }
       catch (_) { return false; }
     }
+    // Fast cached File builder: avoids slow synchronous base64 decoding inside the click handler so iOS Safari never drops user activation when sharing many photos at once.
+    const photoFileCache = new Map();
     function photoFile(src, i) {
       if (!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(src)) throw Error('รูปไม่ถูกต้อง');
-      const a = atob(src.split(',')[1]);
-      return new File([Uint8Array.from(a, c => c.charCodeAt(0))], (activeReport && activeReport.id || (draft && draft.id) || 'photo') + '-' + String(i + 1).padStart(2,'0') + '.jpg', {type:'image/jpeg'});
+      const prefix = (activeReport && activeReport.id || (draft && draft.id) || 'photo');
+      const fname = prefix + '-' + String(i + 1).padStart(2, '0') + '.jpg';
+      const cached = photoFileCache.get(src);
+      if (cached && cached.name === fname) return cached;
+      let bytes;
+      if (cached && cached._bytes) {
+        bytes = cached._bytes;
+      } else {
+        const a = atob(src.split(',')[1]);
+        const len = a.length;
+        bytes = new Uint8Array(len);
+        for (let k = 0; k < len; k++) bytes[k] = a.charCodeAt(k);
+      }
+      const f = new File([bytes], fname, { type: 'image/jpeg' });
+      f._bytes = bytes;
+      photoFileCache.set(src, f);
+      return f;
+    }
+    function warmPhotoFileCache(list) {
+      const keep = new Set(list);
+      for (const k of photoFileCache.keys()) {
+        if (!keep.has(k)) photoFileCache.delete(k);
+      }
+      list.forEach((src, i) => { try { photoFile(src, i); } catch (_) {} });
+    }
+    function getReadyPhotoFiles(list) {
+      return list.map((p, i) => photoFile(p, i));
     }
 
     // LIFF direct-share pilot: no private files are uploaded or made public.
@@ -7073,8 +7114,9 @@
       return 'native';
     }
     function currentBrowserRoute() {
-      const data={text:String(activeReport?.message||'')};
-      if(preparedFiles.length)data.files=preparedFiles.slice();
+      const filesOnlyIOS = isIOS() && preparedFiles.length > 1;
+      const data = filesOnlyIOS ? { files: preparedFiles.slice() } : { text: String(activeReport?.message || '') };
+      if (!filesOnlyIOS && preparedFiles.length) data.files = preparedFiles.slice();
       let supported=false;
       try {supported=typeof navigator.canShare==='function'?navigator.canShare(data):!data.files?.length;}catch(_){}
       return browserRoute(data,typeof navigator.share==='function',sharePolicyBlocked(),supported);
@@ -7216,11 +7258,15 @@
     }
     $('nativeShare').onclick=()=>{
       if(!mayTransfer())return;
-      const data={text:String(activeReport.message||'')};
-      if(preparedFiles.length)data.files=preparedFiles.slice();
       const route=currentBrowserRoute();
       if(route==='lineText')return openBrowserText();
       if(route==='manualPhotos'){showBrowserFallback('เครื่องนี้ไม่รองรับ Web Share สำหรับข้อความพร้อมรูป');$('browserFallback').scrollIntoView({block:'nearest'});return;}
+      if (isIOS() && preparedFiles.length > 1) {
+        try { navigator.clipboard.writeText(String(activeReport.message || '')).catch(() => {}); } catch (_) {}
+        return transferShare({ files: preparedFiles.slice() }, 'รูปทั้งหมด ' + preparedFiles.length + ' รูปพร้อมกัน (คัดลอกข้อความให้แล้ว)');
+      }
+      const data={text:String(activeReport.message||'')};
+      if(preparedFiles.length)data.files=preparedFiles.slice();
       return transferShare(data,'ข้อความ'+(preparedFiles.length?'และรูป '+preparedFiles.length+' รูป':''));
     };
     $('shareFilesOnly').onclick=()=>{if(!mayTransfer())return;if(!preparedFiles.length)return shareAlert('ไม่มีรูปแนบ');if(sharePolicyBlocked()||!canNative({files:preparedFiles})){showBrowserFallback('เครื่องนี้ไม่รองรับการแชร์ไฟล์ • บันทึกรูปด้านล่าง');$('browserFallback').scrollIntoView({block:'nearest'});return;}return transferShare({files:preparedFiles.slice()},'รูป '+preparedFiles.length+' รูป (ไม่รวมข้อความ)');};
