@@ -1592,56 +1592,6 @@
       color: var(--ink);
     }
 
-    .photo-merge-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      padding: 3px;
-      margin: 5px 0 6px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-    }
-
-    .photo-merge-opt {
-      min-height: 30px;
-      padding: 4px 8px;
-      border-radius: 8px;
-      border: 0 !important;
-      background: transparent !important;
-      color: var(--muted) !important;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .photo-merge-opt.active {
-      background: var(--card) !important;
-      color: var(--blue) !important;
-      font-weight: 700;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
-    }
-
-    [data-theme="dark"] .photo-merge-bar {
-      background: #080f17;
-      border-color: #23354d;
-    }
-
-    [data-theme="dark"] .photo-merge-opt.active {
-      background: #162235 !important;
-      color: #38bdf8 !important;
-    }
-
-    [data-theme="line"] .photo-merge-bar {
-      background: #f1f5f9;
-      border-color: #dce3ec;
-    }
-
-    [data-theme="line"] .photo-merge-opt.active {
-      background: #ffffff !important;
-      color: #048a3a !important;
-    }
-
     #photoGrid {
       display: flex;
       gap: 6px;
@@ -3582,14 +3532,7 @@
                 <section id="photoContainer" hidden>
                   <div class="row" style="margin-bottom:4px">
                     <strong id="photoTitle" style="font-size:12.5px">รูปภาพแนบ</strong>
-                    <div style="display:flex;gap:5px;align-items:center">
-                      <button type="button" id="previewMergedBtn" class="btn-sm" style="min-height:28px;padding:2px 9px;font-size:12px" hidden>ดูภาพรวม</button>
-                      <button type="button" id="removePhoto" class="btn-sm" style="min-height:28px;padding:2px 8px;font-size:12px">ลบทั้งหมด</button>
-                    </div>
-                  </div>
-                  <div id="photoMergeBar" class="photo-merge-bar" hidden>
-                    <button type="button" class="photo-merge-opt active" data-merge-mode="grid">รวมเป็น 1 ภาพ (ไม่แยกส่ง)</button>
-                    <button type="button" class="photo-merge-opt" data-merge-mode="separate">แยกส่งทีละรูป</button>
+                    <button type="button" id="removePhoto" class="btn-sm" style="min-height:28px;padding:2px 8px;font-size:12px">ลบทั้งหมด</button>
                   </div>
                   <div id="photoGrid"></div>
                 </section>
@@ -3779,15 +3722,6 @@
         <details class="cfg-acc">
           <summary>📷 ตั้งค่าการส่งรูป & Android</summary>
           <div class="cfg-acc-body">
-            <div id="photoMergeBox" style="border-bottom:1px dashed var(--line);padding-bottom:10px">
-              <strong style="display:block;margin-bottom:4px;color:var(--navy)">รูปแบบการส่งเมื่อแนบหลายรูป</strong>
-              <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)">แนะนำ: หากต้องการกรอบรวมรูปแท้ของ LINE (กดปัดทีละใบ/สร้างอัลบั้มได้) ให้กด "ส่งข้อความไป LINE" โดยไม่ต้องแนบรูปในเว็บ แล้วเลือกรูปหลายใบในห้องแชท LINE โดยตรง • ส่วนตัวเลือกนี้ใช้เมื่อแนบรูปจากหน้าเว็บ:</p>
-              <select id="photoMergeSel" style="width:100%">
-                <option value="grid">รวมเป็นภาพกริด 1 ใบ (แนะนำ — ไม่แยกรูป)</option>
-                <option value="separate">ส่งแยกทีละรูป (ต้นฉบับ)</option>
-              </select>
-            </div>
-
             <div id="photoBatchBox">
               <strong style="display:block;margin-bottom:4px;color:var(--navy)">ส่งรูปครั้งละกี่รูป</strong>
               <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)">ค่าเริ่มต้นส่งทั้งหมดทีเดียว ถ้า LINE รับรูปไม่ครบให้ลดจำนวนลง</p>
@@ -5262,7 +5196,7 @@
     setTimeout(checkNewVersion, 2500);
 
     // Clears ONLY this app's data on this device. The github.io origin is shared with the owner's other pages, so never wipe all of localStorage.
-    const LOCAL_KEYS = ['sr_unit_config', 'sr_unit_name', 'sr_gun_total', 'sr_ui_theme', 'sr_photo_batch', 'sr_photo_merge', 'sr_android_order', 'sr_android_order2'];
+    const LOCAL_KEYS = ['sr_unit_config', 'sr_unit_name', 'sr_gun_total', 'sr_ui_theme', 'sr_photo_batch', 'sr_android_order', 'sr_android_order2'];
     async function clearLocalData() {
       const unsent = photos.length > 0 || !!(draft && !draft.photosShared);
       if (!window.confirm('ล้างข้อมูลในเครื่องนี้?\n• ลบรูปที่ค้าง ร่างรายงาน และค่าที่จำไว้ (เช่น ธีมสี ข้อมูลหน่วยที่จำไว้)\n• ออกจากระบบและโหลดหน้าใหม่' + (unsent ? '\n• มีรูปหรือรายงานที่ยังส่งไม่เสร็จ จะหายไป' : '') + '\n\nรายงานที่บันทึกบนระบบไม่ถูกลบ')) return;
@@ -5275,226 +5209,10 @@
     $('clearLocalBtn').onclick = clearLocalData;
     $('clearLocalLogin').onclick = clearLocalData;
 
-    // Multi-photo Grid Merger (combines 2–30 photos into 1 clean JPEG collage so LINE never splits them into separate bubbles)
-    const PHOTO_MERGE_KEY = 'sr_photo_merge';
-    let mergedPhotoDataUrl = '';
-    let mergedPhotoKey = '';
-    let mergingPhotos = false;
-    let mergeSeq = 0;
-
-    function photoMergeMode() {
-      try { return localStorage.getItem(PHOTO_MERGE_KEY) === 'separate' ? 'separate' : 'grid'; }
-      catch (_) { return 'grid'; }
-    }
-    function isPhotoMergeActive(count = photos.length) {
-      return photoMergeMode() === 'grid' && count >= 2;
-    }
-    function computePhotosKey(list) {
-      return list.length + ':' + list.map(s => s.length + '_' + s.slice(24, 48) + '_' + s.slice(-16)).join('|');
-    }
-    function getSharePhotoImages(imgs) {
-      if (isPhotoMergeActive(imgs.length) && mergedPhotoDataUrl && mergedPhotoKey === computePhotosKey(imgs)) {
-        const out = [mergedPhotoDataUrl];
-        out._mergedFrom = imgs.length;
-        return out;
-      }
-      return imgs;
-    }
-    function syncPhotoMergeUI() {
-      const mode = photoMergeMode();
-      if ($('photoMergeSel')) $('photoMergeSel').value = mode;
-      if ($('photoTitle') && photos.length) {
-        $('photoTitle').textContent = (photos.length >= 2 && isPhotoMergeActive())
-          ? ('รูปภาพแนบ ' + photos.length + ' รูป (รวม 1 ภาพ)')
-          : ('รูปภาพแนบ ' + photos.length + ' รูป');
-      }
-      const bar = $('photoMergeBar');
-      if (bar) {
-        bar.hidden = photos.length < 2;
-        bar.querySelectorAll('.photo-merge-opt').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.mergeMode === mode);
-        });
-      }
-      const prevBtn = $('previewMergedBtn');
-      if (prevBtn) {
-        const ready = isPhotoMergeActive() && !!mergedPhotoDataUrl && !mergingPhotos;
-        prevBtn.hidden = !ready;
-      }
-    }
-    function setPhotoMergeMode(mode) {
-      const m = mode === 'separate' ? 'separate' : 'grid';
-      try { localStorage.setItem(PHOTO_MERGE_KEY, m); } catch (_) {}
-      syncPhotoMergeUI();
-      if (m === 'grid' && photos.length >= 2) {
-        rebuildMergedPhoto();
-        toast('เปิดโหมดรวมเป็น 1 ภาพ (ส่งเข้า LINE ทีเดียวไม่แยกรูป)');
-      } else {
-        mergedPhotoDataUrl = '';
-        mergedPhotoKey = '';
-        mergingPhotos = false;
-        updatePhotoControls();
-        toast('เปลี่ยนเป็นส่งแยกทีละรูป');
-      }
-    }
-    if ($('photoMergeSel')) {
-      $('photoMergeSel').value = photoMergeMode();
-      $('photoMergeSel').onchange = () => setPhotoMergeMode($('photoMergeSel').value);
-    }
-    if ($('photoMergeBar')) {
-      $('photoMergeBar').querySelectorAll('.photo-merge-opt').forEach(btn => {
-        btn.onclick = () => {
-          if (processingPhotos || savingReport) return;
-          setPhotoMergeMode(btn.dataset.mergeMode);
-        };
-      });
-    }
-    if ($('previewMergedBtn')) {
-      $('previewMergedBtn').onclick = () => {
-        if (mergedPhotoDataUrl) showLargeImage(mergedPhotoDataUrl);
-      };
-    }
-
-    function drawRoundedRectPath(ctx, x, y, w, h, r) {
-      const rad = Math.min(r, w / 2, h / 2);
-      ctx.beginPath();
-      ctx.moveTo(x + rad, y);
-      ctx.arcTo(x + w, y, x + w, y + h, rad);
-      ctx.arcTo(x + w, y + h, x, y + h, rad);
-      ctx.arcTo(x, y + h, x, y, rad);
-      ctx.arcTo(x, y, x + w, y, rad);
-      ctx.closePath();
-    }
-
-    function computeGridRows(n) {
-      if (n === 2) return [2];
-      if (n === 3) return [1, 2];
-      if (n === 4) return [2, 2];
-      if (n === 5) return [2, 3];
-      if (n === 6) return [3, 3];
-      if (n === 7) return [2, 2, 3];
-      if (n === 8) return [3, 3, 2];
-      if (n === 9) return [3, 3, 3];
-      const maxCols = n <= 16 ? 4 : 5;
-      const numRows = Math.ceil(n / maxCols);
-      const base = Math.floor(n / numRows);
-      const rem = n % numRows;
-      const rows = [];
-      for (let i = 0; i < numRows; i++) rows.push(i < rem ? base + 1 : base);
-      return rows;
-    }
-
-    async function buildMergedPhotoGrid(dataUrls) {
-      const imgs = await Promise.all(dataUrls.map(src => new Promise((ok, no) => {
-        const im = new Image();
-        im.onload = () => ok(im);
-        im.onerror = () => no(Error('โหลดรูปสำหรับรวมภาพไม่สำเร็จ'));
-        im.src = src;
-      })));
-      const n = imgs.length;
-      const rowCounts = computeGridRows(n);
-      const numRows = rowCounts.length;
-      const maxCols = Math.max(...rowCounts);
-      const canvasW = n <= 4 ? 1440 : (n <= 9 ? 1500 : 1600);
-      const pad = 0; // Full-bleed edge-to-edge like LINE native photo grid
-      const gap = n <= 9 ? 4 : 3; // Crisp hairline divider between photos
-      let rowH;
-      if (n === 2) {
-        rowH = 860;
-      } else if (numRows === 2 && maxCols === 2) {
-        rowH = Math.round((canvasW - gap) / 2); // Exact 2x2 square grid like LINE
-      } else {
-        const ideal = Math.round((canvasW - gap * (maxCols - 1)) / maxCols);
-        const maxPerRow = Math.floor((2360 - gap * (numRows - 1)) / numRows);
-        rowH = Math.max(220, Math.min(ideal, maxPerRow));
-      }
-      const canvasH = pad * 2 + rowH * numRows + gap * (numRows - 1);
-      const c = document.createElement('canvas');
-      c.width = canvasW;
-      c.height = canvasH;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#111111';
-      ctx.fillRect(0, 0, canvasW, canvasH);
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-
-      let idx = 0;
-      for (let r = 0; r < numRows; r++) {
-        const cols = rowCounts[r];
-        const y = Math.round(pad + r * (rowH + gap));
-        const h = (r === numRows - 1) ? (canvasH - y) : rowH;
-        const totalGapW = gap * (cols - 1);
-        for (let col = 0; col < cols; col++) {
-          const im = imgs[idx++];
-          if (!im) break;
-          const x = Math.round(pad + col * ((canvasW - totalGapW) / cols + gap));
-          const nextX = (col === cols - 1)
-            ? canvasW
-            : Math.round(pad + (col + 1) * ((canvasW - totalGapW) / cols) + col * gap);
-          const w = Math.max(1, nextX - x);
-          const scale = Math.max(w / im.width, h / im.height);
-          const drawW = im.width * scale;
-          const drawH = im.height * scale;
-          const dx = x + (w - drawW) / 2;
-          const dy = y + (h - drawH) / 2;
-          ctx.save();
-          ctx.beginPath();
-          ctx.rect(x, y, w, h);
-          ctx.clip();
-          ctx.drawImage(im, dx, dy, drawW, drawH);
-          ctx.restore();
-        }
-      }
-      let out = c.toDataURL('image/jpeg', 0.88);
-      for (let q = 0.80; out.length > 1900000 && q >= 0.45; q -= 0.08) {
-        out = c.toDataURL('image/jpeg', q);
-      }
-      return out;
-    }
-
-    async function rebuildMergedPhoto() {
-      const seq = ++mergeSeq;
-      if (!isPhotoMergeActive(photos.length)) {
-        mergedPhotoDataUrl = '';
-        mergedPhotoKey = '';
-        mergingPhotos = false;
-        syncPhotoMergeUI();
-        updatePhotoControls();
-        return;
-      }
-      const key = computePhotosKey(photos);
-      if (mergedPhotoDataUrl && mergedPhotoKey === key) {
-        mergingPhotos = false;
-        syncPhotoMergeUI();
-        updatePhotoControls();
-        return;
-      }
-      const snapshot = photos.slice();
-      mergingPhotos = true;
-      syncPhotoMergeUI();
-      updatePhotoControls();
-      try {
-        const out = await buildMergedPhotoGrid(snapshot);
-        if (seq !== mergeSeq) return;
-        mergedPhotoDataUrl = out;
-        mergedPhotoKey = key;
-      } catch (_) {
-        if (seq !== mergeSeq) return;
-        mergedPhotoDataUrl = '';
-        mergedPhotoKey = '';
-      } finally {
-        if (seq === mergeSeq) {
-          mergingPhotos = false;
-          syncPhotoMergeUI();
-          updatePhotoControls();
-        }
-      }
-    }
-
     function liffMode() { try { return !demo && srLiffReady && srLiffInGroup(); } catch (_) { return false; } }
     function updateSendButtons() {
       const b = $('sendPhotosBtn'); if (!b) return;
-      const busy = processingPhotos || savingReport || mergingPhotos, n = photos.length;
-      const mergedMode = isPhotoMergeActive(n) && !!mergedPhotoDataUrl;
+      const busy = processingPhotos || savingReport, n = photos.length;
       const dock = $('step3Dock');
       if (dock) dock.classList.toggle('has-photos', n > 0);
       const rf = $('reportForm');
@@ -5506,24 +5224,12 @@
       if (fb) {
         const show = !!(draft && draft.textSent && !draft.photosShared && n > 0 && !busy && draft.followPrompt !== false);
         fb.hidden = !show;
-        if (show) {
-          fb.textContent = mergedMode
-            ? '📷 แตะที่นี่เพื่อส่งภาพรวม (รวม ' + n + ' รูปเป็น 1 ภาพ)'
-            : '📷 แตะที่นี่เพื่อส่งรูป ' + n + ' รูป ต่อจากข้อความ';
-        }
+        if (show) fb.textContent = '📷 แตะที่นี่เพื่อส่งรูป ' + n + ' รูป ต่อจากข้อความ';
       }
       const photoLbl = $('sendPhotosLabel') || b;
-      if (mergingPhotos && n >= 2) {
-        photoLbl.textContent = 'กำลังรวม ' + n + ' รูป…';
-      } else if (mergedMode) {
-        photoLbl.textContent = (draft && draft.photosShared) ? '② ส่งภาพรวมอีกครั้ง' : '② ส่งรูป (รวม 1 ภาพ)';
-      } else {
-        photoLbl.textContent = (draft && draft.photosShared) ? '② ส่งรูปอีกครั้ง (' + n + ')' : '② ส่งรูป' + (n ? ' (' + n + ')' : '');
-      }
+      photoLbl.textContent = (draft && draft.photosShared) ? '② ส่งรูปอีกครั้ง (' + n + ')' : '② ส่งรูป' + (n ? ' (' + n + ')' : '');
       const bothLbl = $('sendBothLabel');
-      if (bothLbl) {
-        bothLbl.textContent = mergedMode ? 'ส่งข้อความ+ภาพรวม' : 'ส่งข้อความ+รูป';
-      }
+      if (bothLbl) bothLbl.textContent = 'ส่งข้อความ+รูป';
       $('sendModeHint').textContent = !n
         ? ''
         : liffMode()
@@ -5531,33 +5237,28 @@
           : (isAndroid() && androidOrder() === 'photos') ? 'Android: ⚡ ส่งรูปก่อน แล้วในแชท LINE กดค้างช่องพิมพ์ → วาง (ระบบคัดลอกข้อความให้แล้ว) → ส่ง' : 'เปิด LINE ให้เลือกกลุ่มและกดส่งเอง • ⚡ เปิด LINE ส่งข้อความก่อน แล้วกลับมากดส่งรูปต่อ';
     }
     async function openPhotoFallback(imgs) {
-      const shareImgs = getSharePhotoImages(imgs);
-      if (!draft) { await openShare({ id: 'photos', message: '', activity: '', userCode: user && user.code, status: '' }, shareImgs); return; }
+      if (!draft) { await openShare({ id: 'photos', message: '', activity: '', userCode: user && user.code, status: '' }, imgs); return; }
       autoSentIds.add(draft.id);
       localShareDraft = { id: draft.id, images: imgs.slice() };
-      await openShare(draft.report, shareImgs);
+      await openShare(draft.report, imgs);
     }
     async function handleSendPhotos() {
-      if (savingReport || processingPhotos || mergingPhotos) return;
+      if (savingReport || processingPhotos) return;
       if ((!draft || !draft.textSent) && !isIOS()) return toast('กด ① ส่งข้อความก่อน');
       if (!photos.length) return toast('ยังไม่ได้แนบรูป');
       if (demo) return toast('โหมดตัวอย่าง — ไม่ส่งรูปจริง');
       const imgs = photos.slice();
-      const shareImgs = getSharePhotoImages(imgs);
-      const isMerged = !!shareImgs._mergedFrom;
       let files = null;
       // Call navigator.share straight from the click (no awaits before it) so the browser keeps the user activation.
-      if (shareImgs.length <= photoBatchSize() && typeof navigator.share === 'function' && !sharePolicyBlocked()) {
-        try { files = shareImgs.map((p, i) => photoFile(p, i)); } catch (_) { files = null; }
+      if (imgs.length <= photoBatchSize() && typeof navigator.share === 'function' && !sharePolicyBlocked()) {
+        try { files = imgs.map((p, i) => photoFile(p, i)); } catch (_) { files = null; }
       }
       if (files && canNative({ files })) {
         try {
           await navigator.share({ files });
           if (draft) { draft.photosShared = true; persistDraft(); }
           updateSendButtons();
-          toast(isMerged
-            ? 'เปิดเมนูแชร์ภาพรวม (' + imgs.length + ' รูป → 1 ภาพ) แล้ว • เลือกกลุ่มเดียวกับข้อความ แล้วกดส่งใน LINE • เสร็จแล้วกด "ลบทั้งหมด"'
-            : 'เปิดเมนูแชร์รูป ' + imgs.length + ' รูปแล้ว • เลือกกลุ่มเดียวกับข้อความ แล้วกดส่งใน LINE • ตรวจว่ารูปครบ' + (imgs.length > 9 ? ' (ไม่ครบ: ลดที่ ⚙️ ตั้งค่า → ส่งรูปครั้งละ)' : '') + ' • เสร็จแล้วกด "ลบทั้งหมด"');
+          toast('เปิดเมนูแชร์รูป ' + imgs.length + ' รูปแล้ว • เลือกกลุ่มเดียวกับข้อความ แล้วกดส่งใน LINE • ตรวจว่ารูปครบ' + (imgs.length > 9 ? ' (ไม่ครบ: ลดที่ ⚙️ ตั้งค่า → ส่งรูปครั้งละ)' : '') + ' • เสร็จแล้วกด "ลบทั้งหมด"');
         } catch (e) {
           if (e.name === 'AbortError') toast('ยกเลิกการแชร์รูป'); else await openPhotoFallback(imgs);
         }
@@ -5666,14 +5367,13 @@
 
     // ⚡ one tap: save + send the text, then straight away open the photo share while the tap is still "fresh".
     async function handleSendBoth() {
-      if (savingReport || processingPhotos || mergingPhotos) return;
+      if (savingReport || processingPhotos) return;
       if (!photos.length) return toast('ยังไม่ได้แนบรูป — ใช้ปุ่ม ① ส่งข้อความ');
       if (!demo && !liffMode() && isIOS() && !restrictedShare({ activity: 'CAT:' + currentCat }) && typeof navigator.share === 'function' && !sharePolicyBlocked()) {
         const text = reportText();
         if (!text) return toast('กรุณากรอกข้อความ');
-        const shareImgs = getSharePhotoImages(photos);
         let files = null;
-        try { files = shareImgs.map((p, i) => photoFile(p, i)); } catch (_) { files = null; }
+        try { files = photos.map((p, i) => photoFile(p, i)); } catch (_) { files = null; }
         if (files && files.length <= photoBatchSize() && canNative({ text, files })) {
           try { precheckReport(); } catch (e) { return toast(e.message); }
           return sendBothNative(text, files);
@@ -5682,9 +5382,8 @@
       if (!demo && !liffMode() && isAndroid() && androidOrder() === 'photos' && !restrictedShare({ activity: 'CAT:' + currentCat }) && typeof navigator.share === 'function' && !sharePolicyBlocked()) {
         const text = reportText();
         if (!text) return toast('กรุณากรอกข้อความ');
-        const shareImgs = getSharePhotoImages(photos);
         let files = null;
-        try { files = shareImgs.map((p, i) => photoFile(p, i)); } catch (_) { files = null; }
+        try { files = photos.map((p, i) => photoFile(p, i)); } catch (_) { files = null; }
         if (files && files.length <= photoBatchSize() && canNative({ files })) {
           try { precheckReport(); } catch (e) { return toast(e.message); }
           return sendBothNative(text, files, false);
@@ -6838,25 +6537,18 @@
 
     // Multi-image attachment (V1.0.3: up to 30 photos)
     function updatePhotoControls() {
-      const busy = processingPhotos || savingReport || mergingPhotos;
+      const busy = processingPhotos || savingReport;
       $('cameraTopBtn').disabled = busy || photos.length >= MAX_PHOTOS;
       $('removePhoto').disabled = busy;
-      $('fastSendLineBtn').disabled = processingPhotos || savingReport;
+      $('fastSendLineBtn').disabled = busy;
       updateSendButtons();
-      $('logout').disabled = processingPhotos || savingReport;
+      $('logout').disabled = busy;
       $('photoGrid').querySelectorAll('.remove-image').forEach(b => { b.disabled = busy; });
       $('photoBadgeText').textContent = photos.length + '/' + MAX_PHOTOS;
-      syncPhotoMergeUI();
       if (!processingPhotos && !savingReport) {
-        if (mergingPhotos && photos.length >= 2) {
-          $('photoProgress').textContent = 'กำลังรวม ' + photos.length + ' รูปเป็นภาพกริด 1 ใบ...';
-        } else if (photos.length >= 2 && isPhotoMergeActive() && mergedPhotoDataUrl) {
-          $('photoProgress').textContent = 'แนบแล้ว ' + photos.length + ' รูป • รวมเป็น 1 ภาพพร้อมส่งเข้า LINE';
-        } else {
-          $('photoProgress').textContent = photos.length
-            ? 'แนบแล้ว ' + photos.length + ' รูป • สูงสุด 30 รูป'
-            : 'ส่งหลายรูปเป็นกรอบรวมแท้: กด "ส่งข้อความไป LINE" แล้วเลือกรูปหลายใบในห้องแชท LINE ได้เลย';
-        }
+        $('photoProgress').textContent = photos.length
+          ? 'แนบแล้ว ' + photos.length + ' รูป • ส่งแบบหลายรูปปกติ (สูงสุด 30 รูป)'
+          : 'ส่งหลายรูปเป็นกรอบรวมแท้: กด "ส่งข้อความไป LINE" แล้วเลือกรูปหลายใบในห้องแชท LINE ได้เลย';
       }
     }
 
@@ -6921,24 +6613,14 @@
 
     function renderAttachments() {
       $('photoContainer').hidden = !photos.length;
-      $('photoTitle').textContent = (photos.length >= 2 && isPhotoMergeActive())
-        ? ('รูปภาพแนบ ' + photos.length + ' รูป (รวม 1 ภาพ)')
-        : ('รูปภาพแนบ ' + photos.length + ' รูป');
+      $('photoTitle').textContent = 'รูปภาพแนบ ' + photos.length + ' รูป';
       renderPhotoGrid($('photoGrid'), photos, true);
-      syncPhotoMergeUI();
       updatePhotoControls();
-      if (!processingPhotos) {
-        rebuildMergedPhoto();
-      }
     }
 
     function clearPhoto() {
       photoSeq++;
-      mergeSeq++;
       photos = [];
-      mergedPhotoDataUrl = '';
-      mergedPhotoKey = '';
-      mergingPhotos = false;
       processingPhotos = false;
       pendingClear();
       if (draft) draft.followPrompt = false;
@@ -7489,8 +7171,7 @@
           }
         }else if(expected)shareMissing=true;
         if(epoch!==shareEpoch)return;
-        const mergedFrom = (Array.isArray(p) && p._mergedFrom) ? Number(p._mergedFrom) : 0;
-        if(!Array.isArray(images)||images.length>MAX_PHOTOS||(!shareMissing&&images.length!==expected&&mergedFrom!==expected))throw Error('จำนวนรูปไม่ครบ');
+        if(!Array.isArray(images)||images.length>MAX_PHOTOS||(!shareMissing&&images.length!==expected))throw Error('จำนวนรูปไม่ครบ');
         preparedFiles=images.map(photoFile);activePhotos=images;
         renderPhotoGrid($('sharePhoto'),images,false);$('sharePhoto').hidden=!images.length;
         if(restrictedShare(r))$('sharePhoto').querySelectorAll('.attachment-actions button').forEach(b=>b.hidden=true);
