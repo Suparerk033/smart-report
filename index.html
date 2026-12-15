@@ -1055,6 +1055,155 @@
       color: var(--ink-sub);
     }
 
+    /* ==================== 6-DIGIT PIN LOGIN & EDITORS ==================== */
+    .pin-slots {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin: 6px 0 12px;
+    }
+
+    .pin-slot {
+      height: 48px;
+      border-radius: 12px;
+      border: 1.8px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .pin-slot.active {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .pin-slot.filled {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .pin-slot.filled::after {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--navy);
+      display: block;
+    }
+
+    .pin-slots.shake {
+      animation: srPinShake 0.34s ease;
+    }
+
+    @keyframes srPinShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .pin-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pin-key {
+      min-height: 50px;
+      border-radius: 13px;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 21px;
+      font-weight: 700;
+      padding: 0;
+      box-shadow: 0 2px 0 var(--line);
+      transition: transform 0.06s ease, background 0.12s ease;
+    }
+
+    .pin-key:active {
+      transform: translateY(1px);
+      background: var(--blue-soft);
+    }
+
+    .pin-key.fn {
+      font-size: 13.5px;
+      font-weight: 600;
+      background: var(--bg);
+      color: var(--muted);
+    }
+
+    .pw-field-wrap {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pw-field-wrap input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pw-eye-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-sub);
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .admin-pin-editor {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 8px;
+    }
+
+    [data-theme="dark"] .pin-slot {
+      background: #0b1524;
+      border-color: #2c4160;
+    }
+
+    [data-theme="dark"] .pin-slot.filled {
+      background: #172a46;
+      border-color: #60a5fa;
+    }
+
+    [data-theme="dark"] .pin-slot.filled::after {
+      background: #93c5fd;
+    }
+
+    [data-theme="dark"] .pin-key {
+      background: #162235;
+      border-color: #2c4160;
+      color: #f8fafc;
+      box-shadow: 0 2px 0 #09101c;
+    }
+
+    [data-theme="dark"] .pin-key.fn {
+      background: #0b1524;
+      color: #94a3b8;
+    }
+
+    [data-theme="dark"] .pw-eye-btn,
+    [data-theme="dark"] .admin-pin-editor {
+      background: #0b1524;
+      border-color: #2c4160;
+      color: #e2e8f0;
+    }
+
     .num-badges {
       display: flex;
       flex-wrap: wrap;
@@ -2312,15 +2461,46 @@
     <!-- LOGIN VIEW -->
     <section id="loginView" class="card" style="max-width:420px;margin:28px auto">
       <h2 style="margin:0 0 8px;font-size:20px">เข้าสู่ระบบรายงาน</h2>
-      <form id="loginForm">
+      <form id="loginForm" novalidate>
         <div style="margin-bottom:10px">
-          <input id="code" autocomplete="username" placeholder="รหัสเจ้าหน้าที่" required>
+          <input id="code" autocomplete="username" placeholder="รหัสเจ้าหน้าที่ (เช่น duty01)" required>
         </div>
-        <div style="margin-bottom:12px">
-          <input id="password" type="password" autocomplete="current-password" placeholder="รหัสผ่าน" required>
+        <div id="pinModeBox">
+          <div class="row" style="justify-content:space-between;margin-bottom:4px">
+            <small style="color:var(--muted);font-weight:600">กรอกรหัส PIN 6 หลัก</small>
+            <small id="pinCountLabel" style="color:var(--muted);font-weight:600">0 / 6</small>
+          </div>
+          <div id="loginPinSlots" class="pin-slots" aria-label="ช่องรหัส PIN 6 หลัก">
+            <div class="pin-slot active"></div>
+            <div class="pin-slot"></div>
+            <div class="pin-slot"></div>
+            <div class="pin-slot"></div>
+            <div class="pin-slot"></div>
+            <div class="pin-slot"></div>
+          </div>
+          <div id="loginPinPad" class="pin-pad" role="group" aria-label="แป้นกดรหัส PIN 6 หลัก">
+            <button type="button" class="pin-key" data-pin-key="1">1</button>
+            <button type="button" class="pin-key" data-pin-key="2">2</button>
+            <button type="button" class="pin-key" data-pin-key="3">3</button>
+            <button type="button" class="pin-key" data-pin-key="4">4</button>
+            <button type="button" class="pin-key" data-pin-key="5">5</button>
+            <button type="button" class="pin-key" data-pin-key="6">6</button>
+            <button type="button" class="pin-key" data-pin-key="7">7</button>
+            <button type="button" class="pin-key" data-pin-key="8">8</button>
+            <button type="button" class="pin-key" data-pin-key="9">9</button>
+            <button type="button" class="pin-key fn" data-pin-act="clear">ล้าง</button>
+            <button type="button" class="pin-key" data-pin-key="0">0</button>
+            <button type="button" class="pin-key fn" data-pin-act="back">⌫ ลบ</button>
+          </div>
         </div>
-        <button class="primary" style="width:100%;min-height:48px;font-size:16px">เข้าสู่ระบบ</button>
-        <p id="loginHint" style="font-size:13px;color:var(--muted);text-align:center;margin:10px 0 0">ลืมรหัสผ่าน? แจ้งผู้ดูแลระบบ (Admin) เพื่อรีเซ็ตให้</p>
+        <div id="legacyPwBox" style="margin-bottom:12px" hidden>
+          <input id="password" type="password" autocomplete="current-password" placeholder="รหัสผ่านแบบเดิม (หรือ PIN 6 หลัก)">
+        </div>
+        <button id="loginSubmitBtn" class="primary" style="width:100%;min-height:48px;font-size:16px">เข้าสู่ระบบ</button>
+        <p style="text-align:center;margin:10px 0 0">
+          <button type="button" id="toggleLoginModeBtn" class="btn-sm">🔑 ใช้รหัสผ่านแบบเดิม (กรณีเดิมยังไม่เปลี่ยนเป็น PIN)</button>
+        </p>
+        <p id="loginHint" style="font-size:13px;color:var(--muted);text-align:center;margin:10px 0 0">ลืมรหัส PIN? แจ้งผู้ดูแลระบบ (Admin) เพื่อตั้ง PIN ใหม่ให้</p>
         <p style="text-align:center;margin:8px 0 0"><button type="button" id="clearLocalLogin" class="btn-sm">🧹 ล้างข้อมูลในเครื่องนี้ (ถ้าหน้าค้างเวอร์ชันเก่า)</button></p>
       </form>
     </section>
@@ -3616,6 +3796,9 @@
               <input id="newCode" required pattern="[a-zA-Z0-9_\-]{3,32}" placeholder="รหัสผู้ใช้">
               <input id="newName" maxlength="80" required placeholder="ชื่อแสดงผล">
             </div>
+            <div style="margin-bottom:8px">
+              <input id="newPin" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="กำหนด PIN 6 หลักเอง (เว้นว่าง = ระบบสุ่มให้)">
+            </div>
             <button class="primary" style="width:100%">＋ สร้างบัญชี</button>
           </form>
           <div id="newCredential" style="margin-top:8px;padding:8px;background:var(--blue-soft);border-radius:8px" hidden></div>
@@ -3707,13 +3890,23 @@
         </div>
 
         <details class="cfg-acc" id="pwBox">
-          <summary>🔑 เปลี่ยนรหัสผ่านของฉัน</summary>
+          <summary>🔑 เปลี่ยนรหัส PIN 6 หลักของฉัน</summary>
           <div class="cfg-acc-body">
-            <form id="pwForm" style="display:grid;gap:8px">
-              <input id="pwOld" type="password" autocomplete="current-password" placeholder="รหัสผ่านปัจจุบัน" required maxlength="128">
-              <input id="pwNew" type="password" autocomplete="new-password" placeholder="รหัสผ่านใหม่ (8 ตัวขึ้นไป)" required minlength="8" maxlength="128">
-              <input id="pwNew2" type="password" autocomplete="new-password" placeholder="พิมพ์รหัสผ่านใหม่อีกครั้ง" required maxlength="128">
-              <button type="submit" class="primary" id="pwSave">บันทึกรหัสผ่านใหม่</button>
+            <form id="pwForm" style="display:grid;gap:8px" novalidate>
+              <div class="pw-field-wrap">
+                <input id="pwOld" type="password" autocomplete="current-password" placeholder="รหัส PIN หรือรหัสผ่านปัจจุบัน" required maxlength="128">
+                <button type="button" class="pw-eye-btn" data-eye-for="pwOld" aria-label="แสดงหรือซ่อนรหัสปัจจุบัน">👁️</button>
+              </div>
+              <div class="pw-field-wrap">
+                <input id="pwNew" type="password" inputmode="numeric" autocomplete="new-password" placeholder="ตั้งรหัส PIN ใหม่ (ตัวเลข 6 หลัก)" required maxlength="6">
+                <button type="button" class="pw-eye-btn" data-eye-for="pwNew" aria-label="แสดงหรือซ่อนรหัสใหม่">👁️</button>
+              </div>
+              <div class="pw-field-wrap">
+                <input id="pwNew2" type="password" inputmode="numeric" autocomplete="new-password" placeholder="ยืนยันรหัส PIN ใหม่ 6 หลักอีกครั้ง" required maxlength="6">
+                <button type="button" class="pw-eye-btn" data-eye-for="pwNew2" aria-label="แสดงหรือซ่อนยืนยันรหัสใหม่">👁️</button>
+              </div>
+              <small style="color:var(--muted);font-size:12px">ระบุตัวเลข 6 หลัก ห้ามซ้ำกันทั้งหมดหรือเลขเรียงง่าย (เช่น 000000, 123456)</small>
+              <button type="submit" class="primary" id="pwSave">บันทึกรหัส PIN ใหม่</button>
               <p id="pwMsg" role="status" style="margin:0;font-size:13px"></p>
             </form>
           </div>
@@ -4157,7 +4350,7 @@
         $('cfgSwapRet').value = unitConfig.swapRet || '';
         $('cfgSwapBor').value = unitConfig.swapBor || '';
       }
-      $('pwMsg').style.color = 'var(--muted)'; $('pwMsg').textContent = 'ต้องมีตัวอักษรอังกฤษและตัวเลข อย่างน้อยอย่างละ 1 ตัว';
+      $('pwMsg').style.color = 'var(--muted)'; $('pwMsg').textContent = '';
       $('unitConfigModal').hidden = false;
       if (isAdmin) fixedLineLoad();
     }
@@ -4211,17 +4404,50 @@
 
     $('openSettingsBtn').onclick = openUnitConfigModal;
 
+    const WEAK_PIN_SET = new Set(['000000','111111','222222','333333','444444','555555','666666','777777','888888','999999','123456','654321','012345','543210','123123','112233','121212']);
+    function checkPin6(pin, code) {
+      const p = String(pin == null ? '' : pin).trim();
+      if (!/^\d{6}$/.test(p)) return 'รหัส PIN ต้องเป็นตัวเลข 6 หลักเท่านั้น';
+      if (/^(.)\1{5}$/.test(p) || WEAK_PIN_SET.has(p)) return 'ห้ามใช้เลขซ้ำหรือเลขเรียงง่าย (เช่น 000000, 123456)';
+      if (code && p === String(code).trim().toLowerCase()) return 'รหัส PIN ต้องไม่ซ้ำกับรหัสผู้ใช้';
+      return '';
+    }
+    function bindDigitsOnly6(el) {
+      if (!el) return;
+      el.addEventListener('input', () => {
+        const clean = el.value.replace(/\D/g, '').slice(0, 6);
+        if (el.value !== clean) el.value = clean;
+      });
+    }
+    bindDigitsOnly6($('pwNew'));
+    bindDigitsOnly6($('pwNew2'));
+    bindDigitsOnly6($('newPin'));
+    document.querySelectorAll('[data-eye-for]').forEach(btn => {
+      btn.onclick = () => {
+        const inp = $(btn.dataset.eyeFor);
+        if (!inp) return;
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        btn.textContent = show ? '🙈' : '👁️';
+      };
+    });
+
     $('pwForm').onsubmit = async e => {
       e.preventDefault();
-      const msg = $('pwMsg'), a = $('pwOld').value, b = $('pwNew').value, c = $('pwNew2').value;
+      const msg = $('pwMsg'), a = $('pwOld').value, b = $('pwNew').value.trim(), c = $('pwNew2').value.trim();
       msg.style.color = '#b91c1c';
-      if (b !== c) { msg.textContent = 'รหัสผ่านใหม่สองช่องไม่ตรงกัน'; return; }
-      if (b.length < 8 || !/[A-Za-z]/.test(b) || !/\d/.test(b)) { msg.textContent = 'รหัสผ่านใหม่ต้องยาว 8 ตัวขึ้นไป และมีทั้งตัวอักษรอังกฤษและตัวเลข'; return; }
+      if (!a) { msg.textContent = 'กรุณากรอกรหัส PIN หรือรหัสผ่านปัจจุบัน'; return; }
+      if (b !== c) { msg.textContent = 'รหัส PIN ใหม่สองช่องไม่ตรงกัน'; return; }
+      const pinErr = checkPin6(b, user?.code);
+      if (pinErr) { msg.textContent = pinErr; return; }
+      if (a === b) { msg.textContent = 'รหัส PIN ใหม่ต้องไม่ซ้ำรหัสเดิม'; return; }
       $('pwSave').disabled = true; msg.style.color = ''; msg.textContent = 'กำลังบันทึก…';
       try {
         const r = await call('changePassword', token, a, b);
         token = r.token; saveSession(token); e.target.reset();
-        msg.style.color = '#15803d'; msg.textContent = '✅ เปลี่ยนรหัสผ่านแล้ว (เครื่องอื่นที่ล็อกอินอยู่จะต้องเข้าสู่ระบบใหม่)';
+        ['pwOld','pwNew','pwNew2'].forEach(id => { if ($(id)) $(id).type = 'password'; });
+        document.querySelectorAll('[data-eye-for]').forEach(btn => { btn.textContent = '👁️'; });
+        msg.style.color = '#15803d'; msg.textContent = '✅ เปลี่ยนรหัส PIN 6 หลักเรียบร้อยแล้ว (เครื่องอื่นที่ล็อกอินอยู่จะต้องเข้าสู่ระบบใหม่)';
       } catch (err) { msg.style.color = '#b91c1c'; msg.textContent = err.message; }
       finally { $('pwSave').disabled = false; }
     };
@@ -5193,7 +5419,7 @@
     setTimeout(checkNewVersion, 2500);
 
     // Clears ONLY this app's data on this device. The github.io origin is shared with the owner's other pages, so never wipe all of localStorage.
-    const LOCAL_KEYS = ['sr_unit_config', 'sr_unit_name', 'sr_gun_total', 'sr_ui_theme', 'sr_photo_batch', 'sr_android_order', 'sr_android_order2'];
+    const LOCAL_KEYS = ['sr_unit_config', 'sr_unit_name', 'sr_gun_total', 'sr_ui_theme', 'sr_photo_batch', 'sr_android_order', 'sr_android_order2', 'sr_last_code'];
     async function clearLocalData() {
       const unsent = photos.length > 0 || !!(draft && !draft.photosShared);
       if (!window.confirm('ล้างข้อมูลในเครื่องนี้?\n• ลบรูปที่ค้าง ร่างรายงาน และค่าที่จำไว้ (เช่น ธีมสี ข้อมูลหน่วยที่จำไว้)\n• ออกจากระบบและโหลดหน้าใหม่' + (unsent ? '\n• มีรูปหรือรายงานที่ยังส่งไม่เสร็จ จะหายไป' : '') + '\n\nรายงานที่บันทึกบนระบบไม่ถูกลบ')) return;
@@ -6777,17 +7003,28 @@
         }
         case 'adminUsers':
           return demoUsers;
-        case 'adminCreateUser':
+        case 'adminCreateUser': {
           if (demoUsers.some(u => u.code === a[1].code)) throw Error('รหัสผู้ใช้ซ้ำ');
-          demoUsers.push({ ...a[1], role: 'REPORTER', active: true });
-          return { password: 'DEMO-' + uid().slice(0, 6) };
+          const wantPin = a[1].pin ? String(a[1].pin).trim() : '';
+          if (wantPin) { const pe = checkPin6(wantPin, a[1].code); if (pe) throw Error(pe); }
+          const genPin = () => { let p = ''; while (checkPin6(p, a[1].code)) p = String(Math.floor(100000 + Math.random() * 900000)); return p; };
+          demoUsers.push({ code: a[1].code, name: a[1].name, role: 'REPORTER', active: true });
+          return { password: wantPin || genPin() };
+        }
         case 'adminSetActive':
           demoUsers.find(r => r.code === a[1]).active = a[2];
           return true;
-        case 'changePassword':
+        case 'changePassword': {
+          const pe = checkPin6(a[2], 'demo');
+          if (pe) throw Error(pe);
           return { token: a[0] };
-        case 'adminResetPassword':
-          return { password: 'DEMO-' + uid().slice(0, 6) };
+        }
+        case 'adminResetPassword': {
+          const wantPin = a[2] ? String(a[2]).trim() : '';
+          if (wantPin) { const pe = checkPin6(wantPin, a[1]); if (pe) throw Error(pe); }
+          const genPin = () => { let p = ''; while (checkPin6(p, a[1])) p = String(Math.floor(100000 + Math.random() * 900000)); return p; };
+          return { password: wantPin || genPin() };
+        }
         default:
           throw Error('unknown demo call');
       }
@@ -6823,17 +7060,151 @@
       restorePending();
     }
 
-    $('loginForm').addEventListener('submit', async e => {
-      e.preventDefault();
+    const LAST_CODE_KEY = 'sr_last_code';
+    let loginPin = '';
+    let legacyLoginMode = false;
+    let loginBusy = false;
+
+    try {
+      const savedCode = localStorage.getItem(LAST_CODE_KEY);
+      if (savedCode && !$('code').value) $('code').value = savedCode;
+    } catch (_) {}
+
+    function renderLoginPin() {
+      const slots = $('loginPinSlots');
+      if (!slots) return;
+      [...slots.children].forEach((el, idx) => {
+        el.classList.toggle('filled', idx < loginPin.length);
+        el.classList.toggle('active', idx === loginPin.length && loginPin.length < 6);
+      });
+      if ($('pinCountLabel')) $('pinCountLabel').textContent = loginPin.length + ' / 6';
+      if (!legacyLoginMode) $('password').value = loginPin;
+    }
+
+    function shakeLoginPin() {
+      const slots = $('loginPinSlots');
+      if (!slots) return;
+      slots.classList.remove('shake');
+      void slots.offsetWidth;
+      slots.classList.add('shake');
+    }
+
+    function setLoginMode(useLegacy) {
+      legacyLoginMode = !!useLegacy;
+      $('pinModeBox').hidden = legacyLoginMode;
+      $('legacyPwBox').hidden = !legacyLoginMode;
+      $('toggleLoginModeBtn').textContent = legacyLoginMode
+        ? '🔢 กลับไปใช้แป้นกด PIN 6 หลัก'
+        : '🔑 ใช้รหัสผ่านแบบเดิม (กรณีเดิมยังไม่เปลี่ยนเป็น PIN)';
+      loginPin = '';
+      $('password').value = '';
+      renderLoginPin();
+      if (legacyLoginMode) $('password').focus();
+    }
+
+    $('toggleLoginModeBtn').onclick = () => setLoginMode(!legacyLoginMode);
+
+    async function submitLogin() {
+      if (loginBusy) return;
+      const code = $('code').value.trim().toLowerCase();
+      const pw = legacyLoginMode ? $('password').value : loginPin;
+      if (!code) {
+        toast('กรุณากรอกรหัสเจ้าหน้าที่ก่อน');
+        $('code').focus();
+        return;
+      }
+      if (!legacyLoginMode && pw.length !== 6) {
+        shakeLoginPin();
+        toast('กรุณากดรหัส PIN ให้ครบ 6 หลัก');
+        return;
+      }
+      if (legacyLoginMode && !pw) {
+        toast('กรุณากรอกรหัสผ่าน');
+        $('password').focus();
+        return;
+      }
+      loginBusy = true;
+      const btn = $('loginSubmitBtn');
+      const oldTxt = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'กำลังเข้าสู่ระบบ…'; }
       try {
-        const x = await call('login', $('code').value.trim().toLowerCase(), $('password').value);
+        const x = await call('login', code, pw);
+        try { localStorage.setItem(LAST_CODE_KEY, code); } catch (_) {}
         token = x.token;
         saveSession(token);
+        loginPin = '';
+        $('password').value = '';
+        renderLoginPin();
         await load();
       } catch (err) {
+        if (!legacyLoginMode) {
+          loginPin = '';
+          renderLoginPin();
+          shakeLoginPin();
+        }
         toast(err.message);
+      } finally {
+        loginBusy = false;
+        if (btn) { btn.disabled = false; btn.textContent = oldTxt || 'เข้าสู่ระบบ'; }
+      }
+    }
+
+    $('loginPinPad').addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn || loginBusy || legacyLoginMode) return;
+      if (btn.dataset.pinKey) {
+        if (loginPin.length < 6) {
+          loginPin += btn.dataset.pinKey;
+          renderLoginPin();
+          if (loginPin.length === 6) {
+            if ($('code').value.trim()) submitLogin();
+            else { toast('กรุณากรอกรหัสเจ้าหน้าที่ด้านบนก่อน'); $('code').focus(); }
+          }
+        }
+      } else if (btn.dataset.pinAct === 'back') {
+        loginPin = loginPin.slice(0, -1);
+        renderLoginPin();
+      } else if (btn.dataset.pinAct === 'clear') {
+        loginPin = '';
+        renderLoginPin();
       }
     });
+
+    document.addEventListener('keydown', e => {
+      if ($('loginView').hidden || legacyLoginMode || loginBusy) return;
+      if (document.activeElement === $('code')) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (loginPin.length === 6) submitLogin();
+          else $('code').blur();
+        }
+        return;
+      }
+      if (/^\d$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        if (loginPin.length < 6) {
+          loginPin += e.key;
+          renderLoginPin();
+          if (loginPin.length === 6 && $('code').value.trim()) submitLogin();
+        }
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        loginPin = loginPin.slice(0, -1);
+        renderLoginPin();
+      } else if (e.key === 'Escape') {
+        loginPin = '';
+        renderLoginPin();
+      } else if (e.key === 'Enter' && loginPin.length === 6) {
+        e.preventDefault();
+        submitLogin();
+      }
+    });
+
+    $('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      submitLogin();
+    });
+    renderLoginPin();
 
     $('logout').onclick = async () => {
       if (staffBusy || categoryBusy || shareBusy || savingReport) return;
@@ -6866,7 +7237,9 @@
       $('shareModal').hidden = true;
       $('unitConfigModal').hidden = true;
       closeLargeImage();
+      loginPin = '';
       $('password').value = '';
+      setLoginMode(false);
       $('app').hidden = true;
       $('topNav').hidden = true;
       $('topUtilBtns').hidden = true;
@@ -7301,7 +7674,8 @@
         const list = $('userList');
         list.replaceChildren();
         us.forEach(u => {
-          const r = elem('div', undefined, 'report row');
+          const wrap = elem('div', undefined, 'report');
+          const r = elem('div', undefined, 'row');
           r.append(elem('span', u.code + ' — ' + u.name + ' (' + u.role + ')'));
           if (u.role !== 'ADMIN') {
             const b = elem('button', u.active ? 'ระงับ' : 'เปิดใช้', 'btn-sm');
@@ -7309,30 +7683,79 @@
               await call('adminSetActive', token, u.code, !u.active);
               loadUsers();
             };
-            const rb = elem('button', 'รีเซ็ตรหัส', 'btn-sm');
-            rb.onclick = async () => {
-              if (!window.confirm('รีเซ็ตรหัสผ่านของ ' + u.code + ' ?\nรหัสเดิมจะใช้ไม่ได้ทันที และเครื่องที่ล็อกอินอยู่จะถูกออกจากระบบ')) return;
+            const rb = elem('button', '🔑 ตั้ง/เปลี่ยน PIN', 'btn-sm');
+            const editor = elem('div', undefined, 'admin-pin-editor');
+            editor.hidden = true;
+            const pinInp = document.createElement('input');
+            pinInp.inputMode = 'numeric';
+            pinInp.maxLength = 6;
+            pinInp.autocomplete = 'off';
+            pinInp.placeholder = 'พิมพ์ PIN 6 หลักเอง (หรือเว้นว่าง = สุ่มให้)';
+            bindDigitsOnly6(pinInp);
+            const actRow = elem('div', undefined, 'row');
+            const saveBtn = elem('button', 'บันทึก PIN', 'btn-sm primary');
+            saveBtn.type = 'button';
+            const randBtn = elem('button', 'สุ่ม 6 หลัก', 'btn-sm');
+            randBtn.type = 'button';
+            const cancelBtn = elem('button', 'ยกเลิก', 'btn-sm');
+            cancelBtn.type = 'button';
+            const applyPin = async (wantPin) => {
+              if (wantPin) {
+                const pe = checkPin6(wantPin, u.code);
+                if (pe) { toast(pe); pinInp.focus(); return; }
+              }
+              const label = wantPin ? ('ตั้ง PIN 6 หลักใหม่เป็น ' + wantPin) : 'สุ่ม PIN 6 หลักใหม่';
+              if (!window.confirm(label + ' ให้บัญชี ' + u.code + ' ?\nรหัสเดิมจะใช้ไม่ได้ทันที และเครื่องที่ล็อกอินอยู่จะถูกออกจากระบบ')) return;
+              saveBtn.disabled = randBtn.disabled = true;
               try {
-                const x = await call('adminResetPassword', token, u.code);
-                $('newCredential').textContent = 'รหัส: ' + u.code + ' | รหัสผ่านชั่วคราว: ' + x.password + ' (แจ้งเจ้าตัว แล้วให้เปลี่ยนเองในเมนู ⚙️ ตั้งค่า)';
+                const x = await call('adminResetPassword', token, u.code, wantPin || '');
+                $('newCredential').textContent = 'รหัสผู้ใช้: ' + u.code + ' | PIN 6 หลักใหม่: ' + x.password + ' (แจ้งเจ้าตัว และสามารถเปลี่ยนเองได้ในเมนู ⚙️ ตั้งค่า)';
                 $('newCredential').hidden = false;
+                pinInp.value = '';
+                editor.hidden = true;
               } catch (err) { toast(err.message); }
+              finally { saveBtn.disabled = randBtn.disabled = false; }
             };
+            saveBtn.onclick = () => applyPin(pinInp.value.trim());
+            randBtn.onclick = () => applyPin('');
+            cancelBtn.onclick = () => { pinInp.value = ''; editor.hidden = true; };
+            rb.onclick = () => {
+              editor.hidden = !editor.hidden;
+              if (!editor.hidden) pinInp.focus();
+            };
+            actRow.append(saveBtn, randBtn, cancelBtn);
+            editor.append(pinInp, actRow);
             r.append(b, rb);
+            wrap.append(r, editor);
+          } else {
+            if (user && u.code === user.code) {
+              const myBtn = elem('button', '🔑 เปลี่ยน PIN ของฉัน', 'btn-sm');
+              myBtn.onclick = () => {
+                openUnitConfigModal();
+                if ($('pwBox')) $('pwBox').open = true;
+                if ($('pwOld')) $('pwOld').focus();
+              };
+              r.append(myBtn);
+            }
+            wrap.append(r);
           }
-          list.append(r);
+          list.append(wrap);
         });
       } catch (e) {}
     }
 
     $('userForm').onsubmit = async e => {
       e.preventDefault();
+      const code = $('newCode').value.trim().toLowerCase();
+      const name = $('newName').value.trim();
+      const pin = $('newPin').value.trim();
+      if (pin) {
+        const pe = checkPin6(pin, code);
+        if (pe) { toast(pe); $('newPin').focus(); return; }
+      }
       try {
-        const r = await call('adminCreateUser', token, {
-          code: $('newCode').value.toLowerCase(),
-          name: $('newName').value
-        });
-        $('newCredential').textContent = 'รหัส: ' + $('newCode').value + ' | รหัสผ่าน: ' + r.password;
+        const r = await call('adminCreateUser', token, { code, name, pin });
+        $('newCredential').textContent = 'รหัสผู้ใช้: ' + code + ' | PIN 6 หลัก: ' + r.password + ' (สามารถเปลี่ยนเองได้ในเมนู ⚙️ ตั้งค่า)';
         $('newCredential').hidden = false;
         e.target.reset();
         loadUsers();
