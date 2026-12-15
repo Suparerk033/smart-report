@@ -6933,10 +6933,11 @@
     };
 
     // Mock / Offline Backend
+    let demoPin = '246810';
     function demoCall(n, ...a) {
       switch (n) {
         case 'login':
-          if (a[0] !== 'demo' || a[1] !== 'demo') throw Error('ใช้รหัส demo / demo');
+          if (a[0] !== 'demo' || (a[1] !== demoPin && a[1] !== 'demo')) throw Error('โหมดทดลองใช้รหัส demo / PIN ' + demoPin);
           return { token: 'demo', user: demoUsers[0] };
         case 'bootstrap':
           return { user: demoUsers[0], templates: demoTemplates, dutyTeams: demoDutyRoster(), categories:demoCategories };
@@ -7015,8 +7016,11 @@
           demoUsers.find(r => r.code === a[1]).active = a[2];
           return true;
         case 'changePassword': {
+          if (a[1] !== demoPin && a[1] !== 'demo') throw Error('รหัส PIN หรือรหัสผ่านเดิมไม่ถูกต้อง (โหมดทดลองปัจจุบัน: ' + demoPin + ')');
           const pe = checkPin6(a[2], 'demo');
           if (pe) throw Error(pe);
+          if (a[1] === a[2]) throw Error('รหัส PIN ใหม่ต้องไม่ซ้ำรหัสเดิม');
+          demoPin = a[2];
           return { token: a[0] };
         }
         case 'adminResetPassword': {
