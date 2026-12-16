@@ -2568,7 +2568,7 @@
                   <button type="button" class="tap-btn active" data-ico="sun" data-instant="แถวตรวจบัญชีพลช่วงเช้า">
                     <strong>ตรวจบัญชีพลช่วงเช้า</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-ico="clipboard" data-instant="ตรวจเช็คเเถวกำลังพล">
+                  <button type="button" class="tap-btn" data-ico="clipboard" data-instant="ตรวจเช็คแถวกำลังพล">
                     <strong>ตรวจเช็คแถวกำลังพล</strong>
                   </button>
                   <button type="button" class="tap-btn" data-ico="flag" data-instant="แถวยืนตรงเคารพธงชาติ">
@@ -2587,6 +2587,14 @@
                     <input id="routineEatCount" type="number" inputmode="numeric" value="100" placeholder="จำนวน" style="width:78px;min-height:36px;padding:4px 6px;font-weight:700;text-align:center;border:2px solid var(--blue)">
                     <span style="font-size:13px;font-weight:600">นาย</span>
                     <span id="routineEatChips" style="display:contents"></span>
+                  </div>
+                  <div class="chip-bar" style="align-items:center;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)">
+                    <span style="font-size:12.5px;color:var(--muted);font-weight:600">แยกศาสนา (ไม่บังคับ):</span>
+                    <span style="font-size:12.5px;font-weight:700">พุทธ</span>
+                    <input id="routineEatBuddhist" type="number" inputmode="numeric" min="0" placeholder="—" style="width:58px;min-height:34px;padding:4px;text-align:center;font-weight:700">
+                    <span style="font-size:12.5px;font-weight:700">อิสลาม</span>
+                    <input id="routineEatIslam" type="number" inputmode="numeric" min="0" placeholder="—" style="width:58px;min-height:34px;padding:4px;text-align:center;font-weight:700">
+                    <button type="button" class="chip" id="routineEatClearRel">ล้าง</button>
                   </div>
                 </div>
               </div>
@@ -2835,6 +2843,12 @@
                     <button type="button" class="tap-btn" id="btnPhoneSoldierUse" data-ico="phone" data-phone-tpl="p4_12" data-phone-type="กิจกรรมให้พลทหารใช้โทรศัพท์ส่วนตัว" data-phone-num="" data-no-nums="1">
                       <strong>กิจกรรมใช้มือถือส่วนตัว</strong>
                     </button>
+                    <button type="button" class="tap-btn" id="btnPhoneSoldierRest" data-ico="sparkles" data-phone-tpl="p4_13" data-phone-type="แจกโทรศัพท์นักเรียนพักผ่อนตามอัธยาศัย" data-phone-num="" data-no-nums="1">
+                      <strong>แจกมือถือพักผ่อนตามอัธยาศัย</strong>
+                    </button>
+                    <button type="button" class="tap-btn" id="btnPhoneSoldierReturnAll" data-ico="check" data-phone-tpl="p4_14" data-phone-type="ส่งคืนโทรศัพท์ทั้งหมด เรียบร้อย" data-phone-num="" data-no-nums="1">
+                      <strong>ส่งคืนโทรศัพท์ทั้งหมดเรียบร้อย</strong>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -2846,6 +2860,8 @@
                 <div class="chip-scroll" id="phoneNoteChips" style="margin-bottom:6px">
                   <button type="button" class="chip" data-phone-note="สำหรับประจำที่กองร้อยช่วงเช้า">ประจำกองร้อยช่วงเช้า</button>
                   <button type="button" class="chip" data-phone-note="สำหรับประจำที่กองร้อยช่วงบ่าย">ประจำกองร้อยช่วงบ่าย</button>
+                  <button type="button" class="chip" data-phone-note="ทำธุรกรรมทางการเงิน">ทำธุรกรรมทางการเงิน</button>
+                  <button type="button" class="chip" data-phone-note="ลงภัณฑุปกรณ์">ลงภัณฑุปกรณ์</button>
                   <button type="button" class="chip" data-phone-note="นำไปถ่ายรูป/วิดีโอการฝึก">ถ่ายรูป/วิดีโอฝึก</button>
                   <button type="button" class="chip" data-phone-note="ไปดูแลการอบรม">ดูแลการอบรม</button>
                   <button type="button" class="chip" data-phone-note="ติดต่อราชการ">ติดต่อราชการ</button>
@@ -3171,6 +3187,10 @@
                     <input type="checkbox" id="gunWithBayonet" style="width:18px;height:18px;min-height:auto">
                     <span>แนบ "เข็มขัดสนามกับดาบปลายปืน X ชุด"</span>
                   </label>
+                  <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;min-height:34px">
+                    <input type="checkbox" id="gunModelCQ" style="width:18px;height:18px;min-height:auto">
+                    <span>ระบุรุ่น "ปืน ซี.คิว จากคลังอาวุธ"</span>
+                  </label>
                 </div>
               </details>
             </div>
@@ -3388,10 +3408,17 @@
                   <button type="button" class="tap-btn" data-ico="heart" data-leave-go="ลาเยี่ยมครอบครัว" data-leave-back="เยี่ยมครอบครัว">
                     <strong>เยี่ยมครอบครัว</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-ico="calendar" data-leave-go="ลากิจส่วนตัว" data-leave-back="ลากิจส่วนตัว" style="grid-column:1 / -1">
+                  <button type="button" class="tap-btn" data-ico="clipboard" data-leave-go="ลาไปรายงานตัวตามหมายนัด" data-leave-back="รายงานตัวตามหมายนัด">
+                    <strong>รายงานตัวตามหมายนัด</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-ico="calendar" data-leave-go="ลากิจส่วนตัว" data-leave-back="ลากิจส่วนตัว">
                     <strong>ลากิจส่วนตัว</strong>
                   </button>
                 </div>
+                <label id="leaveBagWrap" style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;min-height:36px;margin:4px 0 6px" hidden>
+                  <input type="checkbox" id="leaveBagChecked" style="width:18px;height:18px;min-height:auto">
+                  <span>แนบ "ตรวจค้นกระเป๋า ไม่เจอสิ่งผิดระเบียบ"</span>
+                </label>
                 <input id="leaveNote" maxlength="2000" placeholder="หรือพิมพ์เหตุผลการลาอื่น ๆ (เช่น ทำธุระราชการ)...">
               </div>
 
@@ -3417,7 +3444,7 @@
                   <button type="button" class="tap-btn" data-ico="sparkles" data-instant="ทำความสะอาดเขตรับผิดชอบบริเวณรอบกองร้อย">
                     <strong>เขตรับผิดชอบรอบกองร้อย</strong>
                   </button>
-                  <button type="button" class="tap-btn" data-ico="check" data-instant="เวรโต๊ะทำความสะอาหน้ากองร้อยเรียบร้อย">
+                  <button type="button" class="tap-btn" data-ico="check" data-instant="เวรโต๊ะทำความสะอาดหน้ากองร้อยเรียบร้อย">
                     <strong>เวรโต๊ะทำความสะอาดหน้า ร้อย.</strong>
                   </button>
                   <button type="button" class="tap-btn" data-ico="sparkles" data-instant="นักเรียนเก็บขยะและทำความสะอาดบริเวณ รอบๆ กองร้อย">
@@ -3439,6 +3466,21 @@
                     <button type="button" class="tap-btn center" data-ins-hr="3" style="min-height:38px;padding:6px">ชม.ที่ 3</button>
                     <button type="button" class="tap-btn center" data-ins-hr="4" style="min-height:38px;padding:6px">ชม.ที่ 4</button>
                   </div>
+                </div>
+              </div>
+
+              <div class="topic-group green-bar" style="margin-top:10px">
+                <div class="topic-title">ตรวจความเรียบร้อย (รอบดึก / พื้นที่)</div>
+                <div class="tap-grid">
+                  <button type="button" class="tap-btn" data-ico="shield" data-instant="ภาพบริเวณห้องประชุม โรงนอน ห้องน้ำ ห้องอาบน้ำ และรอบกองร้อย" style="grid-column:1 / -1">
+                    <strong>ตรวจความเรียบร้อยรวมทุกพื้นที่ (ห้องประชุม/โรงนอน/ห้องน้ำ/รอบ ร้อย.)</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-ico="moon" data-instant="ภาพบริเวณโรงนอน หน้าโรงนอน และห้องประชุม">
+                    <strong>โรงนอน หน้าโรงนอน และห้องประชุม</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-ico="droplet" data-instant="ภาพบริเวณห้องน้ำ ห้องอาบน้ำ และบริเวณโดยรอบกองร้อย">
+                    <strong>ห้องน้ำ ห้องอาบน้ำ และรอบกองร้อย</strong>
+                  </button>
                 </div>
               </div>
             </div>
@@ -3535,6 +3577,18 @@
                   <button type="button" class="tap-btn" data-ico="check" data-opt-val="o14_8" data-notime="1">
                     <strong>รับทราบครับ</strong>
                   </button>
+                  <button type="button" class="tap-btn" data-ico="clipboard" data-opt-val="o14_9" data-notime="1" style="grid-column:1 / -1">
+                    <strong>รายงานการปฏิบัติประจำวัน (สรุป 0600–1700)</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-ico="clipboard" data-opt-val="o14_10">
+                    <strong>เซ็นรับทราบใบเงินเดือน</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-ico="book" data-opt-val="o14_11">
+                    <strong>สมัครเรียน สกร.(กศน.)</strong>
+                  </button>
+                  <button type="button" class="tap-btn" data-ico="alert" data-opt-val="o14_12" data-notime="1" style="grid-column:1 / -1">
+                    <strong>แก้ไขรายงานก่อนหน้า (แก้ยอด / แก้เวลา)</strong>
+                  </button>
                 </div>
                 <select id="officeType" hidden>
                   <option value="o14_1">ตารางปฏิบัติ</option>
@@ -3545,16 +3599,25 @@
                   <option value="o14_6">แจ้งประชาสัมพันธ์</option>
                   <option value="o14_7">แจ้งยกเลิก</option>
                   <option value="o14_8">ตอบรับ</option>
+                  <option value="o14_9">รายงานการปฏิบัติประจำวัน</option>
+                  <option value="o14_10">เซ็นรับทราบใบเงินเดือน</option>
+                  <option value="o14_11">สมัครเรียน สกร.(กศน.)</option>
+                  <option value="o14_12">แก้ไขรายงานก่อนหน้า</option>
                 </select>
               </div>
 
               <div id="officeDateBox" class="topic-group" style="margin-top:8px">
-                <div class="topic-title">ระบุวันที่ในตาราง</div>
+                <div class="topic-title">ระบุวันที่ในตาราง / รายงาน</div>
                 <div style="display:flex;gap:6px;align-items:center">
                   <input id="officeDateInput" placeholder="เช่น 30 พ.ย. 69" style="flex:1;min-height:40px;font-weight:700">
                   <button type="button" class="chip active" id="officeDateTodayBtn">วันนี้</button>
                   <button type="button" class="chip" id="officeDateTmrBtn">พรุ่งนี้</button>
                 </div>
+              </div>
+
+              <div id="officeDailyRangeBox" class="topic-group green-bar" style="margin-top:8px" hidden>
+                <div class="topic-title">ช่วงเวลาปฏิบัติประจำวัน</div>
+                <input id="officeDailyRange" value="0600 - 1700" placeholder="เช่น 0600 - 1700" style="min-height:40px;font-weight:700">
               </div>
 
               <div id="officeDetailBox" class="topic-group amber-bar" style="margin-top:8px" hidden>
@@ -3564,7 +3627,23 @@
                   <button type="button" class="chip" data-office-act="การฝึกภาคบ่าย">การฝึกภาคบ่าย</button>
                   <button type="button" class="chip" data-office-act="รวมแถวทุ่ม">รวมแถวทุ่ม</button>
                 </div>
-                <textarea id="officeNote" rows="2" maxlength="2000" placeholder="พิมพ์รายละเอียด..."></textarea>
+                <div class="chip-bar" id="officeDailyChips" style="margin-bottom:6px" hidden>
+                  <button type="button" class="chip" data-daily-item="ออกกำลังกายตอนเช้า">＋ ออกกำลังกายเช้า</button>
+                  <button type="button" class="chip" data-daily-item="ทำความสะอาดเขตพื้นที่รับผิดชอบ">＋ ทำความสะอาด</button>
+                  <button type="button" class="chip" data-daily-item="ทดสอบความรู้ภาคทฤษฎี">＋ ทดสอบทฤษฎี</button>
+                  <button type="button" class="chip" data-daily-item="ฝึกทหารราบท่าอาวุธ">＋ ฝึกท่าอาวุธ</button>
+                  <button type="button" class="chip" data-daily-item="ฝึกทดสอบสถานีทหารราบท่าอาวุธ">＋ สถานีท่าอาวุธ</button>
+                  <button type="button" class="chip" data-daily-item="ฝึกทดสอบสถานีทหารราบท่ามือเปล่า">＋ สถานีท่ามือเปล่า</button>
+                  <button type="button" class="chip" data-daily-item="ฝึกทดสอบสถานีหมู่แถวชิด">＋ สถานีหมู่แถวชิด</button>
+                  <button type="button" class="chip" data-daily-item="ฝึกซ้อมสวนสนาม ณ ลานสวนสนาม">＋ ซ้อมสวนสนาม</button>
+                  <button type="button" class="chip" data-daily-item="">ล้างรายการ</button>
+                </div>
+                <div class="chip-bar" id="officeFixChips" style="margin-bottom:6px" hidden>
+                  <button type="button" class="chip" data-office-act="นักเรียน 100 นาย แก้ไขเป็น 101 นาย">แก้จำนวน นร.</button>
+                  <button type="button" class="chip" data-office-act="แก้ไขเวลาครับเป็น 0930 พร้อมครับ">แก้เวลา</button>
+                  <button type="button" class="chip" data-office-act="">ล้าง</button>
+                </div>
+                <textarea id="officeNote" rows="3" maxlength="2000" placeholder="พิมพ์รายละเอียด..."></textarea>
               </div>
             </div>
 
@@ -4226,6 +4305,8 @@
             rEatBox.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
             ch.classList.add('active');
             $('routineEatCount').value = cnt;
+            if ($('routineEatBuddhist')) $('routineEatBuddhist').value = '';
+            if ($('routineEatIslam')) $('routineEatIslam').value = '';
             render();
           };
           rEatBox.append(ch);
@@ -4763,6 +4844,9 @@
         const type = $('leaveType').value || 'เริ่มลา';
         const customReason = $('leaveNote').value.trim();
         if (type === 'กลับจากลา') {
+          if ($('leaveBagChecked')?.checked) {
+            lines.push('ตรวจค้นกระเป๋า ไม่เจอสิ่งผิดระเบียบ');
+          }
           const cleanR = customReason ? customReason.replace(/^ลา(ไป)?\s*/, '') : (leaveReasonBack || 'ลากิจส่วนตัว');
           lines.push(`กลับจากลา - ${cleanR}`);
         } else {
@@ -4817,6 +4901,29 @@
           lines.push(`${oNote || '(ชื่อกิจกรรม)'} ยกเลิกครับ`);
         } else if (type === 'o14_8') {
           lines.push('รับทราบครับ');
+        } else if (type === 'o14_9') {
+          const rangeStr = ($('officeDailyRange')?.value || '').trim() || '0600 - 1700';
+          const dailyUnit = String(unitName || 'ร้อย.ฝ.5 พัน ฝ.4').trim();
+          lines.push(dailyUnit);
+          lines.push('ขอรายงานการปฏิบัติ');
+          lines.push(`ประจำวันที่ ${oDate}`);
+          lines.push(`ตั้งแต่เวลา ${rangeStr} ดังนี้`);
+          lines.push('');
+          const items = oNote
+            ? oNote.split('\n').map(x => x.trim()).filter(Boolean).map(x => x.startsWith('-') ? x : `- ${x}`)
+            : ['- ออกกำลังกายตอนเช้า', '- ทำความสะอาดเขตพื้นที่รับผิดชอบ'];
+          items.forEach(it => lines.push(it));
+          lines.push('');
+          lines.push('การปฏิบัติเป็นไปด้วยความเรียบร้อย');
+        } else if (type === 'o14_10') {
+          lines.push(`นักเรียน${unitName}`);
+          lines.push('ต่อแถวหน้าห้องธุรการ เซ็นรับทราบใบเงินเดือน');
+          if (oNote) lines.push(oNote);
+        } else if (type === 'o14_11') {
+          if (oNote) lines.push(oNote);
+          lines.push('เดินทางจากกองร้อยไปสมัครเรียน สกร.(กศน.) ที่อาคารเรียน 1');
+        } else if (type === 'o14_12') {
+          lines.push(oNote || 'แก้ไขเวลาครับเป็น 0930 พร้อมครับ');
         } else {
           lines.push(type);
           if (oNote) lines.push(oNote);
@@ -4846,8 +4953,17 @@
       } else if (currentCat === 'routine') {
         // หมวด 1: กิจวัตรประจำวัน (1.1 – 1.10)
         if (instantText === '__ROUTINE_EAT__') {
-          const cnt = ($('routineEatCount')?.value || '').trim() || String(unitConfig.fullCount || 100);
-          lines.push(`นร.รับประทานอาหารจำนวน${cnt}นาย`);
+          const bStr = ($('routineEatBuddhist')?.value || '').trim();
+          const iStr = ($('routineEatIslam')?.value || '').trim();
+          if (bStr !== '' || iStr !== '') {
+            const bNum = Number(bStr || 0);
+            const iNum = Number(iStr || 0);
+            const tot = bNum + iNum;
+            lines.push(`นร.รับประทานอาหาร จำนวน ${tot} นาย พุทธ ${bNum} นาย อิสลาม ${iNum} นาย`);
+          } else {
+            const cnt = ($('routineEatCount')?.value || '').trim() || String(unitConfig.fullCount || 100);
+            lines.push(`นร.รับประทานอาหารจำนวน${cnt}นาย`);
+          }
         } else {
           lines.push(instantText);
         }
@@ -4932,12 +5048,14 @@
           lines.push(`หมายเลข ${numStr || '(หมายเลข)'}`);
           if (timeLine) lines.push(timeLine);
         } else if (phoneTpl === 'p4_8') {
-          lines.push('เบิกโทรศัพท์นักเรียน');
+          lines.push(`เบิกโทรศัพท์นักเรียน${numCount > 0 ? ' ' + numCount + ' นาย' : ''}`);
           lines.push(`หมายเลข ${numStr || '(หมายเลข)'}`);
+          if (pNote) lines.push(pNote);
           if (timeLine) lines.push(timeLine);
         } else if (phoneTpl === 'p4_9') {
-          lines.push('ส่งคืนโทรศัพท์นักเรียน');
+          lines.push(`ส่งคืนโทรศัพท์นักเรียน${numCount > 0 ? ' ' + numCount + ' นาย' : ''}`);
           lines.push(`หมายเลข ${numStr || '(หมายเลข)'}`);
+          if (pNote) lines.push(pNote);
           if (timeLine) lines.push(timeLine);
         } else if (phoneTpl === 'p4_10') {
           const devCnt = ($('phoneDeviceCount')?.value || '').trim() || String(Math.max(1, numCount));
@@ -4949,6 +5067,12 @@
           if (timeLine) lines.push(timeLine);
         } else if (phoneTpl === 'p4_12') {
           lines.push('กิจกรรมให้พลทหารใช้โทรศัพท์ส่วนตัว');
+          if (timeLine) lines.push(timeLine);
+        } else if (phoneTpl === 'p4_13') {
+          lines.push('แจกโทรศัพท์นักเรียนพักผ่อนตามอัธยาศัย');
+          if (timeLine) lines.push(timeLine);
+        } else if (phoneTpl === 'p4_14') {
+          lines.push('ส่งคืนโทรศัพท์ทั้งหมด เรียบร้อย');
           if (timeLine) lines.push(timeLine);
         } else {
           const title = $('phoneTitle').value.trim() || 'เบิกโทรศัพท์ประจำวัน';
@@ -5119,19 +5243,21 @@
         } else if (gunMode === 'oil') {
           lines.push('เบิกน้ำมันหล่อลื่น');
         } else if (gunMode === 'return') {
-          lines.push('นักเรียนคืนปืนเข้าคลัง');
+          const isCQ = !!$('gunModelCQ')?.checked;
+          lines.push(isCQ ? 'คืนปืน ซี.คิว จากคลังอาวุธ' : 'นักเรียนคืนปืนเข้าคลัง');
           lines.push('');
           lines.push(`จำนวนปืนทั้งหมด ${total} กระบอก`);
-          lines.push(`เบิกปืนจำนวน ${used} กระบอก`);
+          if (!isCQ) lines.push(`เบิกปืนจำนวน ${used} กระบอก`);
           lines.push(`คืนปืนจำนวน ${used} กระบอก`);
-          lines.push(`คงเหลือจำนวน ${total} กระบอก (ครบ)`);
+          lines.push(isCQ ? `คงเหลือจำนวน ${total} กระบอก` : `คงเหลือจำนวน ${total} กระบอก (ครบ)`);
           if ($('gunWithBayonet').checked) {
             lines.push('');
             lines.push(`และเข็มขัดสนามกับดาบปลายปืน ${used} ชุด`);
           }
           lines.push('');
         } else {
-          lines.push('นักเรียนเบิกปืนออกจากคลัง');
+          const isCQ = !!$('gunModelCQ')?.checked;
+          lines.push(isCQ ? 'เบิกปืน ซี.คิว จากคลังอาวุธ' : 'นักเรียนเบิกปืนออกจากคลัง');
           lines.push('');
           lines.push(`จำนวนปืนทั้งหมด ${total} กระบอก`);
           lines.push(`เบิกปืนจำนวน ${used} กระบอก`);
@@ -6204,17 +6330,28 @@
 
     decorateTapButtons();
 
+    let lastOfficeVal = 'o14_1';
     function syncOfficeSubUI(val) {
-      if ($('officeDateBox')) $('officeDateBox').hidden = !['o14_1', 'o14_2', 'o14_3'].includes(val);
-      if ($('officeDetailBox')) $('officeDetailBox').hidden = !['o14_3', 'o14_4', 'o14_5', 'o14_6', 'o14_7'].includes(val);
+      if (val !== lastOfficeVal && $('officeNote')) {
+        $('officeNote').value = '';
+      }
+      lastOfficeVal = val;
+      if ($('officeDateBox')) $('officeDateBox').hidden = !['o14_1', 'o14_2', 'o14_3', 'o14_9'].includes(val);
+      if ($('officeDailyRangeBox')) $('officeDailyRangeBox').hidden = val !== 'o14_9';
+      if ($('officeDetailBox')) $('officeDetailBox').hidden = !['o14_3', 'o14_4', 'o14_5', 'o14_6', 'o14_7', 'o14_9', 'o14_11', 'o14_12'].includes(val);
       if ($('officeCancelChips')) $('officeCancelChips').hidden = val !== 'o14_7';
+      if ($('officeDailyChips')) $('officeDailyChips').hidden = val !== 'o14_9';
+      if ($('officeFixChips')) $('officeFixChips').hidden = val !== 'o14_12';
       if ($('officeDetailLabel')) {
         const labels = {
           o14_3: '📝 รายละเอียดเพิ่มเติมของตารางปฏิบัติ',
           o14_4: '📝 รายละเอียดประกาศจากแผนกศึกษา',
           o14_5: '📝 รายละเอียดที่ได้รับอนุญาตนำเรียน',
           o14_6: '📝 รายละเอียดประชาสัมพันธ์',
-          o14_7: '📝 ชื่อกิจกรรมที่ยกเลิก'
+          o14_7: '📝 ชื่อกิจกรรมที่ยกเลิก',
+          o14_9: '📋 รายการปฏิบัติประจำวัน (แตะปุ่มเพื่อเพิ่มทีละบรรทัด หรือพิมพ์เอง)',
+          o14_11: '📝 จำนวนนักเรียน / หมายเหตุเพิ่มเติม (ไม่บังคับ เช่น นักเรียน 35 นาย)',
+          o14_12: '✏️ ข้อความแก้ไขรายงานก่อนหน้า'
         };
         $('officeDetailLabel').textContent = labels[val] || '📝 รายละเอียด';
       }
@@ -6237,6 +6374,7 @@
           }
           if (targetId === 'leaveType') {
             if ($('leaveDueWrap')) $('leaveDueWrap').hidden = val !== 'เริ่มลา';
+            if ($('leaveBagWrap')) $('leaveBagWrap').hidden = val !== 'กลับจากลา';
             $('showTimeLine').checked = false;
           } else if (targetId === 'welfareType') {
             if ($('welfareHourBox')) $('welfareHourBox').hidden = val !== '__WELFARE_VOL_HR__';
@@ -6292,12 +6430,40 @@
         render();
       };
     }
-    document.querySelectorAll('#officeCancelChips [data-office-act]').forEach(ch => {
+    document.querySelectorAll('#officeCancelChips [data-office-act], #officeFixChips [data-office-act]').forEach(ch => {
       ch.onclick = () => {
         $('officeNote').value = ch.dataset.officeAct;
         render();
       };
     });
+    document.querySelectorAll('#officeDailyChips [data-daily-item]').forEach(ch => {
+      ch.onclick = () => {
+        const item = ch.dataset.dailyItem;
+        if (!item) { $('officeNote').value = ''; render(); return; }
+        const cur = $('officeNote').value.trim();
+        $('officeNote').value = cur ? `${cur}\n- ${item}` : `- ${item}`;
+        render();
+      };
+    });
+    if ($('officeDailyRange')) $('officeDailyRange').addEventListener('input', render);
+    if ($('leaveBagChecked')) $('leaveBagChecked').onchange = render;
+    ['routineEatBuddhist', 'routineEatIslam'].forEach(id => {
+      if ($(id)) $(id).addEventListener('input', () => {
+        const b = Number($('routineEatBuddhist')?.value || 0);
+        const is = Number($('routineEatIslam')?.value || 0);
+        if (($('routineEatBuddhist')?.value || '').trim() !== '' || ($('routineEatIslam')?.value || '').trim() !== '') {
+          $('routineEatCount').value = String(b + is);
+        }
+        render();
+      });
+    });
+    if ($('routineEatClearRel')) {
+      $('routineEatClearRel').onclick = () => {
+        if ($('routineEatBuddhist')) $('routineEatBuddhist').value = '';
+        if ($('routineEatIslam')) $('routineEatIslam').value = '';
+        render();
+      };
+    }
 
     // Bind Quick Note Chips
     document.querySelectorAll('[data-note-target]').forEach(chip => {
@@ -6391,9 +6557,9 @@
       });
     });
 
-    // Category 4: 📱 โทรศัพท์ (4.1 – 4.12 แยกแท็บ ส่วนเจ้าหน้าที่ vs ส่วนพลทหาร)
+    // Category 4: 📱 โทรศัพท์ (4.1 – 4.14 แยกแท็บ ส่วนเจ้าหน้าที่ vs ส่วนพลทหาร)
     function syncPhoneSubUI() {
-      const showPurpose = !phoneSwapMode && ['p4_1', 'p4_2'].includes(phoneTpl);
+      const showPurpose = !phoneSwapMode && ['p4_1', 'p4_2', 'p4_8', 'p4_9'].includes(phoneTpl);
       if ($('phonePurposeGroup')) $('phonePurposeGroup').hidden = !showPurpose;
       if ($('phoneMultiClerkBox')) $('phoneMultiClerkBox').hidden = !(!phoneSwapMode && phoneTpl === 'p4_3');
       if ($('phoneDeviceCountBox')) $('phoneDeviceCountBox').hidden = !(!phoneSwapMode && phoneTpl === 'p4_10');
@@ -6428,6 +6594,8 @@
         $('phoneTitle').value = btn.dataset.phoneType;
         if (phoneTpl === 'p4_1' && !$('phoneExtraNote').value.trim()) {
           $('phoneExtraNote').value = 'สำหรับประจำที่กองร้อยช่วงเช้า';
+        } else if (['p4_8', 'p4_9'].includes(phoneTpl) && $('phoneExtraNote').value.trim() === 'สำหรับประจำที่กองร้อยช่วงเช้า') {
+          $('phoneExtraNote').value = '';
         }
         if (phoneTpl === 'p4_3') {
           syncMultiClerkNumbers();
@@ -6656,6 +6824,7 @@
     });
 
     $('gunWithBayonet').onchange = render;
+    if ($('gunModelCQ')) $('gunModelCQ').onchange = render;
 
     // Category 9: 📦 พัสดุ (9.1 – 9.8)
     function syncParcelSubUI() {
@@ -7784,6 +7953,7 @@
       { id: 'carpenter', name: 'ช่างไม้', nums: '001', active: true },
       { id: 'traffic', name: 'จราจร', nums: '001', active: true },
       { id: 'bkk', name: 'บก.กกฝ.', nums: '001', active: true },
+      { id: 'gpor', name: 'กพร.', nums: '001', active: true },
       { id: 'other_staff', name: 'เจ้าหน้าที่อื่น ๆ', nums: '001', active: true }
     ];
 
