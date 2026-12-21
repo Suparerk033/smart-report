@@ -2429,6 +2429,169 @@
       border-radius: 18px 18px 4px 18px;
       font-weight: 600;
     }
+
+    /* Roll Call / Personnel Headcount UI */
+    .rc-tab-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: rgba(6, 199, 85, 0.2);
+      color: #86efac;
+      font-variant-numeric: tabular-nums;
+    }
+    .nav-pills button.on .rc-tab-badge {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+    .rc-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+    .rc-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .rc-kpi {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      text-align: center;
+    }
+    .rc-kpi small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .rc-kpi strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1.15;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .rc-kpi.ok { background: var(--green-soft); border-color: #86efac; }
+    .rc-kpi.ok strong { color: var(--green-dark); }
+    .rc-kpi.out { background: var(--amber-soft); border-color: #fcd34d; }
+    .rc-kpi.out strong { color: #b45309; }
+    .rc-platoon-bar {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-sub);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      justify-content: space-between;
+    }
+    .rc-paint-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 560px) {
+      .rc-paint-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .rc-paint-btn {
+      min-height: 44px;
+      padding: 6px 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 11px;
+      flex-direction: column;
+      gap: 1px;
+      line-height: 1.2;
+    }
+    .rc-paint-btn small { font-size: 11px; font-weight: 600; opacity: 0.85; }
+    .rc-paint-btn.active[data-rc-paint="present"] { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+    .rc-paint-btn.active[data-rc-paint="duty"] { background: #eef2ff; border-color: #6366f1; color: #312e81; }
+    .rc-paint-btn.active[data-rc-paint="med"] { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+    .rc-paint-btn.active[data-rc-paint="leave"] { background: #faf5ff; border-color: #a855f7; color: #6b21a8; }
+    .rc-paint-btn.active[data-rc-paint="other"] { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+    .rc-platoon-hdr {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      margin: 10px 0 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .rc-tile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+      gap: 6px;
+    }
+    .rc-tile {
+      min-height: 50px;
+      padding: 5px 4px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.07s ease, border-color 0.12s ease;
+    }
+    .rc-tile:active { transform: scale(0.95); }
+    .rc-tile-num { font-size: 15px; font-weight: 700; line-height: 1.1; }
+    .rc-tile-tag {
+      font-size: 10px;
+      font-weight: 600;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      opacity: 0.9;
+      line-height: 1.1;
+    }
+    .rc-tile.st-duty { background: #eef2ff; border-color: #6366f1; color: #312e81; }
+    .rc-tile.st-med { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+    .rc-tile.st-leave { background: #faf5ff; border-color: #a855f7; color: #6b21a8; }
+    .rc-tile.st-other { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+    .rc-warn-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      color: #92400e;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .rc-range-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    [data-theme="dark"] .rc-kpi.ok { background: rgba(16, 185, 129, 0.16); border-color: #34d399; }
+    [data-theme="dark"] .rc-kpi.ok strong { color: #6ee7b7; }
+    [data-theme="dark"] .rc-kpi.out { background: rgba(245, 158, 11, 0.16); border-color: #fbbf24; }
+    [data-theme="dark"] .rc-kpi.out strong { color: #fcd34d; }
+    [data-theme="dark"] .rc-tile.st-duty, [data-theme="dark"] .rc-paint-btn.active[data-rc-paint="duty"] { background: rgba(99, 102, 241, 0.28) !important; border-color: #818cf8 !important; color: #e0e7ff !important; }
+    [data-theme="dark"] .rc-tile.st-med, [data-theme="dark"] .rc-paint-btn.active[data-rc-paint="med"] { background: rgba(239, 68, 68, 0.28) !important; border-color: #f87171 !important; color: #fee2e2 !important; }
+    [data-theme="dark"] .rc-tile.st-leave, [data-theme="dark"] .rc-paint-btn.active[data-rc-paint="leave"] { background: rgba(168, 85, 247, 0.28) !important; border-color: #c084fc !important; color: #f3e8ff !important; }
+    [data-theme="dark"] .rc-tile.st-other, [data-theme="dark"] .rc-paint-btn.active[data-rc-paint="other"] { background: rgba(245, 158, 11, 0.28) !important; border-color: #fbbf24 !important; color: #fef3c7 !important; }
+    [data-theme="dark"] .rc-paint-btn.active[data-rc-paint="present"] { background: rgba(16, 185, 129, 0.28) !important; border-color: #34d399 !important; color: #d1fae5 !important; }
+    [data-theme="dark"] .rc-warn-box { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
   </style>
 </head>
 
@@ -2448,6 +2611,7 @@
 
       <div class="nav-pills" id="topNav" hidden>
         <button type="button" data-tab="create" class="on">⚡ รายงาน</button>
+        <button type="button" data-tab="rollcall" id="rollcallTab">👥 ยอดพล <span id="rcTabBadge" class="rc-tab-badge"></span></button>
         <button type="button" data-tab="history">📋 ประวัติ</button>
         <button type="button" data-tab="summary" id="summaryTab" hidden>📊 สรุปยอด</button>
         <button type="button" data-tab="staff" id="staffTab" hidden>⚙️ ชุดเวร</button>
@@ -3835,6 +3999,132 @@
         </form>
       </section>
 
+      <!-- ROLL CALL / PERSONNEL HEADCOUNT PANEL (Synced via Google Sheets ROLL_CALL) -->
+      <section id="rollcall" class="panel" hidden>
+        <div class="rc-wrap">
+          <div class="card">
+            <div class="row" style="align-items:flex-start;gap:8px">
+              <div>
+                <h2 style="margin:0;font-size:18px">👥 เช็คยอดพลในกองร้อย</h2>
+                <small id="rcStatusInfo" style="color:var(--muted);font-weight:600">กำลังโหลด...</small>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button type="button" id="rcReloadBtn" class="btn-sm">🔄 โหลดล่าสุด</button>
+                <button type="button" id="rcSyncDutyBtn" class="btn-sm primary">📥 ดึงเลขชุดเวร</button>
+                <button type="button" id="rcClearDutyBtn" class="btn-sm">↩️ คืนเฉพาะ จนท.</button>
+                <button type="button" id="rcResetAllBtn" class="btn-sm">✅ อยู่ครบทุกคน</button>
+              </div>
+            </div>
+
+            <div class="rc-kpi-grid">
+              <div class="rc-kpi"><small>ยอดบัญชีพล</small><strong id="rcTotalNum">0</strong></div>
+              <div class="rc-kpi ok"><small>อยู่ในแถว</small><strong id="rcPresentNum">0</strong></div>
+              <div class="rc-kpi out"><small>จำหน่าย</small><strong id="rcOutNum">0</strong></div>
+            </div>
+            <div id="rcPlatoonBar" class="rc-platoon-bar"></div>
+            <div id="rcExtraWarn" class="rc-warn-box" hidden></div>
+
+            <button type="button" id="rcSaveBtn" class="green" style="width:100%;min-height:46px;font-size:15.5px;margin-top:10px" disabled>💾 บันทึกยอดพลซิงค์ทุกเครื่อง</button>
+          </div>
+
+          <div class="card">
+            <div class="topic-title" style="margin-bottom:6px">1. เลือกสถานะแล้วแตะหมายเลขด้านล่าง (แตะซ้ำเพื่อคืนเป็น “อยู่”)</div>
+            <div class="rc-paint-bar" id="rcPaintBar">
+              <button type="button" class="rc-paint-btn" data-rc-paint="present"><span>🟢 อยู่</span><small id="rcCntPresent">0</small></button>
+              <button type="button" class="rc-paint-btn active" data-rc-paint="duty"><span>🔵 จนท.</span><small id="rcCntDuty">0</small></button>
+              <button type="button" class="rc-paint-btn" data-rc-paint="med"><span>🔴 แพทย์</span><small id="rcCntMed">0</small></button>
+              <button type="button" class="rc-paint-btn" data-rc-paint="leave"><span>🟣 ลา</span><small id="rcCntLeave">0</small></button>
+              <button type="button" class="rc-paint-btn" data-rc-paint="other"><span>🟠 อื่น ๆ</span><small id="rcCntOther">0</small></button>
+            </div>
+
+            <div id="rcLabelRow" style="margin-bottom:10px;padding:8px 10px;background:var(--bg);border-radius:10px;border:1px solid var(--line)">
+              <input id="rcLabelInput" maxlength="40" placeholder="ระบุรายละเอียดสั้น (เช่น เวรโต๊ะ, มว.แพทย์, ลากลับบ้าน)" style="min-height:40px;margin-bottom:6px">
+              <div id="rcLabelChips" class="chip-bar"></div>
+            </div>
+
+            <div class="chip-bar" id="rcFilterBar" style="margin-bottom:8px">
+              <button type="button" class="chip active" data-rc-filter="all">ทั้งหมด</button>
+              <button type="button" class="chip" data-rc-filter="1">หมวด 1</button>
+              <button type="button" class="chip" data-rc-filter="2">หมวด 2</button>
+              <button type="button" class="chip" data-rc-filter="3">หมวด 3</button>
+              <button type="button" class="chip" data-rc-filter="out">เฉพาะจำหน่าย</button>
+            </div>
+
+            <div style="display:flex;gap:6px;margin-bottom:10px">
+              <input id="rcQuickNum" inputmode="numeric" maxlength="3" placeholder="ค้นหาหรือกรอกเลข 3 หลักด่วน (เช่น 218)" style="min-height:42px;flex:1">
+              <button type="button" id="rcQuickApplyBtn" class="primary" style="min-height:42px;white-space:nowrap">เปลี่ยนสถานะ</button>
+            </div>
+
+            <div id="rcGrid"></div>
+          </div>
+
+          <div class="card">
+            <div class="topic-title" style="margin-bottom:6px">2. ข้อความสรุปยอดพลส่ง LINE &amp; บันทึกลงระบบ</div>
+            <div class="chip-bar" id="rcTitleChips" style="margin-bottom:8px">
+              <button type="button" class="chip active" data-rc-title="สรุปยอดกำลังพล">สรุปยอดกำลังพล</button>
+              <button type="button" class="chip" data-rc-title="แถวตรวจบัญชีพลช่วงเช้า">ตรวจบัญชีพลเช้า</button>
+              <button type="button" class="chip" data-rc-title="รวมยอดแถวทุ่ม">รวมยอดแถวทุ่ม</button>
+              <button type="button" class="chip" data-rc-title="ยอดกำลังพลก่อนฝึก">ยอดก่อนฝึก</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px 14px;margin-bottom:8px;font-size:13px">
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="rcShowNums" checked style="width:17px;height:17px;min-height:auto"><span>แสดงหมายเลขจำหน่าย</span></label>
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="rcShowPlatoons" style="width:17px;height:17px;min-height:auto"><span>แยกยอด มว.1/2/3</span></label>
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="rcShowTime" checked style="width:17px;height:17px;min-height:auto"><span>ใส่เวลา</span></label>
+            </div>
+            <div id="rcPreview" class="preview-screen" aria-live="polite" style="margin-bottom:10px"></div>
+            <div class="grid-2">
+              <button type="button" id="rcCopyBtn" style="min-height:48px">📋 คัดลอกสรุปยอด</button>
+              <button type="button" id="rcSendLineBtn" class="green" style="min-height:48px">💬 บันทึก &amp; ส่งสรุปยอดไป LINE</button>
+            </div>
+          </div>
+
+          <details class="cfg-acc" id="rcConfigDetails">
+            <summary>⚙️ ตั้งค่าบัญชีพล 3 หมวด &amp; การเชื่อมรายงานอัตโนมัติ</summary>
+            <div class="cfg-acc-body">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;padding:6px 8px;background:var(--bg);border-radius:8px;border:1px solid var(--line)">
+                <input type="checkbox" id="rcAutoSyncChk" checked style="width:18px;height:18px;min-height:auto">
+                <span>อัปเดตยอดพลอัตโนมัติเมื่อกดส่งรายงาน <strong>เจ้าหน้าที่ / การแพทย์ / การลา</strong></span>
+              </label>
+
+              <div class="cfg-box">
+                <div class="row" style="margin-bottom:4px"><strong>หมวด 1</strong><small id="rcP1Count" style="color:var(--muted);font-weight:700">0 นาย</small></div>
+                <div class="rc-range-row">
+                  <input id="rcP1Start" inputmode="numeric" maxlength="3" placeholder="เริ่ม เช่น 101" style="min-height:38px;text-align:center">
+                  <span style="font-weight:700">ถึง</span>
+                  <input id="rcP1End" inputmode="numeric" maxlength="3" placeholder="ถึง เช่น 134" style="min-height:38px;text-align:center">
+                  <button type="button" class="btn-sm" data-rc-gen="1">สร้างช่วงเลข</button>
+                </div>
+                <textarea id="rcP1Nums" rows="2" placeholder="เลข 3 หลักคั่นเว้นวรรค (ลบเลขที่จำหน่ายออกถาวรได้)"></textarea>
+              </div>
+
+              <div class="cfg-box">
+                <div class="row" style="margin-bottom:4px"><strong>หมวด 2</strong><small id="rcP2Count" style="color:var(--muted);font-weight:700">0 นาย</small></div>
+                <div class="rc-range-row">
+                  <input id="rcP2Start" inputmode="numeric" maxlength="3" placeholder="เริ่ม เช่น 201" style="min-height:38px;text-align:center">
+                  <span style="font-weight:700">ถึง</span>
+                  <input id="rcP2End" inputmode="numeric" maxlength="3" placeholder="ถึง เช่น 233" style="min-height:38px;text-align:center">
+                  <button type="button" class="btn-sm" data-rc-gen="2">สร้างช่วงเลข</button>
+                </div>
+                <textarea id="rcP2Nums" rows="2" placeholder="เลข 3 หลักคั่นเว้นวรรค"></textarea>
+              </div>
+
+              <div class="cfg-box">
+                <div class="row" style="margin-bottom:4px"><strong>หมวด 3</strong><small id="rcP3Count" style="color:var(--muted);font-weight:700">0 นาย</small></div>
+                <div class="rc-range-row">
+                  <input id="rcP3Start" inputmode="numeric" maxlength="3" placeholder="เริ่ม เช่น 301" style="min-height:38px;text-align:center">
+                  <span style="font-weight:700">ถึง</span>
+                  <input id="rcP3End" inputmode="numeric" maxlength="3" placeholder="ถึง เช่น 333" style="min-height:38px;text-align:center">
+                  <button type="button" class="btn-sm" data-rc-gen="3">สร้างช่วงเลข</button>
+                </div>
+                <textarea id="rcP3Nums" rows="2" placeholder="เลข 3 หลักคั่นเว้นวรรค"></textarea>
+              </div>
+
+              <button type="button" id="rcSaveRosterBtn" class="green" style="width:100%;min-height:48px;font-size:15.5px">💾 บันทึกบัญชีพล 3 หมวดขึ้นระบบ</button>
+            </div>
+          </details>
+        </div>
+      </section>
+
       <!-- HISTORY PANEL -->
       <section id="history" class="panel" hidden>
         <div class="metrics" id="metrics"></div>
@@ -4568,6 +4858,7 @@
 
       applyUnitConfigToUI();
       render();
+      if (typeof renderRollCall === 'function' && rcData) renderRollCall();
       $('unitConfigModal').hidden = true;
 
       // Sync to server via categoryConfig so all phones in the unit receive it
@@ -5688,6 +5979,7 @@
         try { await sharing; } catch (e) { shareErr = e; }
         if (!history.some(x => x.id === r.id)) history.unshift(r);
         renderChatHistoryFeed();
+        syncRollCallFromReport(currentCat);
         if (!shareErr) {
           pendingSave = null; draft = null; localShareDraft = null; clearPhoto();
           toast(withText
@@ -5788,6 +6080,7 @@
         try { await sharing; } catch (e) { shareErr = e; }
         if (!history.some(x => x.id === r.id)) history.unshift(r);
         renderChatHistoryFeed();
+        syncRollCallFromReport(currentCat);
         draft = { id: r.id, report: r, photoCount: snapshot.length, textSent: !shareErr, photosShared: false };
         localShareDraft = snapshot.length ? { id: r.id, images: snapshot.slice() } : null;
         if (!shareErr) pendingSave = null; // a cancelled share keeps the same request id, so retrying does not create a second report
@@ -5833,6 +6126,7 @@
         pendingSave = null;
         if (!history.some(x => x.id === r.id)) history.unshift(r);
         renderChatHistoryFeed();
+        const rcMsg = syncRollCallFromReport(currentCat);
         if (restrictedShare({activity:'CAT:'+currentCat})) {
           localShareDraft = null; draft = null; if (snapshot.length) clearPhoto(); updateSendButtons();
           toast(demo ? 'บันทึกตัวอย่างแล้ว' : 'บันทึกแล้ว • รายงานนี้ใช้ภายในเท่านั้น ไม่ส่งเข้า LINE');
@@ -5840,7 +6134,7 @@
         }
         draft = { id: r.id, report: r, photoCount: snapshot.length, textSent: false, photosShared: false, followPrompt: snapshot.length > 0 };
         localShareDraft = snapshot.length ? { id: r.id, images: snapshot.slice() } : null; // photos stay on screen for button ②
-        if (snapshot.length) await persistDraft(); else await pendingClear();
+        if (snapshot.length) await persistDraft(); else pendingClear();
         let how;
         if (r.line && r.line.state === 'SENT') { autoSentIds.add(r.id); draft.textSent = true; how = 'bot'; }
         else if (demo) { draft.textSent = true; how = 'demo'; }
@@ -5855,11 +6149,11 @@
         }
         updateSendButtons();
         const more = snapshot.length ? ' • กด ② ส่งรูปต่อ' : ' • แตะปุ่มรูปในแชท LINE เพื่อแนบหลายรูปเป็นกรอบรวมแท้';
-        toast(how === 'demo' ? 'บันทึกตัวอย่างแล้ว — ไม่มีการส่ง LINE จริง'
+        toast((how === 'demo' ? 'บันทึกตัวอย่างแล้ว — ไม่มีการส่ง LINE จริง'
           : (how === 'liff' || how === 'bot') ? '✅ ส่งข้อความเข้ากลุ่มแล้ว' + more
           : how === 'liffFailed' ? 'ส่งตรงเข้ากลุ่มไม่สำเร็จ จึงเปิด LINE ให้แทน • เลือกกลุ่มและกดส่ง' + more
           : how === 'needTap' ? 'บันทึกแล้ว • กด "① ส่งข้อความก่อน" ในหน้าต่างที่เปิดขึ้น'
-          : 'เปิดแอป LINE แล้ว • เลือกกลุ่ม กดส่งข้อความ' + more);
+          : 'เปิดแอป LINE แล้ว • เลือกกลุ่ม กดส่งข้อความ' + more) + (rcMsg ? ' • ' + rcMsg : ''));
       } catch (e) {
         autoClockEnabled = false;
         toast((e.message || 'บันทึกไม่สำเร็จ') + ' — กดบันทึกอีกครั้งเพื่อทำต่อ');
@@ -7109,7 +7403,31 @@
           if (a[0] !== 'demo' || (a[1] !== demoPin && a[1] !== 'demo')) throw Error('โหมดทดลองใช้รหัส demo / PIN ' + demoPin);
           return { token: 'demo', user: demoUsers[0] };
         case 'bootstrap':
-          return { user: demoUsers[0], templates: demoTemplates, dutyTeams: demoDutyRoster(), categories:demoCategories };
+          return { user: demoUsers[0], templates: demoTemplates, dutyTeams: demoDutyRoster(), categories:demoCategories, rollCall: JSON.parse(JSON.stringify(demoRollCall)) };
+        case 'getRollCall':
+          return JSON.parse(JSON.stringify(demoRollCall));
+        case 'saveRollCall': {
+          if (a[1] !== demoRollCall.revision) throw Error('ยอดพลถูกแก้ไขจากเครื่องอื่น กรุณากดรีเฟรชก่อน');
+          demoRollCall = {
+            revision: demoRollCall.revision + 1,
+            updatedAt: stamp(),
+            updatedBy: 'demo',
+            platoons: JSON.parse(JSON.stringify(a[2].platoons)),
+            status: JSON.parse(JSON.stringify(a[2].status || {})),
+            autoSync: a[2].autoSync !== false
+          };
+          return JSON.parse(JSON.stringify(demoRollCall));
+        }
+        case 'applyRollCallDelta': {
+          if (!demoRollCall.autoSync) return JSON.parse(JSON.stringify(demoRollCall));
+          const nums = Array.isArray(a[1]) ? a[1] : [];
+          const entry = a[2] || null;
+          nums.forEach(n => { if (entry) demoRollCall.status[n] = { ...entry }; else delete demoRollCall.status[n]; });
+          demoRollCall.revision++;
+          demoRollCall.updatedAt = stamp();
+          demoRollCall.updatedBy = 'demo';
+          return JSON.parse(JSON.stringify(demoRollCall));
+        }
         case 'adminCategories': return JSON.parse(JSON.stringify(demoCategories));
         case 'adminSaveCategories': { if(a[1]!==demoCategories.revision) throw Error('ข้อมูลเปลี่ยนแล้ว'); demoCategories={revision:a[1]+1,items:validateCategoryDraft(a[2])}; return JSON.parse(JSON.stringify(demoCategories)); }
         case 'dailySummary': return summaryData(demoReports,a[1]);
@@ -7212,6 +7530,7 @@
       extractUnitCfgFromCategories(categoryConfig);
       applyDutyRoster(x.dutyTeams || {});
       applyUnitConfigToUI();
+      initRollCallFromBootstrap(x.rollCall);
       drawCategoryMenu();
       tab('create');
       $('username').textContent = user.name;
@@ -7380,15 +7699,20 @@
     renderLoginPin();
 
     $('logout').onclick = async () => {
-      if (staffBusy || categoryBusy || shareBusy || savingReport) return;
+      if (staffBusy || categoryBusy || rcBusy || shareBusy || savingReport) return;
       if (categoryDirty && !window.confirm('ยังไม่ได้บันทึกหมวดหมู่ ออกจากระบบหรือไม่?')) return;
       if (staffDirty && !window.confirm('ยังไม่ได้บันทึกข้อมูลเจ้าหน้าที่ ออกจากระบบหรือไม่?')) return;
+      if (rcDirty && !window.confirm('ยังไม่ได้บันทึกข้อมูลยอดพล ออกจากระบบหรือไม่?')) return;
       clearSession();
       try { await call('logout', token); } catch (e) {}
       token = '';
       user = null;
       staffData = null;
       staffDirty = false;
+      rcData = null;
+      rcDirty = false;
+      if ($('rcGrid')) $('rcGrid').replaceChildren();
+      if ($('rcTabBadge')) $('rcTabBadge').textContent = '';
       categoryDraft=null; categoryDirty=false; $('catRows').replaceChildren(); $('summaryRows').replaceChildren(); $('summaryInfo').textContent='';
       for(const k of ['med','leave','welfare','office','incident','custom']) $(k+'Note').value=''; $('leaveDue').value=''; $('dutyExtraNote').value=''; $('manualMessage').value='';
       $('staffRows').replaceChildren();
@@ -7421,15 +7745,17 @@
 
     function tab(t) {
       if (['staff','admin','categories','summary'].includes(t) && user?.role !== 'ADMIN') return;
-      if (staffBusy || categoryBusy || savingReport) return;
+      if (staffBusy || categoryBusy || rcBusy || savingReport) return;
       if(categoryDirty && t!=='categories' && !window.confirm('ละทิ้งการแก้ไขหมวดหมู่ที่ยังไม่ได้บันทึก?')) return;
       if(t!=='categories') categoryDirty=false;
       if (staffDirty && !$('staff').hidden && t !== 'staff' && !window.confirm('ยังไม่ได้บันทึกข้อมูลเจ้าหน้าที่ ออกจากหน้านี้หรือไม่?')) return;
       if (t !== 'staff') staffDirty = false;
+      if (rcDirty && !$('rollcall').hidden && t !== 'rollcall' && !window.confirm('ยังไม่ได้บันทึกการแก้ไขยอดพล ออกจากหน้านี้หรือไม่?')) return;
       document.querySelectorAll('.panel').forEach(x => { x.hidden = x.id !== t; });
       document.querySelectorAll('[data-tab]').forEach(x => {
         x.classList.toggle('on', x.dataset.tab === t);
       });
+      if (t === 'rollcall') { if (!rcData) loadRollCall(true); else { syncRollCallLabelChips(); renderRollCall(); } }
       if (t === 'history') refresh();
       if (t === 'admin') loadUsers();
       if (t === 'staff') loadStaff();
@@ -8135,6 +8461,7 @@
         staffDraw();
         try {
           applyDutyRoster(await call('getDutyTeams', token));
+          if (typeof syncRollCallLabelChips === 'function') syncRollCallLabelChips();
           toast('บันทึกเรียบร้อย — เลือกกลุ่มใหม่เพื่อใช้รายชื่อที่แก้ไข');
         } catch (e) {
           toast('บันทึกแล้ว แต่โหลดรายชื่อใหม่ไม่สำเร็จ กรุณากดโหลดล่าสุด');
@@ -8273,6 +8600,602 @@
     function summaryData(reports,day){const counts={};let total=0,photos=0,confirmed=0;for(const r of reports){if(String(r.createdAt).slice(0,10)!==day)continue;const c=reportCat(r);if(c==='legacy'||!demoCategories.items.some(x=>x.id===c&&x.summaryMode!=='off')||['gun','phone','formation'].includes(c))continue;counts[c]=(counts[c]||0)+1;total++;photos+=Number(r.photoCount||0)+Number(r.localPhotoCount||0);if(r.status==='SELF_CONFIRMED')confirmed++;}return {total,photos,confirmed,counts};}
     async function loadSummary(){if(user?.role!=='ADMIN')return;const day=$('summaryDate').value;if(!day)return;const t=token;$('summaryRows').replaceChildren();$('summaryInfo').textContent='กำลังโหลด...';try{const s=await call('dailySummary',t,day);if(t!==token||day!==$('summaryDate').value)return;$('summaryInfo').textContent=`รายงาน ${s.total} รายการ • จำนวนรูปแนบที่แจ้ง ${s.photos} รูป • ยืนยันส่ง ${s.confirmed} รายการ`;for(const c of [...categoryConfig.items,{id:'legacy',name:'รายงานเดิม / ไม่จัดหมวด'}]){if(c.summaryMode==='off'||['gun','phone','formation','legacy'].includes(c.id)||(!s.counts[c.id]&&(!c.active||c.summaryMode!=='always')))continue;const row=elem('div',undefined,'report row');row.append(elem('strong',c.name),elem('span',(s.counts[c.id]||0)+' รายการ'));$('summaryRows').append(row);}}catch(e){$('summaryInfo').textContent=e.message;}}
     $('summaryRefresh').onclick=loadSummary;
+
+    // =========================================================================
+    // ROLL CALL / PERSONNEL HEADCOUNT SYSTEM (Synced with Code1.gs ROLL_CALL)
+    // =========================================================================
+    function rcRange(start, end) {
+      const out = [];
+      for (let i = start; i <= end; i++) out.push(String(i).padStart(3, '0'));
+      return out;
+    }
+    let demoRollCall = {
+      revision: 0,
+      updatedAt: '',
+      updatedBy: '',
+      platoons: { '1': rcRange(101, 134), '2': rcRange(201, 233), '3': rcRange(301, 333) },
+      status: {},
+      autoSync: true
+    };
+    let rcData = null;
+    let rcBusy = false;
+    let rcDirty = false;
+    let rcPaintMode = 'duty';
+    let rcFilter = 'all';
+    let rcTitle = 'สรุปยอดกำลังพล';
+    const RC_DEFAULT_LABELS = { duty: 'เวรโต๊ะ', med: 'มว.แพทย์', leave: 'ลากลับบ้าน', other: 'ฝึกพลแตร/พลธง' };
+    const RC_STATIC_CHIPS = {
+      med: ['มว.แพทย์', 'ไปล้างแผล', 'นอน รพ.', 'กักตัว', 'พักฟื้น'],
+      leave: ['ลากลับบ้าน', 'ลากิจ', 'รับปริญญา', 'รายงานตัวตามหมายนัด'],
+      other: ['ฝึกพลแตร/พลธง', 'อบรม', 'พักฝึก', 'คัดเลือกหน่วย', 'ธุระ/ตัดผม']
+    };
+
+    function rcNormalizeSnapshot(s) {
+      if (!s || typeof s !== 'object' || !s.platoons) {
+        return JSON.parse(JSON.stringify(demoRollCall));
+      }
+      return {
+        revision: Number(s.revision || 0),
+        updatedAt: String(s.updatedAt || ''),
+        updatedBy: String(s.updatedBy || ''),
+        platoons: {
+          '1': Array.isArray(s.platoons['1']) ? s.platoons['1'].filter(x => /^\d{3}$/.test(x)) : [],
+          '2': Array.isArray(s.platoons['2']) ? s.platoons['2'].filter(x => /^\d{3}$/.test(x)) : [],
+          '3': Array.isArray(s.platoons['3']) ? s.platoons['3'].filter(x => /^\d{3}$/.test(x)) : []
+        },
+        status: (s.status && typeof s.status === 'object') ? JSON.parse(JSON.stringify(s.status)) : {},
+        autoSync: s.autoSync !== false
+      };
+    }
+
+    function rcAllRosterSet() {
+      const s = new Set();
+      if (!rcData) return s;
+      ['1', '2', '3'].forEach(k => (rcData.platoons[k] || []).forEach(n => s.add(n)));
+      return s;
+    }
+
+    function rcStats() {
+      const roster = rcAllRosterSet();
+      const counts = { total: roster.size, present: 0, out: 0, duty: 0, med: 0, leave: 0, other: 0 };
+      const byPlatoon = {};
+      ['1', '2', '3'].forEach(k => {
+        const arr = rcData.platoons[k] || [];
+        let pOut = 0;
+        arr.forEach(n => {
+          const st = rcData.status[n];
+          if (st && ['duty', 'med', 'leave', 'other'].includes(st.cat)) {
+            pOut++;
+            counts.out++;
+            counts[st.cat]++;
+          }
+        });
+        byPlatoon[k] = { total: arr.length, present: arr.length - pOut, out: pOut };
+      });
+      counts.present = counts.total - counts.out;
+      const extras = Object.keys(rcData.status || {}).filter(n => !roster.has(n) && rcData.status[n]).sort();
+      return { counts, byPlatoon, extras };
+    }
+
+    function rcControls(busy) {
+      rcBusy = busy;
+      ['rcReloadBtn', 'rcSyncDutyBtn', 'rcClearDutyBtn', 'rcResetAllBtn', 'rcSaveRosterBtn', 'rcSendLineBtn'].forEach(id => {
+        if ($(id)) $(id).disabled = busy;
+      });
+      if ($('rcSaveBtn')) {
+        $('rcSaveBtn').disabled = busy || !rcData || !rcDirty;
+        $('rcSaveBtn').textContent = busy
+          ? 'กำลังบันทึกซิงค์...'
+          : rcDirty ? '💾 บันทึกยอดพลซิงค์ทุกเครื่อง (มีการแก้ไข)' : '✓ ยอดพลซิงค์ล่าสุดแล้ว';
+      }
+    }
+
+    function syncRollCallLabelChips() {
+      const row = $('rcLabelRow'), box = $('rcLabelChips'), inp = $('rcLabelInput');
+      if (!row || !box || !inp) return;
+      row.hidden = rcPaintMode === 'present';
+      if (rcPaintMode === 'present') return;
+      let chips = [];
+      if (rcPaintMode === 'duty') {
+        const seen = new Set();
+        Object.values(DUTY_TEAMS || {}).forEach(info => {
+          const lbl = cleanDutyRoleTitle(info.role).replace(/^เจ้าหน้าที่/, '').trim() || 'จนท.';
+          if (!seen.has(lbl) && chips.length < 12) { seen.add(lbl); chips.push(lbl); }
+        });
+        if (!chips.length) chips = ['เวรโต๊ะ', 'เสมียน', 'พลาธิการ', 'ศกร.', 'เกษตร', 'บก.กกฝ.'];
+      } else {
+        chips = RC_STATIC_CHIPS[rcPaintMode] || [];
+      }
+      if (!inp.value.trim() || !chips.includes(inp.value.trim())) {
+        inp.value = chips[0] || RC_DEFAULT_LABELS[rcPaintMode] || '';
+      }
+      box.replaceChildren();
+      chips.forEach(lbl => {
+        const ch = elem('button', lbl, 'chip' + (inp.value.trim() === lbl ? ' active' : ''));
+        ch.type = 'button';
+        ch.onclick = () => {
+          inp.value = lbl;
+          box.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+          ch.classList.add('active');
+        };
+        box.append(ch);
+      });
+    }
+
+    function buildRollCallMessage() {
+      if (!rcData) return '';
+      const { counts, byPlatoon } = rcStats();
+      const showNums = $('rcShowNums') ? $('rcShowNums').checked : true;
+      const showPlatoons = $('rcShowPlatoons') ? $('rcShowPlatoons').checked : false;
+      const showTime = $('rcShowTime') ? $('rcShowTime').checked : true;
+      const roster = rcAllRosterSet();
+      const lines = [];
+      lines.push(`${rcTitle} ${unitName || 'ร้อย 5 พัน 4'}`.trim());
+      lines.push(`ยอดบัญชีพล ${counts.total} นาย`);
+      if (counts.out === 0) {
+        lines.push('จำหน่าย 0 นาย (อยู่ครบ)');
+      } else {
+        lines.push(`จำหน่าย ${counts.out} นาย`);
+        const buckets = { duty: [], med: [], leave: [], other: [] };
+        [...roster].sort().forEach(n => {
+          const st = rcData.status[n];
+          if (st && buckets[st.cat]) buckets[st.cat].push({ num: n, label: st.label || '' });
+        });
+        if (buckets.duty.length) {
+          lines.push(`- เจ้าหน้าที่ ${buckets.duty.length} นาย`);
+          const byRole = new Map();
+          buckets.duty.forEach(it => {
+            const k = it.label || 'เจ้าหน้าที่';
+            if (!byRole.has(k)) byRole.set(k, []);
+            byRole.get(k).push(it.num);
+          });
+          for (const [role, nums] of byRole.entries()) {
+            lines.push(showNums ? `  • ${role} ${nums.length} นาย (${nums.join(' ')})` : `  • ${role} ${nums.length} นาย`);
+          }
+        }
+        const fmtList = (arr, fallback) => {
+          if (!showNums) return '';
+          const distinct = new Set(arr.map(x => x.label || fallback));
+          if (distinct.size <= 1) return ` (${arr.map(x => x.num).join(' ')})`;
+          return ' (' + arr.map(x => x.label ? `${x.num}-${x.label}` : x.num).join(', ') + ')';
+        };
+        if (buckets.med.length) lines.push(`- มว.แพทย์/ป่วย ${buckets.med.length} นาย${fmtList(buckets.med, 'มว.แพทย์')}`);
+        if (buckets.leave.length) lines.push(`- ลา ${buckets.leave.length} นาย${fmtList(buckets.leave, 'ลา')}`);
+        if (buckets.other.length) lines.push(`- อื่น ๆ ${buckets.other.length} นาย${fmtList(buckets.other, 'อื่น ๆ')}`);
+      }
+      lines.push(`คงเหลือในแถว ${counts.present} นาย`);
+      if (showPlatoons) {
+        const pParts = ['1', '2', '3'].filter(k => byPlatoon[k].total > 0).map(k => `มว.${k} (${byPlatoon[k].present}/${byPlatoon[k].total})`);
+        if (pParts.length) lines.push('แยกหมวด: ' + pParts.join(' • '));
+      }
+      if (showTime) lines.push('เวลา ' + thaiTime().replace(':', ''));
+      return lines.join('\n');
+    }
+
+    function rcApplyTile(num, mode, label) {
+      if (!rcData || rcBusy || !/^\d{3}$/.test(num)) return;
+      const cur = rcData.status[num];
+      if (mode === 'present' || (cur && cur.cat === mode && (cur.label || '') === (label || ''))) {
+        delete rcData.status[num];
+      } else {
+        rcData.status[num] = { cat: mode, label: String(label || '').trim().slice(0, 40), at: thaiTime() };
+      }
+      rcDirty = true;
+      renderRollCall();
+    }
+
+    function fillRollCallConfigInputs() {
+      if (!rcData) return;
+      if ($('rcAutoSyncChk')) $('rcAutoSyncChk').checked = rcData.autoSync !== false;
+      ['1', '2', '3'].forEach(k => {
+        const arr = rcData.platoons[k] || [];
+        const ta = $('rcP' + k + 'Nums');
+        if (ta) ta.value = arr.join(' ');
+        if ($('rcP' + k + 'Count')) $('rcP' + k + 'Count').textContent = arr.length + ' นาย';
+        if ($('rcP' + k + 'Start') && arr.length) $('rcP' + k + 'Start').value = arr[0];
+        if ($('rcP' + k + 'End') && arr.length) $('rcP' + k + 'End').value = arr[arr.length - 1];
+      });
+    }
+
+    function renderRollCall() {
+      if (!rcData) return;
+      const { counts, byPlatoon, extras } = rcStats();
+      if ($('rcTabBadge')) $('rcTabBadge').textContent = counts.total ? `${counts.present}/${counts.total}` : '';
+      if ($('rcTotalNum')) $('rcTotalNum').textContent = counts.total;
+      if ($('rcPresentNum')) $('rcPresentNum').textContent = counts.present;
+      if ($('rcOutNum')) $('rcOutNum').textContent = counts.out;
+      if ($('rcCntPresent')) $('rcCntPresent').textContent = counts.present;
+      if ($('rcCntDuty')) $('rcCntDuty').textContent = counts.duty;
+      if ($('rcCntMed')) $('rcCntMed').textContent = counts.med;
+      if ($('rcCntLeave')) $('rcCntLeave').textContent = counts.leave;
+      if ($('rcCntOther')) $('rcCntOther').textContent = counts.other;
+      if ($('rcStatusInfo')) {
+        $('rcStatusInfo').textContent = rcDirty
+          ? '⚠️ มีการแก้ไขที่ยังไม่บันทึก • กดปุ่ม "บันทึกยอดพลซิงค์ทุกเครื่อง"'
+          : 'เวอร์ชัน ' + rcData.revision + ' • ' + (rcData.updatedAt || 'ค่าเริ่มต้น') + (rcData.updatedBy ? ' • ' + rcData.updatedBy : '');
+      }
+      rcControls(rcBusy);
+
+      const pBar = $('rcPlatoonBar');
+      if (pBar) {
+        pBar.replaceChildren();
+        ['1', '2', '3'].forEach(k => {
+          const p = byPlatoon[k];
+          pBar.append(elem('span', `หมวด ${k}: อยู่ ${p.present}/${p.total} (จำหน่าย ${p.out})`));
+        });
+      }
+
+      const warn = $('rcExtraWarn');
+      if (warn) {
+        warn.hidden = !extras.length;
+        if (extras.length) {
+          warn.replaceChildren();
+          warn.append(elem('span', `⚠️ พบหมายเลขจำหน่ายนอกบัญชีพล 3 หมวด: ${extras.join(' ')} `));
+          const clr = elem('button', 'ล้างเลขเกิน', 'btn-sm');
+          clr.type = 'button';
+          clr.style.marginLeft = '6px';
+          clr.onclick = () => {
+            extras.forEach(n => delete rcData.status[n]);
+            rcDirty = true;
+            renderRollCall();
+            toast('ล้างหมายเลขนอกบัญชีพลแล้ว • กดบันทึกซิงค์');
+          };
+          warn.append(clr);
+        }
+      }
+
+      const grid = $('rcGrid');
+      if (grid) {
+        grid.replaceChildren();
+        const showPlatoons = rcFilter === 'all' || rcFilter === 'out' ? ['1', '2', '3'] : [rcFilter];
+        let drawnAny = false;
+        showPlatoons.forEach(k => {
+          const list = (rcData.platoons[k] || []).filter(n => rcFilter !== 'out' || !!rcData.status[n]);
+          if (!list.length) return;
+          drawnAny = true;
+          const p = byPlatoon[k];
+          const hdr = elem('div', undefined, 'rc-platoon-hdr');
+          hdr.append(elem('span', `หมวด ${k}`), elem('span', `อยู่ ${p.present} / ${p.total} นาย`));
+          const tg = elem('div', undefined, 'rc-tile-grid');
+          list.forEach(num => {
+            const st = rcData.status[num];
+            const tile = elem('button', undefined, 'rc-tile' + (st ? ' st-' + st.cat : ''));
+            tile.type = 'button';
+            tile.dataset.rcNum = num;
+            tile.append(elem('span', num, 'rc-tile-num'));
+            tile.append(elem('span', st ? (st.label || st.cat) : 'อยู่', 'rc-tile-tag'));
+            tile.onclick = () => {
+              const lbl = rcPaintMode === 'present' ? '' : ($('rcLabelInput')?.value || RC_DEFAULT_LABELS[rcPaintMode] || '').trim();
+              rcApplyTile(num, rcPaintMode, lbl);
+            };
+            tg.append(tile);
+          });
+          grid.append(hdr, tg);
+        });
+        if (!drawnAny) {
+          grid.append(elem('p', rcFilter === 'out' ? '🎉 อยู่ครบทุกคน ยังไม่มีรายการจำหน่าย' : 'ยังไม่มีหมายเลขในหมวดนี้ — ตั้งค่าได้ที่ด้านล่าง', 'muted'));
+        }
+      }
+
+      if ($('rcPreview')) $('rcPreview').textContent = buildRollCallMessage();
+    }
+
+    async function loadRollCall(force = false) {
+      if (!user || rcBusy) return;
+      if (rcDirty && !force) return;
+      rcControls(true);
+      if ($('rcStatusInfo')) $('rcStatusInfo').textContent = 'กำลังโหลดยอดพลล่าสุด...';
+      try {
+        rcData = rcNormalizeSnapshot(await call('getRollCall', token));
+        rcDirty = false;
+        fillRollCallConfigInputs();
+        syncRollCallLabelChips();
+        renderRollCall();
+      } catch (e) {
+        if ($('rcStatusInfo')) $('rcStatusInfo').textContent = e.message;
+        toast(e.message);
+      } finally {
+        rcControls(false);
+      }
+    }
+
+    async function saveRollCallToServer(successMsg) {
+      if (!rcData || rcBusy) return false;
+      rcControls(true);
+      try {
+        const body = { platoons: rcData.platoons, status: rcData.status, autoSync: rcData.autoSync !== false };
+        rcData = rcNormalizeSnapshot(await call('saveRollCall', token, rcData.revision, body));
+        rcDirty = false;
+        fillRollCallConfigInputs();
+        renderRollCall();
+        toast(successMsg || '💾 บันทึกยอดพลซิงค์ทุกเครื่องแล้ว');
+        return true;
+      } catch (e) {
+        toast(e.message);
+        return false;
+      } finally {
+        rcControls(false);
+      }
+    }
+
+    function computeReportRollCallDelta(cat) {
+      if (!rcData || !rcData.autoSync) return null;
+      const nums = [...new Set(ids().map(normalizeToken))].filter(x => /^\d{3}$/.test(x));
+      if (!nums.length) return null;
+      const at = $('eventTime')?.value || thaiTime();
+      if (cat === 'duty') {
+        if (dutyDir === 'out' || dutyDir === 'go') {
+          const teamInfo = DUTY_TEAMS[dutyTeam] || { role: 'เจ้าหน้าที่' };
+          const customRole = dutyTeam === 'other_staff' ? ($('dutyCustomRoleInput')?.value || '').trim() : '';
+          const roleLabel = cleanDutyRoleTitle(customRole || teamInfo.role).replace(/^เจ้าหน้าที่/, '').trim() || 'จนท.';
+          return { nums, entry: { cat: 'duty', label: roleLabel.slice(0, 40), at }, desc: `อัปเดตยอดพล: จนท.(${roleLabel}) ${nums.length} นาย` };
+        }
+        if (dutyDir === 'back' || dutyDir === 'back_short') {
+          return { nums, entry: null, desc: `อัปเดตยอดพล: กลับเข้าแถว ${nums.length} นาย` };
+        }
+        return null;
+      }
+      if (cat === 'med') {
+        const type = $('medType')?.value || '';
+        if (type.includes('ได้รับยา')) return null;
+        if (/กลับ|ถึง\s*กองร้อย/.test(type)) {
+          return { nums, entry: null, desc: `อัปเดตยอดพล: กลับจากแพทย์ ${nums.length} นาย` };
+        }
+        const note = ($('medNote')?.value || '').trim();
+        return { nums, entry: { cat: 'med', label: (note || 'มว.แพทย์').slice(0, 40), at }, desc: `อัปเดตยอดพล: แพทย์ ${nums.length} นาย` };
+      }
+      if (cat === 'leave') {
+        const type = $('leaveType')?.value || 'เริ่มลา';
+        if (type === 'กลับจากลา') {
+          return { nums, entry: null, desc: `อัปเดตยอดพล: กลับจากลา ${nums.length} นาย` };
+        }
+        const customReason = ($('leaveNote')?.value || '').trim();
+        const reason = customReason || leaveReasonGo || 'ลา';
+        return { nums, entry: { cat: 'leave', label: reason.slice(0, 40), at }, desc: `อัปเดตยอดพล: ลา ${nums.length} นาย` };
+      }
+      return null;
+    }
+
+    function syncRollCallFromReport(cat) {
+      const delta = computeReportRollCallDelta(cat);
+      if (!delta) return '';
+      delta.nums.forEach(n => {
+        if (delta.entry) rcData.status[n] = delta.entry;
+        else delete rcData.status[n];
+      });
+      renderRollCall();
+      const t = token;
+      call('applyRollCallDelta', t, delta.nums, delta.entry)
+        .then(snap => {
+          if (token === t && !rcDirty) {
+            rcData = rcNormalizeSnapshot(snap);
+            renderRollCall();
+          }
+        })
+        .catch(() => {});
+      return delta.desc;
+    }
+
+    function initRollCallFromBootstrap(snap) {
+      rcData = rcNormalizeSnapshot(snap);
+      rcDirty = false;
+      fillRollCallConfigInputs();
+      syncRollCallLabelChips();
+      renderRollCall();
+    }
+
+    document.querySelectorAll('#rcPaintBar [data-rc-paint]').forEach(btn => {
+      btn.onclick = () => {
+        rcPaintMode = btn.dataset.rcPaint;
+        document.querySelectorAll('#rcPaintBar .rc-paint-btn').forEach(b => b.classList.toggle('active', b === btn));
+        if ($('rcLabelInput')) $('rcLabelInput').value = '';
+        syncRollCallLabelChips();
+      };
+    });
+
+    document.querySelectorAll('#rcFilterBar [data-rc-filter]').forEach(ch => {
+      ch.onclick = () => {
+        rcFilter = ch.dataset.rcFilter;
+        document.querySelectorAll('#rcFilterBar .chip').forEach(x => x.classList.toggle('active', x === ch));
+        renderRollCall();
+      };
+    });
+
+    document.querySelectorAll('#rcTitleChips [data-rc-title]').forEach(ch => {
+      ch.onclick = () => {
+        rcTitle = ch.dataset.rcTitle;
+        document.querySelectorAll('#rcTitleChips .chip').forEach(x => x.classList.toggle('active', x === ch));
+        renderRollCall();
+      };
+    });
+
+    ['rcShowNums', 'rcShowPlatoons', 'rcShowTime'].forEach(id => {
+      if ($(id)) $(id).onchange = renderRollCall;
+    });
+
+    if ($('rcAutoSyncChk')) {
+      $('rcAutoSyncChk').onchange = () => {
+        if (!rcData || rcBusy) return;
+        rcData.autoSync = $('rcAutoSyncChk').checked;
+        rcDirty = true;
+        renderRollCall();
+      };
+    }
+
+    function applyQuickRollCall() {
+      const n = normalizeToken($('rcQuickNum')?.value || '');
+      if (!/^\d{3}$/.test(n)) return toast('กรุณากรอกเลข 3 หลัก (เช่น 218)');
+      const lbl = rcPaintMode === 'present' ? '' : ($('rcLabelInput')?.value || RC_DEFAULT_LABELS[rcPaintMode] || '').trim();
+      rcApplyTile(n, rcPaintMode, lbl);
+      $('rcQuickNum').value = '';
+      toast(`อัปเดตหมายเลข ${n} แล้ว • กด "บันทึกยอดพลซิงค์ทุกเครื่อง"`);
+    }
+    if ($('rcQuickApplyBtn')) $('rcQuickApplyBtn').onclick = applyQuickRollCall;
+    if ($('rcQuickNum')) {
+      $('rcQuickNum').addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); applyQuickRollCall(); }
+      });
+    }
+
+    if ($('rcReloadBtn')) {
+      $('rcReloadBtn').onclick = () => {
+        if (!rcDirty || window.confirm('ละทิ้งการแก้ไขยอดพลที่ยังไม่ได้บันทึก แล้วโหลดล่าสุดจากระบบ?')) {
+          rcDirty = false;
+          loadRollCall(true);
+        }
+      };
+    }
+
+    if ($('rcSaveBtn')) $('rcSaveBtn').onclick = () => saveRollCallToServer();
+
+    if ($('rcSyncDutyBtn')) {
+      $('rcSyncDutyBtn').onclick = () => {
+        if (!rcData || rcBusy) return;
+        const at = thaiTime();
+        let added = 0, skipped = 0;
+        Object.values(DUTY_TEAMS || {}).forEach(info => {
+          const roleLbl = cleanDutyRoleTitle(info.role).replace(/^เจ้าหน้าที่/, '').trim() || 'จนท.';
+          const nums = String(info.nums || '').trim() ? String(info.nums).trim().split(/[\s,;]+/).map(normalizeToken) : [];
+          nums.filter(x => /^\d{3}$/.test(x)).forEach(n => {
+            const cur = rcData.status[n];
+            if (cur && (cur.cat === 'med' || cur.cat === 'leave')) { skipped++; return; }
+            rcData.status[n] = { cat: 'duty', label: roleLbl.slice(0, 40), at };
+            added++;
+          });
+        });
+        rcDirty = true;
+        renderRollCall();
+        toast(`📥 ดึงเลขชุดเวร ${added} นายแล้ว` + (skipped ? ` (คงป่วย/ลา ${skipped} นาย)` : '') + ' • กดบันทึกซิงค์');
+      };
+    }
+
+    if ($('rcClearDutyBtn')) {
+      $('rcClearDutyBtn').onclick = () => {
+        if (!rcData || rcBusy) return;
+        let cleared = 0;
+        Object.keys(rcData.status).forEach(n => {
+          if (rcData.status[n]?.cat === 'duty') { delete rcData.status[n]; cleared++; }
+        });
+        if (!cleared) return toast('ไม่มีรายการจำหน่ายเจ้าหน้าที่ให้คืน');
+        rcDirty = true;
+        renderRollCall();
+        toast(`↩️ คืนเจ้าหน้าที่กลับเข้าแถว ${cleared} นายแล้ว • กดบันทึกซิงค์`);
+      };
+    }
+
+    if ($('rcResetAllBtn')) {
+      $('rcResetAllBtn').onclick = () => {
+        if (!rcData || rcBusy) return;
+        if (!Object.keys(rcData.status).length) return toast('อยู่ครบทุกคนอยู่แล้ว');
+        if (!window.confirm('รีเซ็ตสถานะทุกคนกลับเป็น “อยู่ในแถว” ทั้งหมด (รวมป่วย/ลา/จนท.)?')) return;
+        rcData.status = {};
+        rcDirty = true;
+        renderRollCall();
+        toast('✅ รีเซ็ตอยู่ครบทุกคนแล้ว • กดบันทึกซิงค์');
+      };
+    }
+
+    document.querySelectorAll('[data-rc-gen]').forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.dataset.rcGen;
+        const s = parseInt($('rcP' + k + 'Start')?.value, 10);
+        const e = parseInt($('rcP' + k + 'End')?.value, 10);
+        if (!Number.isInteger(s) || !Number.isInteger(e) || s < 0 || e > 999 || e < s || e - s >= 150) {
+          return toast('ระบุช่วงเลข 3 หลักให้ถูกต้อง (ไม่เกิน 150 นายต่อหมวด)');
+        }
+        const arr = rcRange(s, e);
+        $('rcP' + k + 'Nums').value = arr.join(' ');
+        if ($('rcP' + k + 'Count')) $('rcP' + k + 'Count').textContent = arr.length + ' นาย';
+        toast(`สร้างเลขหมวด ${k} จำนวน ${arr.length} นายแล้ว • กด "บันทึกบัญชีพล 3 หมวดขึ้นระบบ"`);
+      };
+    });
+
+    ['1', '2', '3'].forEach(k => {
+      const ta = $('rcP' + k + 'Nums');
+      if (ta) {
+        ta.addEventListener('input', () => {
+          const cnt = ta.value.trim() ? ta.value.trim().split(/[\s,;]+/).filter(x => /^\d{3}$/.test(normalizeToken(x))).length : 0;
+          if ($('rcP' + k + 'Count')) $('rcP' + k + 'Count').textContent = cnt + ' นาย';
+        });
+      }
+    });
+
+    if ($('rcSaveRosterBtn')) {
+      $('rcSaveRosterBtn').onclick = async () => {
+        if (!rcData || rcBusy) return;
+        const seen = new Set();
+        const nextP = { '1': [], '2': [], '3': [] };
+        try {
+          ['1', '2', '3'].forEach(k => {
+            const raw = ($('rcP' + k + 'Nums')?.value || '').trim();
+            const arr = raw ? raw.split(/[\s,;]+/).map(normalizeToken) : [];
+            if (arr.length > 150) throw Error(`หมวด ${k} รองรับสูงสุด 150 นาย`);
+            arr.forEach(n => {
+              if (!/^\d{3}$/.test(n)) throw Error(`หมวด ${k}: "${n}" ไม่ใช่เลข 3 หลัก`);
+              if (seen.has(n)) throw Error(`พบหมายเลขซ้ำ: ${n}`);
+              seen.add(n);
+            });
+            arr.sort();
+            nextP[k] = arr;
+          });
+        } catch (err) {
+          return toast(err.message);
+        }
+        rcData.platoons = nextP;
+        rcDirty = true;
+        const saved = await saveRollCallToServer(`💾 บันทึกบัญชีพล 3 หมวดรวม ${seen.size} นายขึ้นระบบแล้ว`);
+        if (saved && $('rcConfigDetails')) $('rcConfigDetails').open = false;
+      };
+    }
+
+    if ($('rcCopyBtn')) {
+      $('rcCopyBtn').onclick = async () => {
+        const text = buildRollCallMessage();
+        if (!text) return;
+        try { toast(await copyText(text) ? '📋 คัดลอกสรุปยอดพลแล้ว' : 'คัดลอกไม่สำเร็จ'); }
+        catch (_) { toast('คัดลอกไม่สำเร็จ'); }
+      };
+    }
+
+    if ($('rcSendLineBtn')) {
+      $('rcSendLineBtn').onclick = async () => {
+        if (rcBusy || savingReport) return;
+        const text = buildRollCallMessage();
+        if (!text) return;
+        if (rcDirty) {
+          const ok = await saveRollCallToServer('💾 ซิงค์ยอดพลแล้ว');
+          if (!ok) return;
+        }
+        rcControls(true);
+        try {
+          if (!demo && !lineAutoOn) {
+            try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(String(text)).catch(() => {}); } catch (_) {}
+            openLineWithText(text);
+          }
+          const d = {
+            template: $('template').value || (templates[0]?.id || 'T01'),
+            prefix: rcTitle.slice(0, 100),
+            numbers: '',
+            activity: 'CAT:routine',
+            place: 'กองร้อย',
+            eventTime: thaiTime(),
+            note: '',
+            target: '',
+            localPhotoCount: 0,
+            message: text,
+            requestId: uid()
+          };
+          const r = await call('saveReport', token, d);
+          if (!history.some(x => x.id === r.id)) history.unshift(r);
+          renderChatHistoryFeed();
+          toast(demo ? 'บันทึกสรุปยอดตัวอย่างแล้ว — ไม่ส่ง LINE จริง' : (r.line && r.line.state === 'SENT') ? '✅ บันทึกและส่งสรุปยอดเข้า LINE แล้ว' : '✅ บันทึกและเปิดแอป LINE แล้ว • เลือกกลุ่ม กดส่งสรุปยอดพล');
+        } catch (e) {
+          toast('บันทึกไม่สำเร็จ: ' + (e.message || e));
+        } finally {
+          rcControls(false);
+        }
+      };
+    }
 
     const THEME_LIST = [
       { id: 'navy', name: '🏛️ กรมท่ามาตรฐาน' },
