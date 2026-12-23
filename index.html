@@ -60,6 +60,8 @@
     html, body {
       margin: 0;
       padding: 0;
+      max-width: 100%;
+      overflow-x: clip;
       background: var(--bg);
       color: var(--ink);
       font-family: 'LINE Seed Sans TH', 'IBM Plex Sans Thai', system-ui, -apple-system, Tahoma, sans-serif;
@@ -344,11 +346,11 @@
 
       /* Mobile Step 2: LINE Chat-Composer (Bubble Top + Quick Strip + Deck + Fixed Bottom Bar) */
       #reportForm[data-mobile-step="2"] {
-        padding-bottom: calc(96px + var(--safe-bottom));
+        padding-bottom: calc(116px + var(--safe-bottom));
       }
 
       #reportForm[data-mobile-step="2"].has-photos {
-        padding-bottom: calc(152px + var(--safe-bottom));
+        padding-bottom: calc(166px + var(--safe-bottom));
       }
 
       #reportForm[data-mobile-step="2"] #step1Card {
@@ -363,19 +365,27 @@
         z-index: 45;
         background: var(--composer-bg);
         border-top: 1px solid var(--composer-bd);
-        padding: 9px 12px calc(10px + var(--safe-bottom));
+        padding: 8px 12px calc(9px + var(--safe-bottom));
         box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
       }
 
-      #reportForm[data-mobile-step="2"] .composer-meta-line,
+      #reportForm[data-mobile-step="2"] .composer-meta-line {
+        display: block;
+        text-align: center;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--ink-sub);
+        line-height: 1.32;
+      }
+
       #reportForm[data-mobile-step="2"] .composer-hint-line {
         display: none;
       }
 
       #photoFollowBar {
-        bottom: calc(74px + var(--safe-bottom)) !important;
+        bottom: calc(90px + var(--safe-bottom)) !important;
       }
     }
 
@@ -389,6 +399,13 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .workspace-layout > * {
+      min-width: 0;
+      max-width: 100%;
     }
 
     .live-dock {
@@ -457,6 +474,9 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       overflow-x: auto;
       flex-wrap: nowrap;
       padding: 2px 1px 4px;
@@ -1501,6 +1521,28 @@
       filter: invert(1);
       opacity: 0.85;
       cursor: pointer;
+    }
+
+    @media (max-width: 430px) {
+      .dock-top {
+        padding: 7px 9px;
+        gap: 4px;
+      }
+      .dock-right-tools {
+        gap: 4px;
+      }
+      .dock-util-btn {
+        padding: 4px 7px;
+        font-size: 11.5px;
+      }
+      .clock-pill {
+        padding: 2px 6px;
+        gap: 4px;
+      }
+      .clock-pill input[type="time"] {
+        min-width: 64px;
+        font-size: 13px !important;
+      }
     }
 
     /* Authentic LINE-Style Outgoing Chat Bubble Preview */
@@ -4199,7 +4241,7 @@
                   </button>
                 </div>
 
-                <p class="upload-help composer-meta-line" id="photoProgress" aria-live="polite">💡 กดส่งข้อความเข้า LINE แล้วแตะปุ่มรูปในแชท LINE เพื่อส่งหลายรูปทีเดียวเป็นกรอบรวมแท้ (ได้สูงสุด 50 รูป)</p>
+                <p class="upload-help composer-meta-line" id="photoProgress" aria-live="polite">📷 ส่งรูปเป็นกลุ่มทีเดียว: กดส่งข้อความ → กด "ไปที่ห้องแชท" ใน LINE → แตะไอคอนรูปภาพเลือกส่งพร้อมกัน</p>
                 <p id="sendModeHint" class="upload-help composer-hint-line"></p>
               </div>
             </div>
@@ -6818,7 +6860,7 @@
           await openShare(r, snapshot);
         }
         updateSendButtons();
-        const more = snapshot.length ? ' • กด ② ส่งรูปต่อ' : ' • แตะปุ่มรูปในแชท LINE เพื่อแนบหลายรูปเป็นกรอบรวมแท้';
+        const more = snapshot.length ? ' • กด ② ส่งรูปต่อ' : ' • กด "ไปที่ห้องแชท" ใน LINE แล้วแตะไอคอนรูปภาพเลือกส่งหลายรูปทีเดียว';
         toast((how === 'demo' ? 'บันทึกตัวอย่างแล้ว — ไม่มีการส่ง LINE จริง'
           : (how === 'liff' || how === 'bot') ? '✅ ส่งข้อความเข้ากลุ่มแล้ว' + more
           : how === 'liffFailed' ? 'ส่งตรงเข้ากลุ่มไม่สำเร็จ จึงเปิด LINE ให้แทน • เลือกกลุ่มและกดส่ง' + more
@@ -7933,7 +7975,7 @@
       if (!processingPhotos && !savingReport) {
         $('photoProgress').textContent = photos.length
           ? 'แนบแล้ว ' + photos.length + ' รูป • ส่งแบบหลายรูปปกติ (สูงสุด 30 รูป)'
-          : '💡 กดส่งข้อความเข้า LINE แล้วแตะปุ่มรูปในแชท LINE เพื่อส่งหลายรูปทีเดียวเป็นกรอบรวมแท้ (ได้สูงสุด 50 รูป)';
+          : '📷 ส่งรูปเป็นกลุ่มทีเดียว: กดส่งข้อความ → กด "ไปที่ห้องแชท" ใน LINE → แตะไอคอนรูปภาพเลือกส่งพร้อมกัน';
       }
     }
 
@@ -10771,3 +10813,36 @@
     let themeIdx = 0;
 
     function applyAppTheme(tId, notify) {
+      document.documentElement.setAttribute('data-theme', tId);
+      const found = THEME_LIST.findIndex(x => x.id === tId);
+      if (found >= 0) themeIdx = found;
+      document.querySelectorAll('#themePickerGrid [data-theme-pick]').forEach(b => {
+        b.classList.toggle('active', b.dataset.themePick === tId);
+      });
+      try { localStorage.setItem('sr_ui_theme', tId); } catch (e) {}
+      if (notify) toast('🎨 เปลี่ยนสีธีมเป็น: ' + THEME_LIST[themeIdx].name);
+    }
+
+    document.querySelectorAll('#themePickerGrid [data-theme-pick]').forEach(btn => {
+      btn.onclick = () => applyAppTheme(btn.dataset.themePick, true);
+    });
+
+    try {
+      const savedTheme = localStorage.getItem('sr_ui_theme');
+      if (savedTheme) applyAppTheme(savedTheme, false);
+    } catch (e) {}
+
+    srLiffInit().then(updateSendButtons).catch(() => {});
+    if (demo) {
+      $('demoBanner').hidden = false;
+      $('demoBanner').textContent = 'โหมดทดลอง — ข้อมูลในหน้านี้เท่านั้น ไม่ส่ง LINE จริง';
+      $('demoBanner').style.cssText = 'padding:8px;color:#92400e;background:#fef3c7;font-size:13px;border-radius:10px;margin-bottom:10px';
+      $('code').value = 'demo';
+      $('password').value = 'demo';
+      token = 'demo';
+      load();
+    }
+    resumeSession();
+  </script>
+</body>
+</html>
