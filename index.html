@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0c2238">
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
-  <title>SMART REPORT V1.1.4 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
+  <title>SMART REPORT V1.1.6 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2886,6 +2886,7 @@
       <span id="username" hidden></span>
       <span id="role" hidden></span>
       <div id="demoBanner" hidden></div>
+      <button type="button" id="unsavedBar" hidden style="position:sticky;top:92px;z-index:30;width:100%;min-height:46px;margin-bottom:10px;padding:8px 12px;font-size:13.5px;font-weight:700;line-height:1.45;background:#b45309;color:#fff;border:0;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.25)"></button>
       <select id="template" hidden></select>
       <input id="prefix" hidden>
       <input id="activity" hidden>
@@ -4215,7 +4216,7 @@
               <!-- LINE-Style Bottom Composer Action Bar (Fixed on Mobile Step 2, Docked on Desktop) -->
               <div class="composer-bar" id="composerActionBar">
                 <div class="composer-primary-row">
-                  <button type="button" id="cameraTopBtn" class="upload-main" title="แนบรูปภาพประกอบรายงาน" hidden>
+                  <button type="button" id="cameraTopBtn" class="upload-main" title="แนบรูปภาพประกอบรายงาน">
                     <span class="cam-ico">
                       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
                     </span>
@@ -4241,7 +4242,7 @@
                   </button>
                 </div>
 
-                <p class="upload-help composer-meta-line" id="photoProgress" aria-live="polite">📷 ส่งรูปเป็นกลุ่มทีเดียว: กดส่งข้อความ → กด "ไปที่ห้องแชท" ใน LINE → แตะไอคอนรูปภาพเลือกส่งพร้อมกัน</p>
+                <p class="upload-help composer-meta-line" id="photoProgress" aria-live="polite">แนบรูปได้สูงสุด 30 รูป • แนบรูปแล้วกด "ส่งข้อความ+รูป" เพื่อส่งไปพร้อมกันได้เลย</p>
                 <p id="sendModeHint" class="upload-help composer-hint-line"></p>
               </div>
             </div>
@@ -4470,6 +4471,7 @@
               <button type="button" id="sumCopyMultiBtn" style="min-height:42px;font-size:13.5px">📋 คัดลอกสรุปรวมช่วงนี้</button>
               <button type="button" id="sumExportCsvBtn" class="primary" style="min-height:42px;font-size:13.5px">📥 ส่งออก CSV ทุกวัน</button>
             </div>
+            <div id="sumCutWarn" hidden style="margin:6px 0;padding:8px 10px;border-radius:10px;background:#fef3c7;color:#92400e;font-size:12.5px;font-weight:600"></div>
             <div id="sumDayList" class="sum-day-list"></div>
           </div>
 
@@ -4528,6 +4530,15 @@
                 <small id="sumDailyDaySub" style="color:var(--muted);font-weight:600">ดึงกิจกรรมที่รายงานในวันที่เลือกมาเรียงเป็นแบบ 0600 - 1700 พร้อมส่ง LINE</small>
               </div>
             </div>
+            <div class="topic-title" style="margin-bottom:4px">รูปแบบสรุป</div>
+            <div class="chip-bar" id="sumFmtChips" style="margin-bottom:8px">
+              <button type="button" class="chip active" data-sum-fmt="cat">แยกตามหมวด</button>
+              <button type="button" class="chip" data-sum-fmt="time">เรียงตามเวลา</button>
+              <button type="button" class="chip" data-sum-fmt="brief">แบบย่อ</button>
+              <button type="button" class="chip" data-sum-fmt="classic">แบบเดิม</button>
+            </div>
+            <label id="sumNumsWrap" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin-bottom:8px;font-size:13px"><input type="checkbox" id="sumDayNums" style="width:17px;height:17px;min-height:auto"><span>ใส่หมายเลขกำลังพลในแต่ละรายการ</span></label>
+            <div id="sumClassicOpts" hidden>
             <div class="chip-bar" id="sumRangeChips" style="margin-bottom:6px">
               <button type="button" class="chip active" data-sum-range="0600 - 1700">0600 - 1700</button>
               <button type="button" class="chip" data-sum-range="0530 - 2100">0530 - 2100</button>
@@ -4539,6 +4550,8 @@
               <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="sumDailyWithRc" style="width:17px;height:17px;min-height:auto"><span>แนบสรุปยอดกำลังพลท้ายรายงาน</span></label>
               <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="sumDailyIncludeAll" style="width:17px;height:17px;min-height:auto"><span>รวมรายการ จนท./แพทย์/ลา/ธงสี ด้วย</span></label>
             </div>
+            </div>
+            <div id="sumDayCutWarn" hidden style="margin-bottom:8px;padding:8px 10px;border-radius:10px;background:#fef3c7;color:#92400e;font-size:12.5px;font-weight:600"></div>
             <div class="topic-title" style="margin-bottom:4px">รายการกิจกรรมที่ระบบรวบรวมให้ (ติ๊กเลือก/เอาออกได้)</div>
             <div id="sumDailyChecks" class="sum-check-list"></div>
             <div style="display:flex;gap:6px;margin:8px 0 6px">
@@ -4687,31 +4700,33 @@
         </details>
 
         <details class="cfg-acc">
-          <summary>📷 ตั้งค่าการส่งรูป (โหมดเสริม)</summary>
+          <summary>📷 ตั้งค่าการส่งรูป</summary>
           <div class="cfg-acc-body">
             <div>
               <label style="display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:700;color:var(--navy);cursor:pointer;margin-bottom:5px">
-                <input type="checkbox" id="enableWebPhotoChk" style="width:20px;min-height:20px;flex-shrink:0">
-                <span>เปิดปุ่มแนบรูปในหน้าเว็บ (โหมดเสริม)</span>
+                <input type="checkbox" id="enableWebPhotoChk" checked style="width:20px;min-height:20px;flex-shrink:0">
+                <span>แสดงปุ่มแนบรูปในหน้าเว็บ (ค่าเริ่มต้น)</span>
               </label>
-              <p style="margin:0;font-size:12.5px;color:var(--muted)">แนะนำให้ปิดไว้: กด <strong>"ส่งข้อความไป LINE"</strong> แล้วแตะปุ่มรูปในห้องแชท LINE จะส่งหลายรูปทีเดียวได้สูงสุด <strong>50 รูป</strong> และได้กรอบรวมแท้ 2×2 เหมือนส่งใน LINE ทั้ง iPhone และ Android</p>
+              <p style="margin:0;font-size:12.5px;color:var(--muted)">แนบรูปในหน้าเว็บแล้วกด <strong>"ส่งข้อความ+รูป"</strong> เพื่อส่งไปพร้อมกันได้เลย (เอาติ๊กออกได้หากต้องการซ่อนปุ่มรูปเพื่อส่งเฉพาะข้อความ)</p>
             </div>
 
-            <div id="webPhotoAdvancedWrap" hidden style="display:grid;gap:10px;border-top:1px dashed var(--line);padding-top:10px">
+            <div id="webPhotoAdvancedWrap" style="display:grid;gap:10px;border-top:1px dashed var(--line);padding-top:10px">
               <div id="photoBatchBox">
-                <strong style="display:block;margin-bottom:4px;color:var(--navy)">การส่งหลายรูป (Android Chrome สูงสุด 10 รูป/ชุด)</strong>
-                <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)">1–10 รูปส่งพร้อมกันในครั้งเดียว (ไม่รวมกรอบ) • หากแนบ 11–30 รูปบน Android Chrome ระบบจะแบ่งส่งอัตโนมัติทีละ 10 รูปตามข้อจำกัดของ Chrome เพื่อไม่ให้ติด NotAllowedError</p>
+                <strong style="display:block;margin-bottom:4px;color:var(--navy)">การส่งหลายรูป (iPhone สูงสุด 30 รูป • Android Chrome สูงสุด 10 รูป/ชุด)</strong>
+                <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)">iPhone ส่งข้อความพร้อมรูปทั้งหมดในครั้งเดียว • Android Chrome 1–10 รูปส่งพร้อมกันในชุดเดียว (11–30 รูปแบ่งส่งอัตโนมัติทีละ 10 รูปไม่ให้ติด NotAllowedError)</p>
                 <select id="photoBatchSel" style="width:100%" disabled>
-                  <option value="30">อัตโนมัติ (สูงสุด 10 รูป/ชุดบน Android • สูงสุด 30 รูป)</option>
+                  <option value="30">อัตโนมัติ (สูงสุด 30 รูป • Android ชุดละ 10 รูป)</option>
                 </select>
               </div>
 
               <div id="androidOrderBox" style="border-top:1px dashed var(--line);padding-top:10px">
-                <strong style="display:block;margin-bottom:4px;color:var(--navy)">📲 ลำดับส่งของปุ่ม "ส่งข้อความ+รูป"</strong>
-                <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)">เลือกส่งข้อความก่อนแล้วแตะส่งรูปตาม (ค่าเริ่มต้น ใช้ได้ทั้ง iPhone และ Android) หรือส่งรูปก่อนแล้วกดวางข้อความ</p>
+                <strong style="display:block;margin-bottom:4px;color:var(--navy)">📲 รูปแบบการส่งของปุ่ม "ส่งข้อความ+รูป"</strong>
+                <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)">ค่าเริ่มต้น: iPhone ส่งข้อความ+รูปไปพร้อมกันในครั้งเดียว (ส่วน Android ส่งข้อความก่อนแล้วส่งรูปตามเพื่อไม่ให้ LINE ตัดข้อความ)</p>
                 <select id="androidOrderSel" style="width:100%">
-                  <option value="text">ข้อความก่อน แล้วส่งรูปตาม (ค่าเริ่มต้น)</option>
-                  <option value="photos">รูปก่อน แล้ววางข้อความ (เด้งรอบเดียว)</option>
+                  <option value="auto">ส่งพร้อมกันในครั้งเดียว (ค่าเริ่มต้น iPhone • Android ข้อความ→รูป)</option>
+                  <option value="both">ส่งข้อความ+รูปพร้อมกันในครั้งเดียว (ทุกอุปกรณ์)</option>
+                  <option value="text">ส่งแยก 2 จังหวะ: ข้อความก่อน แล้วส่งรูปตาม</option>
+                  <option value="photos">ส่งรูปก่อน แล้วกดวางข้อความ</option>
                 </select>
               </div>
             </div>
@@ -4898,6 +4913,45 @@
     let activeReport = null;
     let activePhotos = [];
     let history = [];
+    let historyCutDay = ''; // newest day whose reports may be incomplete ('' = everything was loaded)
+    // Older reports for the summary tab only, fetched when that tab needs them (Code1.gs 1.1.2+; older servers keep the warning).
+    let olderReports = [], olderBusy = false, olderGen = 0, olderNoApi = false;
+    const olderTried = new Set(), olderFullDays = new Set();
+    const isDayCut = day => !!historyCutDay && day <= historyCutDay && !olderFullDays.has(day);
+    const summaryReports = () => olderReports.length ? (history || []).concat(olderReports) : (history || []);
+    function resetOlderReports() {
+      olderGen++; olderReports = []; olderBusy = false; olderTried.clear(); olderFullDays.clear();
+    }
+    async function loadOlderReports(day) {
+      if (demo || olderBusy || !user || !historyCutDay) return;
+      const floor = thaiIsoDate(-60);
+      let key, from, to;
+      if (historyCutDay >= floor && !olderTried.has('recent')) { key = 'recent'; from = floor; to = historyCutDay; }
+      else if (isDayCut(day) && !olderTried.has(day)) { key = from = to = day; }
+      else return;
+      const t = token, gen = olderGen;
+      olderTried.add(key); olderBusy = true;
+      let done = false;
+      try {
+        const r = await call('listReportsRange', t, from, to);
+        if (t !== token || gen !== olderGen) return;
+        const seen = new Set(summaryReports().map(x => x.id));
+        olderReports = olderReports.concat(r.items.filter(x => !seen.has(x.id)));
+        olderNoApi = false;
+        if (key === 'recent') historyCutDay = r.cutDay || thaiIsoDate(-61);
+        else if (!r.cutDay) olderFullDays.add(day);
+        done = true;
+      } catch (e) {
+        if (gen !== olderGen) return;
+        olderNoApi = /คำขอไม่ถูกต้อง|not a function/.test(String(e.message || e));
+        if (!olderNoApi) olderTried.delete(key); // e.g. offline: try again next time the tab is opened
+      } finally {
+        if (gen === olderGen) {
+          olderBusy = false;
+          if (user && !$('summary').hidden) { if (done) loadSummary(); else renderMultiDayOverview($('summaryDate')?.value || thaiIsoDate()); }
+        }
+      }
+    }
     let filtered = [];
     let lastReport = null;
     let photoSeq = 0;
@@ -4974,7 +5028,7 @@
       unitName = unitConfig.unitName || 'ร้อย 5 พัน 4';
       $('unitNameLabel').textContent = unitName;
       if ($('rcHomeUnit')) $('rcHomeUnit').textContent = unitName ? `• ${unitName}` : '';
-      document.title = `SMART REPORT V1.1.4 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
+      document.title = `SMART REPORT V1.1.6 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
       if ($('rcPreview') && typeof buildRollCallMessage === 'function' && rcData) $('rcPreview').textContent = buildRollCallMessage();
       if ($('sumDailyPreview') && typeof buildAutoDailySummaryMessage === 'function') $('sumDailyPreview').textContent = buildAutoDailySummaryMessage();
 
@@ -5145,44 +5199,43 @@
       return [base + (rem > 0 ? 1 : 0), base + (rem > 1 ? 1 : 0), base];
     }
 
+    // Untouched starter roster (101-134 / 201-233 / 301-333, nobody marked out): free to renumber. Anything else holds real numbers.
+    function rcIsStarterRoster(p) {
+      return !!p && JSON.stringify([p['1'], p['2'], p['3']]) === JSON.stringify([rcRange(101, 134), rcRange(201, 233), rcRange(301, 333)])
+        && !Object.keys(rcData?.status || {}).length;
+    }
+
+    // Changing a platoon's size keeps its existing numbers: growing adds free numbers after the last one, shrinking drops from the end.
     function rcBuildPlatoonsFromCounts(n1, n2, n3, existing) {
       const counts = [n1, n2, n3].map(v => Math.max(0, Math.min(150, Math.round(Number(v) || 0))));
-      const cur = existing || { '1': [], '2': [], '3': [] };
-      const bigMode = counts.some(n => n > 99);
-      const defaultStarts = bigMode ? [1, 201, 401] : [101, 201, 301];
-      const next = { '1': [], '2': [], '3': [] };
-      const used = new Set();
       const keys = ['1', '2', '3'];
-      const keepMask = keys.map((k, i) => !bigMode && Array.isArray(cur[k]) && cur[k].length === counts[i] && counts[i] > 0);
+      const starts = counts.some(n => n > 99) ? [1, 201, 401] : [101, 201, 301];
+      const same = existing && keys.every((k, i) => (existing[k] || []).length === counts[i]);
+      const cur = existing && (same || !rcIsStarterRoster(existing)) ? existing : { '1': [], '2': [], '3': [] };
+      const next = {}, used = new Set();
       keys.forEach((k, i) => {
-        if (keepMask[i]) {
-          next[k] = cur[k].slice().sort();
-          next[k].forEach(n => used.add(n));
-        }
+        next[k] = (Array.isArray(cur[k]) ? cur[k].slice().sort() : []).slice(0, counts[i]);
+        next[k].forEach(n => used.add(n));
       });
       keys.forEach((k, i) => {
-        if (keepMask[i]) return;
-        const cnt = counts[i];
-        if (cnt === 0) { next[k] = []; return; }
-        let start = defaultStarts[i];
-        if (!bigMode && Array.isArray(cur[k]) && cur[k].length) {
-          const firstNum = parseInt(cur[k][0], 10);
-          if (Number.isInteger(firstNum) && firstNum >= 0 && firstNum + cnt - 1 <= 999) start = firstNum;
-        }
-        let cand = rcRange(start, start + cnt - 1);
-        if (cand.some(n => used.has(n))) {
-          let s = defaultStarts[i];
-          while (s + cnt - 1 <= 999 && rcRange(s, s + cnt - 1).some(n => used.has(n))) s += 100;
-          if (s + cnt - 1 > 999) {
-            s = 1;
-            while (s + cnt - 1 <= 999 && rcRange(s, s + cnt - 1).some(n => used.has(n))) s += 1;
+        const fill = from => {
+          for (let n = from; n <= 999 && next[k].length < counts[i]; n++) {
+            const v = String(n).padStart(3, '0');
+            if (!used.has(v)) { used.add(v); next[k].push(v); }
           }
-          cand = rcRange(s, s + cnt - 1);
-        }
-        next[k] = cand;
-        cand.forEach(n => used.add(n));
+        };
+        fill(next[k].length ? Number(next[k][next[k].length - 1]) + 1 : starts[i]);
+        fill(1);
+        next[k].sort();
       });
       return next;
+    }
+
+    function rcConfirmRemoved(cur, next) {
+      if (!cur || rcIsStarterRoster(cur)) return true;
+      const keep = new Set(['1', '2', '3'].flatMap(k => next[k]));
+      const gone = ['1', '2', '3'].flatMap(k => cur[k] || []).filter(n => !keep.has(n));
+      return !gone.length || window.confirm(`จะตัดออกจากบัญชีพล ${gone.length} หมายเลข:\n${gone.slice(0, 30).join(' ')}${gone.length > 30 ? ' ...' : ''}\n\nถ้าต้องการตัดเฉพาะบางคน ให้กดยกเลิก แล้วแก้รายชื่อเองในแท็บยอดพล\nยืนยันหรือไม่?`);
     }
 
     function updateCfgPlatoonPreview() {
@@ -5198,7 +5251,7 @@
           const a = previewP[k];
           return a.length ? `มว.${k}: ${a[0]}–${a[a.length - 1]} (${a.length})` : `มว.${k}: 0`;
         });
-        prevEl.textContent = 'ช่วงเลขที่จะสร้าง: ' + parts.join(' • ');
+        prevEl.textContent = 'ช่วงเลขหลังบันทึก: ' + parts.join(' • ');
       }
     }
 
@@ -5377,6 +5430,7 @@
       if (totalPlatoon < 1 || totalPlatoon > 450) {
         return toast('กรุณาระบุยอดกำลังพลรวม 1–450 นาย (ไม่เกิน 150 นาย/หมวด)');
       }
+      if (rcData && !rcConfirmRemoved(rcData.platoons, rcBuildPlatoonsFromCounts(finalCounts[0], finalCounts[1], finalCounts[2], rcData.platoons))) return;
 
       unitConfig = {
         unitName: $('cfgUnitName').value.trim() || 'ร้อย 5 พัน 4',
@@ -5426,11 +5480,12 @@
       if (categoryConfig?.items?.length) {
         try {
           const latest = await call('adminCategories', token);
-          const items = latest.items.map((c, idx) => {
-            const cleanLines = String(c.templates || '').split('\n').filter(l => !l.trim().startsWith('@UNIT_CFG:'));
-            if (idx === 0) cleanLines.unshift('@UNIT_CFG:' + JSON.stringify(unitConfig));
-            return { ...c, templates: cleanLines.filter(Boolean).join('\n').slice(0, 1500) };
-          });
+          // Every page looks for the settings line in all categories, so store it in the first one with room (limit 1500 chars each).
+          const cfgLine = '@UNIT_CFG:' + JSON.stringify(unitConfig);
+          const clean = latest.items.map(c => String(c.templates || '').split('\n').filter(l => l.trim() && !l.trim().startsWith('@UNIT_CFG:')).join('\n'));
+          const host = clean.findIndex(t => cfgLine.length + (t ? t.length + 1 : 0) <= 1500);
+          if (host < 0) throw Error('แม่แบบทุกหมวดเต็มแล้ว กรุณาลบแม่แบบที่ไม่ใช้ก่อน');
+          const items = latest.items.map((c, idx) => ({ ...c, templates: idx === host ? [cfgLine, clean[idx]].filter(Boolean).join('\n') : clean[idx] }));
           categoryConfig = await call('adminSaveCategories', token, latest.revision, items);
           if (categoryDraft) categoryDraft = JSON.parse(JSON.stringify(categoryConfig));
           toast(`💾 บันทึกและซิงค์ยอดพล ${totalPlatoon} นาย (มว.1:${finalCounts[0]} • มว.2:${finalCounts[1]} • มว.3:${finalCounts[2]}) แล้ว!`);
@@ -5523,7 +5578,8 @@
       $('toast').textContent = msg;
       $('toast').hidden = false;
       clearTimeout(toast.t);
-      toast.t = setTimeout(() => { $('toast').hidden = true; }, 2200);
+      // long messages stay up longer (2.2 - 8 s)
+      toast.t = setTimeout(() => { $('toast').hidden = true; }, Math.min(8000, Math.max(2200, 1000 + String(msg).length * 55)));
     }
 
     async function apiFetch(name, args) {
@@ -5552,6 +5608,8 @@
     }
 
     setInterval(() => {
+      checkDayRollover();
+      if (!autoClockEnabled) { checkManualTime(); if (autoClockEnabled) render(); }
       if (autoClockEnabled && document.activeElement !== $('eventTime')) {
         const cur = thaiTime();
         if ($('eventTime').value !== cur) {
@@ -5564,14 +5622,41 @@
       }
     }, 15000);
 
+    // A time typed by hand belongs to one report. Once that report is sent, the next one (any change in the text) goes back to the
+    // current time; a typed time left unused for 30 minutes does too.
+    let manualTimeAt = 0, manualSentAt = 0, manualSentSig = null;
+    const clockSig = () => currentCat + '|' + buildCommandMessage().replace(/^เวลา \d{4}$/gm, '');
+    function markManualTimeSent() {
+      if (!autoClockEnabled) { manualSentAt = Date.now(); manualSentSig = clockSig(); }
+    }
+    function useCurrentTime() {
+      autoClockEnabled = true; manualSentSig = null;
+      $('eventTime').value = thaiTime();
+    }
+    function checkManualTime() {
+      if (autoClockEnabled || document.activeElement === $('eventTime')) return;
+      if (manualSentSig !== null) {
+        if (clockSig() !== manualSentSig || Date.now() - manualSentAt > 5 * 60000) useCurrentTime();
+      } else if (Date.now() - manualTimeAt > 30 * 60000) {
+        useCurrentTime();
+        toast('🕒 กลับไปใช้เวลาปัจจุบันแล้ว (เวลาที่แก้เองค้างเกิน 30 นาที)');
+      }
+    }
+    function drawClockCue() {
+      const pill = $('eventTime').closest('.clock-pill');
+      if (pill) pill.style.boxShadow = autoClockEnabled ? '' : '0 0 0 2px #f59e0b';
+      $('nowBtn').style.background = autoClockEnabled ? '#2ee59d' : '#fbbf24';
+      $('nowBtn').title = autoClockEnabled ? '' : 'กำลังใช้เวลาที่แก้เอง • แตะเพื่อใช้เวลาปัจจุบัน';
+    }
+
     $('eventTime').addEventListener('input', () => {
       autoClockEnabled = false;
+      manualTimeAt = Date.now(); manualSentSig = null;
       render();
     });
 
     $('nowBtn').onclick = () => {
-      autoClockEnabled = true;
-      $('eventTime').value = thaiTime();
+      useCurrentTime();
       render();
       toast('🕒 เวลาปัจจุบัน ' + $('eventTime').value.replace(':', ''));
     };
@@ -5792,7 +5877,7 @@
           lines.push('');
           const items = oNote
             ? oNote.split('\n').map(x => x.trim()).filter(Boolean).map(x => x.startsWith('-') ? x : `- ${x}`)
-            : ['- ออกกำลังกายตอนเช้า', '- ทำความสะอาดเขตพื้นที่รับผิดชอบ'];
+            : ['- (รายการปฏิบัติ)'];
           items.forEach(it => lines.push(it));
           lines.push('');
           lines.push('การปฏิบัติเป็นไปด้วยความเรียบร้อย');
@@ -6228,6 +6313,8 @@
     }
 
     function render() {
+      checkManualTime();
+      drawClockCue();
       const raw = ids().map(normalizeToken);
       const unique = [...new Set(raw)];
       const valid = unique.filter(x => /^\d{3}$/.test(x));
@@ -6295,17 +6382,113 @@
 
     let savingReport = false;
     let pendingSave = null;
+
+    // Outbox: anything already sent to LINE (or shown as done) that the server has not confirmed yet. Kept on this device until it is saved.
+    // Reports carry a request id, so sending one twice never creates a second row.
+    const OUTBOX_KEY = 'sr_unsaved_queue', RC_OUTBOX_AGE = 30 * 60 * 1000;
+    let outboxMem = [], outboxStored = true, outboxBusy = false, outboxErr = '';
+    const outboxHold = new Set(); // ids being shared/saved right now by the page itself
+    function readOutbox() {
+      if (outboxStored) try { const q = JSON.parse(localStorage.getItem(OUTBOX_KEY) || '[]'); if (Array.isArray(q)) return q.filter(x => x && x.id && x.user && x.type); } catch (_) {}
+      return outboxMem;
+    }
+    function writeOutbox(q) {
+      outboxMem = q;
+      try { if (q.length) localStorage.setItem(OUTBOX_KEY, JSON.stringify(q)); else localStorage.removeItem(OUTBOX_KEY); outboxStored = true; } catch (_) { outboxStored = false; }
+      drawUnsavedBar();
+    }
+    const myOutbox = () => user ? readOutbox().filter(x => x.user === user.code) : [];
+    const outboxDrop = id => writeOutbox(readOutbox().filter(x => x.id !== id));
+    function outboxAddReport(d) {
+      writeOutbox([...readOutbox().filter(x => x.id !== d.requestId), { id: d.requestId, type: 'report', user: user.code, at: Date.now(), d }]);
+    }
+    function outboxAddRollCall(nums, entry) {
+      const set = new Set(nums);
+      // A newer status for the same number replaces an older one still waiting.
+      const rest = readOutbox().map(x => x.type === 'rc' && x.user === user.code && !outboxHold.has(x.id) ? { ...x, nums: x.nums.filter(n => !set.has(n)) } : x).filter(x => x.type !== 'rc' || x.nums.length);
+      writeOutbox([...rest, { id: 'rc-' + uid(), type: 'rc', user: user.code, at: Date.now(), nums, entry }]);
+    }
+    function drawUnsavedBar() {
+      const b = $('unsavedBar'); if (!b) return;
+      const q = myOutbox().filter(x => !outboxHold.has(x.id));
+      b.hidden = !q.length;
+      if (!q.length) return;
+      const reps = q.filter(x => x.type === 'report').length, rcs = q.length - reps;
+      b.textContent = '⚠️ ยังไม่เข้าระบบ: ' + [reps ? `รายงาน ${reps}` : '', rcs ? `ยอดพล ${rcs}` : ''].filter(Boolean).join(' • ') +
+        (/เข้าสู่ระบบ|เซสชัน/.test(outboxErr) ? ' — ออกจากระบบแล้วเข้าใหม่ จะบันทึกให้เอง' : ' — แตะเพื่อบันทึกอีกครั้ง');
+    }
+    // Server refused the content itself (as opposed to: offline, busy, session expired, unknown)
+    const outboxRejected = m => /[\u0E00-\u0E7F]/.test(m) && !/เชื่อมต่อ|ตอบกลับไม่ถูกต้อง|เข้าสู่ระบบ|เซสชัน|หนาแน่น|ลองใหม่|เกิดข้อผิดพลาด/.test(m);
+    async function flushOutbox(manual = false) {
+      if (outboxBusy || demo || !user || !token || !myOutbox().length) return;
+      outboxBusy = true; outboxErr = '';
+      const t = token, tried = new Set();
+      let saved = 0, snap = null;
+      try {
+        for (;;) {
+          if (token !== t || !user) return;
+          const it = myOutbox().find(x => !tried.has(x.id) && !outboxHold.has(x.id));
+          if (!it) break;
+          tried.add(it.id);
+          if (it.type === 'rc' && Date.now() - it.at > RC_OUTBOX_AGE) {
+            // Someone may have updated these numbers since: only apply when the person confirms.
+            if (!manual) continue;
+            const when = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(it.at));
+            if (!window.confirm(`ยอดพลค้างตั้งแต่ ${when}: ${it.nums.join(' ')} → ${it.entry ? it.entry.label : 'กลับเข้าแถว'}\n\nตกลง = อัปเดตเข้าระบบตอนนี้\nยกเลิก = ทิ้งรายการนี้`)) { outboxDrop(it.id); continue; }
+          }
+          outboxHold.add(it.id);
+          try {
+            if (it.type === 'rc') snap = await call('applyRollCallDelta', t, it.nums, it.entry);
+            else {
+              const r = await call('saveReport', t, it.d);
+              if (token === t && !history.some(x => x.id === r.id)) history.unshift(r);
+            }
+            saved++;
+            outboxDrop(it.id);
+          } catch (e) {
+            outboxErr = String(e.message || e);
+            if (!outboxRejected(outboxErr)) break;
+            if (manual && window.confirm(`ระบบไม่รับรายการนี้: ${outboxErr}\n\n${it.type === 'rc' ? it.nums.join(' ') : String(it.d.message).slice(0, 200)}\n\nตกลง = ลบออกจากรายการค้าง\nยกเลิก = เก็บไว้ก่อน`)) outboxDrop(it.id);
+          } finally { outboxHold.delete(it.id); }
+        }
+      } finally { outboxBusy = false; drawUnsavedBar(); }
+      if (snap && token === t && !rcDirty && !rcBusy && !myOutbox().some(x => x.type === 'rc')) { rcData = rcNormalizeSnapshot(snap); saveTodayRcSnap(); renderRollCall(); }
+      if (saved) { renderChatHistoryFeed(); updateSummaryBadge(); }
+      if (manual) toast(myOutbox().length ? (outboxErr || 'ยังบันทึกไม่ครบ') : '✅ บันทึกเข้าระบบครบแล้ว');
+    }
+    $('unsavedBar').onclick = () => flushOutbox(true);
+    window.addEventListener('online', () => flushOutbox());
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') flushOutbox(); });
+    setInterval(() => flushOutbox(), 60000);
+
+    // Save a report whose text is already on its way to LINE. Never throws: if the server cannot be reached it stays in the outbox.
+    async function saveSentReport(d) {
+      if (demo) return call('saveReport', token, d);
+      outboxAddReport(d); outboxHold.add(d.requestId);
+      try {
+        const r = await call('saveReport', token, d);
+        outboxDrop(d.requestId);
+        lastReport = r;
+        return r;
+      } catch (e) {
+        outboxErr = String(e.message || e);
+        return { id: 'WAIT-' + d.requestId.slice(0, 6).toUpperCase(), createdAt: stamp(), eventTime: d.eventTime, userCode: user && user.code, reporter: user && user.name, activity: d.activity, message: d.message, status: 'UNSAVED', localPhotoCount: d.localPhotoCount, unsaved: true };
+      } finally { outboxHold.delete(d.requestId); drawUnsavedBar(); }
+    }
+    const UNSAVED_NOTE = '⚠️ ยังไม่เข้าระบบ เก็บไว้ในเครื่องแล้ว จะบันทึกให้เองเมื่อเชื่อมต่อได้';
     let localShareDraft = null; // Latest unsent attachment set. Photos are kept only on this device (IndexedDB), expire after 60 min and are cleared on logout / "ลบทั้งหมด".
     const autoSentIds = new Set(); // reports whose text the server already pushed to LINE (this session only)
 
     function reportText() {
+      checkDayRollover();
       if ($('kbdNumInput').value.trim()) commitNumberToken($('kbdNumInput').value.trim());
+      checkManualTime();
       if (autoClockEnabled) $('eventTime').value = thaiTime();
       render();
       return enforceDernThang(isManualEdit ? $('manualMessage').value.trim() : buildCommandMessage());
     }
 
-    async function savePreparedReport(text, snapshot) {
+    function prepareReport(text, snapshot) {
       const parts = text.split('\n').map(x => x.trim()).filter(Boolean);
       const numbers = (['duty','med','leave'].includes(currentCat) || (currentCat === 'phone' && !phoneSwapMode && !phoneSwapOverride))
         ? [...new Set(ids().map(normalizeToken))]
@@ -6326,16 +6509,21 @@
         localPhotoCount: snapshot.length,
         message: text
       };
-      // Same content as the attempt still waiting for a reply -> reuse its request id AND its time (a retry after cancel must not become a second report).
-      const key = JSON.stringify({ ...d, eventTime: '', message: '' });
-      if (pendingSave && pendingSave.key === key) {
+      // Same content as an attempt still waiting for a reply (last 10 min) -> reuse its request id AND its time, so a retry does not become a second report.
+      // Any change in the text itself, such as a corrected number, is a new report.
+      const key = JSON.stringify({ ...d, eventTime: '', message: text.replace(/^เวลา \d{4}$/gm, '') });
+      if (pendingSave && pendingSave.key === key && Date.now() - pendingSave.at < 600000) {
         d.eventTime = pendingSave.eventTime;
-        text = text.replace(/เวลา \d{4}/, 'เวลา ' + pendingSave.eventTime.replace(':', ''));
-        d.message = text;
+        d.message = text.replace(/^เวลา \d{4}$/m, 'เวลา ' + pendingSave.eventTime.replace(':', ''));
       } else {
-        pendingSave = { key, eventTime: d.eventTime, id: uid() };
+        pendingSave = { key, eventTime: d.eventTime, id: uid(), at: Date.now() };
       }
       d.requestId = pendingSave.id;
+      return d;
+    }
+
+    async function savePreparedReport(text, snapshot) {
+      const d = prepareReport(text, snapshot);
       // Store text and count only; no image content or upload RPC.
       const r = await call('saveReport', token, d);
       lastReport = r;
@@ -6436,9 +6624,9 @@
     setTimeout(checkNewVersion, 2500);
 
     // Clears ONLY this app's data on this device. The github.io origin is shared with the owner's other pages, so never wipe all of localStorage.
-    const WEB_PHOTO_KEY = 'sr_web_photo_attach';
-    const LOCAL_KEYS = ['sr_unit_config', 'sr_unit_name', 'sr_gun_total', 'sr_ui_theme', 'sr_photo_batch', 'sr_android_order', 'sr_android_order2', 'sr_last_code', 'sr_daily_rc_snaps', WEB_PHOTO_KEY];
-    function webPhotoAttachEnabled() { try { return localStorage.getItem(WEB_PHOTO_KEY) === '1'; } catch (_) { return false; } }
+    const WEB_PHOTO_KEY = 'sr_web_photo_attach2';
+    const LOCAL_KEYS = ['sr_unit_config', 'sr_unit_name', 'sr_gun_total', 'sr_ui_theme', 'sr_photo_batch', 'sr_android_order', 'sr_android_order2', 'sr_android_order3', 'sr_last_code', 'sr_daily_rc_snaps', 'sr_web_photo_attach', WEB_PHOTO_KEY, OUTBOX_KEY, 'sr_summary_format'];
+    function webPhotoAttachEnabled() { try { return localStorage.getItem(WEB_PHOTO_KEY) !== '0'; } catch (_) { return true; } }
     function syncWebPhotoUI() {
       const on = webPhotoAttachEnabled();
       if ($('enableWebPhotoChk')) $('enableWebPhotoChk').checked = on;
@@ -6451,13 +6639,13 @@
         try { localStorage.setItem(WEB_PHOTO_KEY, on ? '1' : '0'); } catch (_) {}
         syncWebPhotoUI();
         updatePhotoControls();
-        toast(on ? 'เปิดปุ่มแนบรูปในหน้าเว็บแล้ว' : 'ซ่อนปุ่มแนบรูปแล้ว • กดส่งข้อความเข้า LINE แล้วแตะแนบรูปในแชท LINE ได้ทีเดียวสูงสุด 50 รูป');
+        toast(on ? 'แสดงปุ่มแนบรูปในหน้าเว็บแล้ว' : 'ซ่อนปุ่มแนบรูปแล้ว • ส่งเฉพาะข้อความจากเว็บ');
       };
     }
     syncWebPhotoUI();
     async function clearLocalData() {
       const unsent = photos.length > 0 || !!(draft && !draft.photosShared);
-      if (!window.confirm('ล้างข้อมูลในเครื่องนี้?\n• ลบรูปที่ค้าง ร่างรายงาน และค่าที่จำไว้ (เช่น ธีมสี ข้อมูลหน่วยที่จำไว้)\n• ออกจากระบบและโหลดหน้าใหม่' + (unsent ? '\n• มีรูปหรือรายงานที่ยังส่งไม่เสร็จ จะหายไป' : '') + '\n\nรายงานที่บันทึกบนระบบไม่ถูกลบ')) return;
+      if (!window.confirm('ล้างข้อมูลในเครื่องนี้?\n• ลบรูปที่ค้าง ร่างรายงาน และค่าที่จำไว้ (เช่น ธีมสี ข้อมูลหน่วยที่จำไว้)\n• ออกจากระบบและโหลดหน้าใหม่' + (readOutbox().length ? '\n• ⚠️ มี ' + readOutbox().length + ' รายการที่ยังไม่เข้าระบบ จะหายไปด้วย' : '') + (unsent ? '\n• มีรูปหรือรายงานที่ยังส่งไม่เสร็จ จะหายไป' : '') + '\n\nรายงานที่บันทึกบนระบบไม่ถูกลบ')) return;
       try { if (token && !demo) await call('logout', token); } catch (_) {}
       try { LOCAL_KEYS.forEach(k => localStorage.removeItem(k)); } catch (_) {}
       clearSession();
@@ -6517,8 +6705,10 @@
               : 'เบราว์เซอร์นี้ไม่รองรับแชร์รูปตรง • กดส่งข้อความไป LINE แล้วแนบรูปในแชท LINE ได้เลย')
           : needBatch
             ? 'Android Chrome จำกัดส่งรูปไม่เกิน ' + cap + ' รูป/ครั้ง • กดส่งรูป ' + batchTotal + ' ชุด (ทีละไม่เกิน ' + cap + ' รูป) หรือส่งข้อความแล้วเลือกทั้ง ' + n + ' รูปในแชท LINE'
+          : (isIOS() && ['auto', 'both'].includes(androidOrder())) ? 'iPhone: กด "ส่งข้อความ+รูป" เพื่อส่งข้อความพร้อมรูปทั้ง ' + n + ' รูปไปพร้อมกันในครั้งเดียว'
           : (isIOS() && androidOrder() === 'photos') ? 'iPhone: กด "ส่งข้อความ+รูป" ส่งรูปทั้ง ' + n + ' รูปรอบเดียว แล้วในแชท LINE กดค้างช่องพิมพ์ → วาง (ระบบคัดลอกข้อความให้แล้ว) → ส่ง'
-          : isIOS() ? 'iPhone: กด "ส่งข้อความ+รูป" ส่งข้อความก่อน (คัดลอกสำรองไว้ให้ด้วย) แล้วแตะแถบสีเขียวส่งรูปทั้ง ' + n + ' รูปต่อในรอบเดียว'
+          : isIOS() ? 'iPhone: กด "ส่งข้อความ+รูป" ส่งข้อความก่อน แล้วแตะแถบสีเขียวส่งรูปทั้ง ' + n + ' รูปต่อในรอบเดียว'
+          : (androidOrder() === 'both') ? 'กด "ส่งข้อความ+รูป" เพื่อส่งข้อความและรูปพร้อมกัน (หาก LINE ตัดข้อความ ระบบคัดลอกสำรองไว้ให้กดวางได้ทันที)'
           : (isAndroid() && androidOrder() === 'photos') ? 'Android: ⚡ ส่งรูปก่อน แล้วในแชท LINE กดค้างช่องพิมพ์ → วาง (ระบบคัดลอกข้อความให้แล้ว) → ส่ง' : 'เปิด LINE ให้เลือกกลุ่มและกดส่งเอง • ⚡ เปิด LINE ส่งข้อความก่อน แล้วกลับมากดส่งรูปต่อ';
     }
     async function openPhotoFallback(imgs) {
@@ -6612,10 +6802,20 @@
     $('photoBatchSel').value = String(photoBatchSize());
 
     function isAndroid() { return /Android/i.test(navigator.userAgent); }
-    const ANDROID_ORDER_KEY = 'sr_android_order2'; // new key on purpose: old saved choices must not override the new default
-    function androidOrder() { try { return localStorage.getItem(ANDROID_ORDER_KEY) === 'photos' ? 'photos' : 'text'; } catch (_) { return 'text'; } } // default: text first, photos follow
+    const ANDROID_ORDER_KEY = 'sr_android_order3';
+    function androidOrder() {
+      try {
+        const v = localStorage.getItem(ANDROID_ORDER_KEY);
+        return ['auto', 'both', 'text', 'photos'].includes(v) ? v : 'auto';
+      } catch (_) { return 'auto'; }
+    }
     $('androidOrderSel').value = androidOrder();
-    $('androidOrderSel').onchange = () => { try { localStorage.setItem(ANDROID_ORDER_KEY, $('androidOrderSel').value); } catch (_) {} toast($('androidOrderSel').value === 'photos' ? 'ตั้งค่า: ส่งรูปก่อน แล้ววางข้อความ' : 'ตั้งค่า: ส่งข้อความก่อน แล้วส่งรูปตาม'); updateSendButtons(); };
+    $('androidOrderSel').onchange = () => {
+      const v = $('androidOrderSel').value;
+      try { localStorage.setItem(ANDROID_ORDER_KEY, v); } catch (_) {}
+      toast(v === 'photos' ? 'ตั้งค่า: ส่งรูปก่อน แล้ววางข้อความ' : v === 'text' ? 'ตั้งค่า: ส่งข้อความก่อน แล้วส่งรูปตาม' : 'ตั้งค่า: ส่งข้อความ+รูปไปพร้อมกันในครั้งเดียว');
+      updateSendButtons();
+    };
 
     // Clears what is about to be sent (typed notes, numbers, manual edits, attached photos). The chosen category stays; reports already saved are untouched.
     const NOTE_KEYS = ['med', 'leave', 'welfare', 'office', 'incident', 'custom'];
@@ -6637,25 +6837,46 @@
 
     // iPhone/iPad: LINE accepts text + photos from one share. Android: LINE keeps only the photos, so Android uses the text-then-photos flow below.
     const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    function precheckReport() { // same checks as savePreparedReport, run BEFORE the share sheet opens
+    // Sample words the templates show until the person fills them in
+    const UNFILLED = /\((?:หมายเลข|วันที่|วัตถุประสงค์|รายการสิ่งของ|รายการปฏิบัติ|เหตุผลที่ยังไม่ได้รับ|ชื่อกิจกรรม|รายละเอียด(?:เพิ่มเติม|ประกาศ|ที่ได้รับอนุญาต|เหตุการณ์)?)\)/;
+    function precheckReport(text) { // same checks as savePreparedReport, run BEFORE the share sheet opens
       const numbers = (['duty','med','leave'].includes(currentCat) || (currentCat === 'phone' && !phoneSwapMode && !phoneSwapOverride)) ? [...new Set(ids().map(normalizeToken))] : [];
       if (numbers.some(x => !/^\d{3}$/.test(x))) throw Error('หมายเลขต้องเป็นเลข 3 หลัก');
       if (currentCat === 'duty' && !DUTY_TEAMS[dutyTeam]) throw Error('กรุณาเลือกกลุ่มเจ้าหน้าที่');
       if (['duty','med','leave'].includes(currentCat) && !numbers.length) throw Error('กรุณากรอกหมายเลขก่อนบันทึก');
       if (!categoryConfig.items.some(c => c.id === currentCat && c.active)) throw Error('หมวดนี้ถูกปิดใช้งาน');
+      const blank = String(text || '').match(UNFILLED);
+      if (blank) throw Error('ยังกรอกไม่ครบ: ' + blank[0]);
+      if (currentCat === 'gun' && !isManualEdit && !extraTemplateOverride && ['withdraw', 'return'].includes(gunMode)) {
+        const total = Number($('gunTotal').value || 188), used = Number($('gunUsed').value || 0);
+        if (!Number.isInteger(total) || total < 1) throw Error('จำนวนปืนทั้งหมดไม่ถูกต้อง');
+        if (!Number.isInteger(used) || used < 1) throw Error('กรุณากรอกจำนวนปืนที่เบิก/คืน');
+        if (used > total) throw Error(`จำนวนปืน ${used} เกินทั้งหมด ${total} กระบอก`);
+      }
+    }
+    // Share closed without choosing LINE: nothing was sent, so nothing is saved (a corrected number is then saved as it was really sent).
+    const shareNotSent = e => !!e && e.name !== 'NotAllowedError' && e.name !== 'SecurityError';
+    function dropUnsent(d, err, what) {
+      outboxHold.delete(d.requestId); outboxDrop(d.requestId);
+      pendingSave = null; draft = null; localShareDraft = null;
+      toast(err.name === 'AbortError' ? `ยกเลิก${what} • ยังไม่บันทึกรายงาน กดส่งอีกครั้งได้เลย` : `${what}ไม่สำเร็จ (${err.name || 'Error'}) • ยังไม่บันทึกรายงาน ลองอีกครั้ง`);
     }
     async function sendBothNative(text, files, withText = true, totalPhotos = files.length) {
       const snapshot = photos.slice();
+      let d; try { d = prepareReport(text, snapshot); } catch (e) { return toast(e.message); }
+      outboxAddReport(d); outboxHold.add(d.requestId); // kept in case the phone closes this page while LINE is open
       savingReport = true; updatePhotoControls();
       // Invoke navigator.share FIRST inside the synchronous tap so clipboard/permission checks never consume transient user activation.
       const sharing = navigator.share(withText ? { text, files } : { files });
       // Always back up text to clipboard (both Android & iOS LINE Share Extension often drop text when files are shared).
       try { navigator.clipboard.writeText(String(text)).catch(() => {}); } catch (_) {}
-      let shareErr = null; sharing.catch(e => { shareErr = e; });
+      let shareErr = null;
       try {
-        const r = await savePreparedReport(text, snapshot);
         try { await sharing; } catch (e) { shareErr = e; }
-        if (!history.some(x => x.id === r.id)) history.unshift(r);
+        if (shareNotSent(shareErr)) { dropUnsent(d, shareErr, 'การแชร์'); return; }
+        const r = await saveSentReport(d);
+        markManualTimeSent();
+        if (!r.unsaved && !history.some(x => x.id === r.id)) history.unshift(r);
         renderChatHistoryFeed();
         syncRollCallFromReport(currentCat);
         if (!shareErr) {
@@ -6666,32 +6887,26 @@
             await persistDraft();
             updateSendButtons();
             highlightFollowPhotoBtns();
-            toast('✅ ส่งรูปชุดที่ 1/' + Math.ceil(totalPhotos / files.length) + ' (รูป 1–' + files.length + ') และคัดลอกข้อความแล้ว • ในแชท LINE กดวางข้อความแล้วส่ง จากนั้นกลับมาแตะแถบสีเขียวส่งอีก ' + (totalPhotos - files.length) + ' รูปที่เหลือ');
+            toast((r.unsaved ? UNSAVED_NOTE + ' • ' : '') + '✅ ส่งรูปชุดที่ 1/' + Math.ceil(totalPhotos / files.length) + ' (รูป 1–' + files.length + ') และคัดลอกข้อความแล้ว • ในแชท LINE กดวางข้อความแล้วส่ง จากนั้นกลับมาแตะแถบสีเขียวส่งอีก ' + (totalPhotos - files.length) + ' รูปที่เหลือ');
           } else {
             draft = null; localShareDraft = null; clearPhoto();
-            toast(withText
+            toast(r.unsaved ? UNSAVED_NOTE : withText
               ? '✅ ส่งข้อความและรูปไปที่ LINE แล้ว • ตรวจในกลุ่มว่าครบ'
               : '✅ ส่งรูปทั้งหมด ' + snapshot.length + ' รูปพร้อมกันแล้ว • ข้อความคัดลอกไว้ให้แล้ว ในแชท LINE กดค้างช่องพิมพ์ → วาง → ส่ง');
           }
         } else {
-          const denied = shareErr.name === 'NotAllowedError' || shareErr.name === 'SecurityError';
-          if (denied && files.length <= CHROME_SHARE_MAX_FILES) webShareRuntimeBlocked = true;
+          if (files.length <= CHROME_SHARE_MAX_FILES) webShareRuntimeBlocked = true;
           draft = { id: r.id, report: r, photoCount: snapshot.length, textSent: false, photosShared: false, photoOffset: 0, followPrompt: snapshot.length > 0 };
           localShareDraft = { id: r.id, images: snapshot.slice() };
-          if (denied) {
-            pendingSave = null;
-            if (snapshot.length) await persistDraft();
-            updateSendButtons();
-            toast(files.length > CHROME_SHARE_MAX_FILES
-              ? 'เบราว์เซอร์จำกัดแชร์ไม่เกิน 10 รูป/ครั้ง • บันทึกรายงานแล้ว เลือกส่งเป็นชุดละ 10 รูปในหน้าต่างนี้ได้เลย'
-              : 'เบราว์เซอร์จำกัด Web Share • บันทึกรายงานแล้ว ใช้ปุ่มเปิด LINE ส่งข้อความและแนบรูปในแชท LINE แทน');
-            await openShare(r, snapshot);
-          } else {
-            toast(shareErr.name === 'AbortError' ? 'ยกเลิกการแชร์ • บันทึกรายงานไว้แล้ว กด ⚡ อีกครั้งเพื่อส่ง (ไม่สร้างรายงานซ้ำ)' : 'แชร์ไม่สำเร็จ (' + (shareErr.name || 'Error') + ') • ใช้ปุ่ม ① ② แทน');
-          }
+          pendingSave = null;
+          if (snapshot.length) await persistDraft();
+          updateSendButtons();
+          toast(files.length > CHROME_SHARE_MAX_FILES
+            ? 'เบราว์เซอร์จำกัดแชร์ไม่เกิน 10 รูป/ครั้ง • บันทึกรายงานแล้ว เลือกส่งเป็นชุดละ 10 รูปในหน้าต่างนี้ได้เลย'
+            : 'เบราว์เซอร์จำกัด Web Share • บันทึกรายงานแล้ว ใช้ปุ่มเปิด LINE ส่งข้อความและแนบรูปในแชท LINE แทน');
+          await openShare(r, snapshot);
         }
       } catch (e) {
-        autoClockEnabled = false;
         toast((e.message || 'บันทึกไม่สำเร็จ') + ' — กดอีกครั้งเพื่อทำต่อ');
       } finally { savingReport = false; updatePhotoControls(); updateSendButtons(); }
     }
@@ -6707,20 +6922,39 @@
       });
     }
 
-    // ⚡ default: send TEXT first (so LINE always receives the text cleanly), then pulse the green bar to send ALL photos next.
-    // Optional 'photos' mode in Settings sends photos first + copies text to clipboard.
     async function handleSendBoth() {
       if (savingReport || processingPhotos) return;
       if (!photos.length) return toast('ยังไม่ได้แนบรูป — ใช้ปุ่ม ① ส่งข้อความ');
-      if (!demo && !liffMode() && (isAndroid() || isIOS()) && androidOrder() === 'photos' && !restrictedShare({ activity: 'CAT:' + currentCat }) && typeof navigator.share === 'function' && !sharePolicyBlocked()) {
-        const text = reportText();
-        if (!text) return toast('กรุณากรอกข้อความ');
-        const cap = nativeFileShareCap();
-        let files = null;
-        try { files = getReadyPhotoFiles(photos.slice(0, cap)); } catch (_) { files = null; }
-        if (files && files.length && canNative({ files })) {
-          try { precheckReport(); } catch (e) { return toast(e.message); }
-          return sendBothNative(text, files, false, photos.length);
+      const ord = androidOrder();
+      if (!demo && !liffMode() && !restrictedShare({ activity: 'CAT:' + currentCat }) && typeof navigator.share === 'function' && !sharePolicyBlocked()) {
+        // Default on iPhone/iPad ('auto') or explicit 'both' on any device: send { text, files } TOGETHER in one share!
+        if ((isIOS() && ord === 'auto') || ord === 'both') {
+          const text = reportText();
+          if (!text) return toast('กรุณากรอกข้อความ');
+          const cap = nativeFileShareCap();
+          let files = null;
+          try { files = getReadyPhotoFiles(photos.slice(0, cap)); } catch (_) { files = null; }
+          if (files && files.length <= photoBatchSize()) {
+            if (canNative({ text, files })) {
+              try { precheckReport(text); } catch (e) { return toast(e.message); }
+              return sendBothNative(text, files, true, photos.length);
+            }
+            if (canNative({ files })) {
+              try { precheckReport(text); } catch (e) { return toast(e.message); }
+              return sendBothNative(text, files, false, photos.length);
+            }
+          }
+        }
+        if ((isAndroid() || isIOS()) && ord === 'photos') {
+          const text = reportText();
+          if (!text) return toast('กรุณากรอกข้อความ');
+          const cap = nativeFileShareCap();
+          let files = null;
+          try { files = getReadyPhotoFiles(photos.slice(0, cap)); } catch (_) { files = null; }
+          if (files && files.length && canNative({ files })) {
+            try { precheckReport(text); } catch (e) { return toast(e.message); }
+            return sendBothNative(text, files, false, photos.length);
+          }
         }
       }
       await handleFastSend();
@@ -6764,24 +6998,26 @@
     // iPhone: ① shares the TEXT with the native share sheet (one tap), then ② shares ALL photos (one tap). Report is saved alongside.
     async function sendTextFirstNative(text) {
       const snapshot = photos.slice();
+      let d; try { d = prepareReport(text, snapshot); } catch (e) { return toast(e.message); }
+      outboxAddReport(d); outboxHold.add(d.requestId);
       savingReport = true; updatePhotoControls();
       const sharing = navigator.share({ text: String(text) }); // called inside the tap, before any await
       try { navigator.clipboard.writeText(String(text)).catch(() => {}); } catch (_) {}
-      let shareErr = null; sharing.catch(e => { shareErr = e; });
+      let shareErr = null;
       try {
-        const r = await savePreparedReport(text, snapshot);
         try { await sharing; } catch (e) { shareErr = e; }
-        if (!history.some(x => x.id === r.id)) history.unshift(r);
+        if (shareNotSent(shareErr)) { dropUnsent(d, shareErr, 'การแชร์'); return; }
+        const r = await saveSentReport(d);
+        markManualTimeSent();
+        if (!r.unsaved && !history.some(x => x.id === r.id)) history.unshift(r);
         renderChatHistoryFeed();
         syncRollCallFromReport(currentCat);
         draft = { id: r.id, report: r, photoCount: snapshot.length, textSent: !shareErr, photosShared: false, photoOffset: 0, followPrompt: !shareErr && snapshot.length > 0 };
         localShareDraft = snapshot.length ? { id: r.id, images: snapshot.slice() } : null;
-        if (!shareErr) pendingSave = null; // a cancelled share keeps the same request id, so retrying does not create a second report
+        pendingSave = null;
         if (snapshot.length) persistDraft();
-        const denied = shareErr && (shareErr.name === 'NotAllowedError' || shareErr.name === 'SecurityError');
-        if (denied) {
+        if (shareErr) { // blocked by the browser: open LINE directly instead
           webShareRuntimeBlocked = true;
-          pendingSave = null;
           if (!navigator.userActivation || navigator.userActivation.isActive) {
             try {
               openLineWithText(text);
@@ -6796,12 +7032,9 @@
           await openShare(r, snapshot);
           return;
         }
-        if (!shareErr && snapshot.length) { updateSendButtons(); highlightFollowPhotoBtns(); }
-        toast(!shareErr ? '✅ ส่งข้อความแล้ว' + (snapshot.length ? ' • แตะแถบสีเขียวด้านล่างเพื่อส่งรูปทั้ง ' + snapshot.length + ' รูปต่อ' : '')
-          : shareErr.name === 'AbortError' ? 'ยกเลิกการส่งข้อความ • รายงานบันทึกแล้ว กด ① อีกครั้งเพื่อส่ง (ไม่สร้างซ้ำ)'
-          : 'ส่งข้อความไม่สำเร็จ (' + (shareErr.name || 'Error') + ') • ลองอีกครั้ง');
+        if (snapshot.length) { updateSendButtons(); highlightFollowPhotoBtns(); }
+        toast(r.unsaved ? UNSAVED_NOTE : '✅ ส่งข้อความแล้ว' + (snapshot.length ? ' • แตะแถบสีเขียวด้านล่างเพื่อส่งรูปทั้ง ' + snapshot.length + ' รูปต่อ' : ''));
       } catch (e) {
-        autoClockEnabled = false;
         toast((e.message || 'บันทึกไม่สำเร็จ') + ' — กดอีกครั้งเพื่อทำต่อ');
       } finally { savingReport = false; updatePhotoControls(); updateSendButtons(); }
     }
@@ -6814,7 +7047,7 @@
       // Only use iOS native share sheet for text when photos are ALSO attached inside web.html.
       // For text-only (Mode 2: attach multiple photos natively inside LINE), open the LINE app directly via line.me so iPhone jumps straight into the LINE chat room!
       if (!demo && !liffMode() && isIOS() && photos.length > 0 && typeof navigator.share === 'function' && !sharePolicyBlocked() && !restrictedShare({activity:'CAT:'+currentCat}) && !savingReport) {
-        try { precheckReport(); } catch (e) { return toast(e.message); }
+        try { precheckReport(text); } catch (e) { return toast(e.message); }
         if (canNative({ text })) return sendTextFirstNative(text);
       }
       if (liffMode() && !restrictedShare({activity:'CAT:'+currentCat}) && !liffConsented) {
@@ -6823,7 +7056,7 @@
       }
       const snapshot = photos.slice();
       if (restrictedShare({activity:'CAT:'+currentCat}) && snapshot.length && !window.confirm('หมวดนี้บันทึกเฉพาะข้อความภายใน รูปใหม่ไม่บันทึกและไม่เปิดแชร์ LINE ต้องการบันทึกต่อหรือไม่?')) return;
-      try { precheckReport(); } catch (e) { return toast(e.message); }
+      try { precheckReport(text); } catch (e) { return toast(e.message); }
       savingReport = true;
       updatePhotoControls();
       try {
@@ -6832,11 +7065,12 @@
         // Fire-and-forget clipboard backup so text is always ready even if user switches groups manually
         if (earlyOpened) { try { navigator.clipboard.writeText(String(text)).catch(() => {}); } catch (_) {} }
         // Start saving to server BEFORE switching to LINE app so iOS/Android dispatches the request immediately
-        const savePromise = savePreparedReport(text, snapshot);
+        const savePromise = earlyOpened ? saveSentReport(prepareReport(text, snapshot)) : savePreparedReport(text, snapshot);
         if (earlyOpened) openLineWithText(text);
         const r = await savePromise;
         pendingSave = null;
-        if (!history.some(x => x.id === r.id)) history.unshift(r);
+        markManualTimeSent();
+        if (!r.unsaved && !history.some(x => x.id === r.id)) history.unshift(r);
         renderChatHistoryFeed();
         const rcMsg = syncRollCallFromReport(currentCat);
         if (restrictedShare({activity:'CAT:'+currentCat})) {
@@ -6860,14 +7094,13 @@
           await openShare(r, snapshot);
         }
         updateSendButtons();
-        const more = snapshot.length ? ' • กด ② ส่งรูปต่อ' : ' • กด "ไปที่ห้องแชท" ใน LINE แล้วแตะไอคอนรูปภาพเลือกส่งหลายรูปทีเดียว';
-        toast((how === 'demo' ? 'บันทึกตัวอย่างแล้ว — ไม่มีการส่ง LINE จริง'
+        const more = snapshot.length ? ' • กด ② ส่งรูปต่อ' : '';
+        toast(r.unsaved ? 'เปิด LINE แล้ว • ' + UNSAVED_NOTE : (how === 'demo' ? 'บันทึกตัวอย่างแล้ว — ไม่มีการส่ง LINE จริง'
           : (how === 'liff' || how === 'bot') ? '✅ ส่งข้อความเข้ากลุ่มแล้ว' + more
           : how === 'liffFailed' ? 'ส่งตรงเข้ากลุ่มไม่สำเร็จ จึงเปิด LINE ให้แทน • เลือกกลุ่มและกดส่ง' + more
           : how === 'needTap' ? 'บันทึกแล้ว • กด "① ส่งข้อความก่อน" ในหน้าต่างที่เปิดขึ้น'
           : 'เปิดแอป LINE แล้ว • เลือกกลุ่ม กดส่งข้อความ' + more) + (rcMsg ? ' • ' + rcMsg : ''));
       } catch (e) {
-        autoClockEnabled = false;
         toast((e.message || 'บันทึกไม่สำเร็จ') + ' — กดบันทึกอีกครั้งเพื่อทำต่อ');
       } finally {
         savingReport = false;
@@ -7026,6 +7259,8 @@
       'เหตุการณ์ทั่วไปและผิดปกติ'
     ]);
 
+    const escHtml = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
     function setMobileStep(step) {
       const rf = $('reportForm');
       if (rf) rf.dataset.mobileStep = String(step);
@@ -7099,7 +7334,7 @@
         if ($('kbdActiveCatLabel')) $('kbdActiveCatLabel').textContent = shortName;
         if ($('chatBubbleCatBadge')) $('chatBubbleCatBadge').textContent = shortName;
         if ($('mobileBackTitle')) {
-          $('mobileBackTitle').innerHTML = `<span class="mobile-back-ico" style="--ic-color:${st.color};--ic-soft:${st.soft}">${srSvg(st.ico, 16, { duo: true, anim: true })}</span><span class="txt">${displayName}</span>`;
+          $('mobileBackTitle').innerHTML = `<span class="mobile-back-ico" style="--ic-color:${st.color};--ic-soft:${st.soft}">${srSvg(st.ico, 16, { duo: true, anim: true })}</span><span class="txt">${escHtml(displayName)}</span>`;
         }
       }
 
@@ -7122,7 +7357,7 @@
       const catHeader = panel.querySelector('.cat-header');
       const head = catHeader.querySelector('.step-badge');
       const displayTitle = (cat === 'flag' && cfg?.name === 'ธงและสภาพอากาศ') ? 'ธงสีตาม มว.แพทย์' : (cfg?.name || '');
-      head.innerHTML = `<span class="mobile-back-ico" style="--ic-color:${st.color};--ic-soft:${st.soft};width:28px;height:28px;border-radius:9px">${srSvg(st.ico, 16, { duo: true, anim: true })}</span><span>${displayTitle}</span>`;
+      head.innerHTML = `<span class="mobile-back-ico" style="--ic-color:${st.color};--ic-soft:${st.soft};width:28px;height:28px;border-radius:9px">${srSvg(st.ico, 16, { duo: true, anim: true })}</span><span>${escHtml(displayTitle)}</span>`;
 
       drawExtraTemplates(cfg, panel);
 
@@ -7225,7 +7460,7 @@
           b.style.setProperty('--ic-soft', st.soft);
           b.style.setProperty('--ic-glow', st.shadow);
           const shortLabel = (KNOWN_STD_CAT_NAMES.has(c.name) && SHORT_CAT_NAMES[c.id]) ? SHORT_CAT_NAMES[c.id] : c.name;
-          b.innerHTML = `<span class="app-icon-squircle">${srSvg(st.ico, 24, { duo: true, anim: true })}</span><span class="cat-lbl">${shortLabel}</span>`;
+          b.innerHTML = `<span class="app-icon-squircle">${srSvg(st.ico, 24, { duo: true, anim: true })}</span><span class="cat-lbl">${escHtml(shortLabel)}</span>`;
           b.onclick = () => setCategory(c.id, true);
           inner.append(b);
         });
@@ -7260,7 +7495,7 @@
           ch.dataset.cat = c.id;
           ch.style.setProperty('--ic-color', st.color);
           ch.style.setProperty('--ic-soft', st.soft);
-          ch.innerHTML = `<span class="quick-cat-ico">${srSvg(st.ico, 15, { duo: true, anim: true })}</span><span>${shortLabel}</span>`;
+          ch.innerHTML = `<span class="quick-cat-ico">${srSvg(st.ico, 15, { duo: true, anim: true })}</span><span>${escHtml(shortLabel)}</span>`;
           ch.onclick = () => setCategory(c.id, true);
           qStrip.append(ch);
         });
@@ -7945,6 +8180,21 @@
       render();
     };
 
+    // Picking a template while the text is being edited by hand: the new template replaces the edited text (asks first if it was changed).
+    let manualSeed = '';
+    document.addEventListener('click', e => {
+      if (!isManualEdit || !e.target.closest || !e.target.closest('#reportForm [id^="panel-"] button')) return;
+      if ($('manualMessage').value.trim() !== manualSeed && !window.confirm('คุณแก้ข้อความไว้เอง\nถ้าเลือกแม่แบบใหม่ ข้อความที่แก้ไว้จะถูกแทนที่ ต้องการเปลี่ยนหรือไม่?')) {
+        e.preventDefault(); e.stopPropagation();
+        return;
+      }
+      isManualEdit = false;
+      $('manualMessage').hidden = true;
+      $('preview').hidden = false;
+      ($('toggleEditLabel') || $('toggleEditBtn')).textContent = 'แก้';
+      render();
+    }, true);
+
     $('toggleEditBtn').onclick = () => {
       isManualEdit = !isManualEdit;
       $('manualMessage').hidden = !isManualEdit;
@@ -7952,6 +8202,7 @@
       ($('toggleEditLabel') || $('toggleEditBtn')).textContent = isManualEdit ? 'อัตโนมัติ' : 'แก้';
       if (isManualEdit) {
         $('manualMessage').value = $('preview').textContent;
+        manualSeed = $('manualMessage').value.trim();
         $('manualMessage').focus();
       } else {
         render();
@@ -7974,8 +8225,10 @@
       $('photoBadgeText').textContent = photos.length + '/' + MAX_PHOTOS;
       if (!processingPhotos && !savingReport) {
         $('photoProgress').textContent = photos.length
-          ? 'แนบแล้ว ' + photos.length + ' รูป • ส่งแบบหลายรูปปกติ (สูงสุด 30 รูป)'
-          : '📷 ส่งรูปเป็นกลุ่มทีเดียว: กดส่งข้อความ → กด "ไปที่ห้องแชท" ใน LINE → แตะไอคอนรูปภาพเลือกส่งพร้อมกัน';
+          ? 'แนบแล้ว ' + photos.length + ' รูป • กด "ส่งข้อความ+รูป" เพื่อส่งไปพร้อมกันได้เลย'
+          : webPhotoAttachEnabled()
+            ? 'แนบรูปได้สูงสุด 30 รูป • แนบรูปแล้วกด "ส่งข้อความ+รูป" เพื่อส่งไปพร้อมกันได้เลย'
+            : 'โหมดส่งเฉพาะข้อความ • เปิดปุ่มแนบรูปกลับได้ที่ ⚙️ ตั้งค่า';
       }
     }
 
@@ -8285,7 +8538,7 @@
       $('eventTime').value = thaiTime();
       render();
       renderChatHistoryFeed();
-      refresh();
+      refresh().then(() => { drawUnsavedBar(); flushOutbox(); });
       fadeAll(); setTimeout(fadeAll, 300);
       restorePending();
     }
@@ -8443,10 +8696,12 @@
       if (categoryDirty && !window.confirm('ยังไม่ได้บันทึกหมวดหมู่ ออกจากระบบหรือไม่?')) return;
       if (staffDirty && !window.confirm('ยังไม่ได้บันทึกข้อมูลเจ้าหน้าที่ ออกจากระบบหรือไม่?')) return;
       if (rcDirty && !window.confirm('ยังไม่ได้บันทึกข้อมูลยอดพล ออกจากระบบหรือไม่?')) return;
+      if (myOutbox().length && !window.confirm(`ยังมี ${myOutbox().length} รายการที่ยังไม่เข้าระบบ\nเก็บไว้ในเครื่องนี้ และจะบันทึกให้เมื่อคุณเข้าสู่ระบบอีกครั้ง\n\nออกจากระบบหรือไม่?`)) return;
       clearSession();
       try { await call('logout', token); } catch (e) {}
       token = '';
       user = null;
+      outboxErr = ''; drawUnsavedBar();
       staffData = null;
       staffDirty = false;
       rcData = null;
@@ -8465,7 +8720,7 @@
       for(const k of ['med','leave','welfare','office','incident','custom']) $(k+'Note').value=''; $('leaveDue').value=''; if ($('leavePlace')) $('leavePlace').value=''; $('dutyExtraNote').value=''; $('manualMessage').value='';
       $('staffRows').replaceChildren();
       $('staffInfo').textContent = '';
-      history = [];
+      history = []; historyCutDay = ''; resetOlderReports();
       filtered = [];
       $('reportList').replaceChildren();
       pendingSave = null;
@@ -8526,6 +8781,9 @@
       try {
         const r = await call('listReports', token);
         history = r.items;
+        resetOlderReports();
+        // The server returns only the latest 200 reports: the oldest day in the list, and every day before it, may be missing some.
+        historyCutDay = Number(r.stats?.total || 0) > r.items.length ? r.items.reduce((m, x) => { const d = String(x.createdAt || '').slice(0, 10); return !m || d < m ? d : m; }, '') : '';
         renderChatHistoryFeed();
         updateSummaryBadge();
         const m = $('metrics');
@@ -8536,6 +8794,7 @@
           m.append(a);
         });
         drawHistory();
+        if (!$('summary').hidden) loadSummary();
       } catch (e) {
         toast(e.message);
       }
@@ -9003,9 +9262,6 @@
       if(route==='manualPhotos'){showBrowserFallback(sharePolicyBlocked()?shareBlockExplain():'เครื่องนี้ไม่รองรับ Web Share สำหรับข้อความพร้อมรูป');$('browserFallback').scrollIntoView({block:'nearest'});return;}
       const data={text:String(activeReport.message||'')};
       if(preparedFiles.length)data.files=preparedFiles.slice();
-      if (isIOS() && preparedFiles.length > 1 && canNative({ files: preparedFiles.slice() })) {
-        return transferShare({ files: preparedFiles.slice() }, 'รูปทั้งหมด ' + preparedFiles.length + ' รูปรอบเดียว (คัดลอกข้อความให้แล้ว)', true);
-      }
       if (isIOS() && preparedFiles.length && !canNative(data) && canNative({ files: preparedFiles.slice() })) {
         return transferShare({ files: preparedFiles.slice() }, 'รูปทั้งหมด ' + preparedFiles.length + ' รูปพร้อมกัน (คัดลอกข้อความให้แล้ว)', true);
       }
@@ -9491,6 +9747,33 @@
     let sumCustomBulletsByDay = {};
     let sumPeriod = 'all';
 
+    // Page left open past midnight: move every date that still means "today"/"yesterday" on to the new day.
+    // Dates the user typed or picked themselves are left alone.
+    let dayMark = { iso: thaiIsoDate(), today: thaiShortDate(0), yesterday: thaiShortDate(-1) };
+    function checkDayRollover() {
+      const iso = thaiIsoDate();
+      if (iso === dayMark.iso) return;
+      const old = dayMark;
+      dayMark = { iso, today: thaiShortDate(0), yesterday: thaiShortDate(-1) };
+      const od = $('officeDateInput');
+      if (od && od.value.trim() === old.today) od.value = dayMark.today;
+      if (od) {
+        $('officeDateTodayBtn')?.classList.toggle('active', od.value.trim() === dayMark.today);
+        $('officeDateTmrBtn')?.classList.toggle('active', od.value.trim() === thaiShortDate(1));
+      }
+      const pl = $('parcelLateDate');
+      if (pl && pl.value.trim() === old.yesterday) pl.value = dayMark.yesterday;
+      const sd = $('summaryDate');
+      if (sd && sd.value === old.iso) sd.value = iso;
+      if (!user) return;
+      render();
+      updateSummaryBadge();
+      if (!$('summary').hidden) loadSummary();
+      toast(`📅 ขึ้นวันใหม่แล้ว • ${dayMark.today}`);
+    }
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkDayRollover(); });
+    window.addEventListener('focus', checkDayRollover);
+
     function thaiIsoDate(offsetDays = 0) {
       const d = new Date(Date.now() + offsetDays * 86400000);
       const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d);
@@ -9562,7 +9845,7 @@
     function extractDailyBullet(cat, text) {
       const lines = String(text || '').split('\n').map(x => x.trim()).filter(Boolean);
       if (!lines.length) return '';
-      if (lines[0].startsWith('สรุปยอดกำลังพล') || lines.some(l => l.startsWith('ขอรายงานการปฏิบัติ'))) return '';
+      if (lines[0].startsWith('สรุปยอดกำลังพล') || isDaySummaryText(text)) return '';
       if (cat === 'gun') return 'เบิก–คืนอาวุธปืนฝึกบุคคลท่าอาวุธ';
       if (cat === 'parcel') return 'แจกจ่ายพัสดุให้นักเรียน';
       if (cat === 'inspect') {
@@ -9587,7 +9870,7 @@
     }
 
     function reportsForSummaryDay(day) {
-      return (history || [])
+      return summaryReports()
         .filter(r => String(r.createdAt || '').slice(0, 10) === day)
         .slice()
         .sort((a, b) => String(a.eventTime || a.createdAt || '').localeCompare(String(b.eventTime || b.createdAt || '')));
@@ -9627,7 +9910,7 @@
       const set = new Set([today]);
       const sel = $('summaryDate')?.value;
       if (sel && /^\d{4}-\d{2}-\d{2}$/.test(sel)) set.add(sel);
-      (history || []).forEach(r => {
+      summaryReports().forEach(r => {
         const d = String(r.createdAt || '').slice(0, 10);
         if (/^\d{4}-\d{2}-\d{2}$/.test(d)) set.add(d);
       });
@@ -9665,7 +9948,111 @@
       };
     }
 
+    // Whole-day summary formats: 'cat' (by category), 'time' (timeline), 'brief' (commander), 'classic' (original 0600 - 1700 form)
+    const SUM_FMTS = ['cat', 'time', 'brief', 'classic'];
+    let sumFmt = 'cat';
+    try { const f = localStorage.getItem('sr_summary_format'); if (SUM_FMTS.includes(f)) sumFmt = f; } catch (_) {}
+
+    function dayCatName(cid) {
+      return (cid === 'legacy' && 'รายงานเดิม') || SHORT_CAT_NAMES[cid] || categoryConfig.items.find(c => c.id === cid)?.name || cid;
+    }
+
+    // One readable line per logged report, taken from the text that was actually sent/copied.
+    function dayItemLine(it, showNums) {
+      const all = String(it.text || '').split('\n').map(x => x.trim()).filter(x => x && !/^เวลา\s*\d{4}$/.test(x));
+      if (!all.length) return '';
+      const rcTotal = all.map(l => l.match(/^ยอดบัญชีพล (\d+) นาย$/)).find(Boolean);
+      const rcLeft = all.map(l => l.match(/^คงเหลือในแถว (\d+) นาย$/)).find(Boolean);
+      if (rcTotal && rcLeft) return `${all[0]} อยู่ ${rcLeft[1]}/${rcTotal[1]} นาย`;
+      let ls = all;
+      if (it.cat === 'gun') ls = all.filter((l, i) => i === 0 || /^(เบิกปืนจำนวน|คืนปืนจำนวน|คงเหลือ|คงคลัง|เช็คจำนวน|และเข็มขัด)/.test(l));
+      else if (it.cat === 'parcel') ls = all.filter(l => !/^(\d{3}\b|\(หมายเลข\)|-)/.test(l));
+      else if (it.cat === 'study' && /^แบ่ง 3 ชุดฝึก/.test(all[0])) ls = ['แบ่ง 3 ชุดฝึก (ท่าอาวุธ / ท่ามือเปล่า / หมู่แถวชิด)'];
+      if (!showNums) {
+        const noNums = ls.filter(l => !/^หมายเลข\s+[\d\s]+$/.test(l));
+        if (noNums.length) ls = noNums;
+      }
+      if (!ls.length) ls = [all[0]];
+      const out = ls.map(l => l.replace(/^[-•]\s*/, '')).join(' • ');
+      return out.length > 220 ? out.slice(0, 219) + '…' : out;
+    }
+
+    // A daily summary sent earlier is saved as a report too; it must not list itself.
+    const isDaySummaryText = t => String(t || '').split('\n').some(l => /^(ขอรายงานการปฏิบัติ|สรุป(การปฏิบัติ|ย่อ)ประจำวันที่ )/.test(l.trim()));
+
+    function collectDayItems(day) {
+      const showNums = !!$('sumDayNums')?.checked;
+      const rows = reportsForSummaryDay(day).filter(r => !isDaySummaryText(r.message)).map((r, i) => {
+        const m = String(r.message || '').match(/^เวลา\s*(\d{2})(\d{2})$/m);
+        const time = m ? m[1] + m[2] : (String(r.eventTime || '').slice(0, 5) || String(r.createdAt || '').slice(11, 16)).replace(':', '');
+        const cat = reportCat(r);
+        return { i, time, cat, label: dayItemLine({ cat, text: r.message }, showNums), checked: !sumExcludedIds.has(r.id), isCustom: false, reportId: r.id };
+      }).filter(x => x.label);
+      rows.sort((a, b) => a.time.localeCompare(b.time) || a.i - b.i);
+      (sumCustomBulletsByDay[day] || []).forEach((cb, idx) => {
+        if (cb && cb.text) rows.push({ i: idx, time: '', cat: '', label: cb.text, checked: cb.checked !== false, isCustom: true, customIdx: idx });
+      });
+      return rows;
+    }
+
+    function buildFullDaySummary(day, fmt) {
+      const reports = reportsForSummaryDay(day);
+      const rows = collectDayItems(day).filter(x => x.checked);
+      const items = rows.filter(x => !x.isCustom), extra = rows.filter(x => x.isCustom);
+      const lines = [
+        String(unitName || 'ร้อย 5 พัน 4').trim(),
+        `${fmt === 'brief' ? 'สรุปย่อ' : 'สรุปการปฏิบัติ'}ประจำวันที่ ${formatThaiDateTime(day) || day}`
+      ];
+      if (user && user.role !== 'ADMIN') lines.push(`(เฉพาะรายงานของ ${user.name})`);
+      lines.push('');
+      const snap = getDayRcSnap(day, reports, readRcSnaps());
+      if (snap && snap.total > 0) {
+        lines.push(`ยอดพล ${snap.total} | อยู่ ${snap.present} | จำหน่าย ${snap.out}`);
+        const parts = [['จนท.', snap.duty], ['แพทย์', snap.med], ['ลา', snap.leave], ['อื่น ๆ', snap.other]].filter(x => x[1] > 0);
+        if (parts.length) lines.push(`(${parts.map(x => x.join(' ')).join(' • ')})`);
+      } else {
+        lines.push('ยอดพล: ไม่มีข้อมูล');
+      }
+      // Incidents always go on top. An unticked one is still counted, so the summary never claims there were none.
+      const incAll = reports.filter(x => reportCat(x) === 'incident').length;
+      const inc = items.filter(x => x.cat === 'incident');
+      if (!incAll) lines.push(isDayCut(day) ? 'เหตุผิดปกติ: ไม่พบในข้อมูลที่โหลดได้' : 'เหตุผิดปกติ: ไม่มีรายงาน');
+      else {
+        lines.push(`เหตุผิดปกติ: ${incAll} เรื่อง`);
+        inc.forEach(x => lines.push(`- ${x.time} ${x.label}`));
+      }
+      const rest = items.filter(x => x.cat !== 'incident');
+      const order = CAT_GROUPS.flatMap(g => g.ids);
+      const rank = c => { const i = order.indexOf(c); return i < 0 ? 999 : i; };
+      const cats = [...new Set(rest.map(x => x.cat))].sort((a, b) => rank(a) - rank(b));
+      if (rest.length) lines.push('');
+      if (fmt === 'time') {
+        rest.forEach(x => lines.push(`${x.time} ${x.label}`));
+      } else if (fmt === 'brief') {
+        if (cats.length) lines.push(cats.map(c => `${dayCatName(c)} ${rest.filter(x => x.cat === c).length}`).join(' • '));
+      } else {
+        cats.forEach(c => {
+          const list = rest.filter(x => x.cat === c);
+          lines.push(`${dayCatName(c)} (${list.length})`);
+          list.forEach(x => lines.push(`- ${x.time} ${x.label}`));
+        });
+      }
+      if (extra.length) {
+        lines.push('', 'เพิ่มเติม');
+        extra.forEach(x => lines.push(`- ${x.label}`));
+      }
+      lines.push('', rows.length ? `รวม ${rows.length} รายการ` + (isDayCut(day) ? ' (ข้อมูลไม่ครบทั้งวัน)' : '') : 'ยังไม่มีรายการที่เลือก');
+      return lines.join('\n');
+    }
+
+    function hasDaySummaryItems(day) {
+      return (sumFmt === 'classic' ? collectDailyBullets(day) : collectDayItems(day)).some(b => b.checked);
+    }
+
     function buildAutoDailySummaryMessage(forDay) {
+      if (sumFmt !== 'classic') {
+        return buildFullDaySummary((forDay && /^\d{4}-\d{2}-\d{2}$/.test(forDay)) ? forDay : ($('summaryDate')?.value || thaiIsoDate()), sumFmt);
+      }
       const day = (forDay && /^\d{4}-\d{2}-\d{2}$/.test(forDay)) ? forDay : ($('summaryDate')?.value || thaiIsoDate());
       const rangeStr = ($('sumDailyRange')?.value || '').trim() || '0600 - 1700';
       const dateStr = formatThaiDateTime(day) || thaiShortDate(0);
@@ -9681,8 +10068,7 @@
       if (bullets.length) {
         bullets.forEach(b => lines.push(`- ${b.label}`));
       } else {
-        lines.push('- ออกกำลังกายตอนเช้า');
-        lines.push('- ทำความสะอาดเขตพื้นที่รับผิดชอบ');
+        lines.push('- (ยังไม่มีรายการที่เลือก)');
       }
       if ($('sumDailyWithRc')?.checked) {
         const snap = getDayRcSnap(day, reportsForSummaryDay(day), readRcSnaps());
@@ -9691,8 +10077,11 @@
           lines.push(`ยอดกำลังพล: บัญชีพล ${snap.total} นาย • จำหน่าย ${snap.out} นาย • คงเหลือในแถว ${snap.present} นาย`);
         }
       }
-      lines.push('');
-      lines.push('การปฏิบัติเป็นไปด้วยความเรียบร้อย');
+      if (bullets.length) {
+        const incidents = reportsForSummaryDay(day).filter(r => reportCat(r) === 'incident').length;
+        lines.push('');
+        lines.push(incidents ? `มีเหตุการณ์ผิดปกติ ${incidents} เรื่อง` : 'การปฏิบัติเป็นไปด้วยความเรียบร้อย');
+      }
       return lines.join('\n');
     }
 
@@ -9708,13 +10097,14 @@
         const rcTxt = st.snap && st.snap.total > 0
           ? `พล ${st.snap.present}/${st.snap.total} (จำหน่าย ${st.snap.out}${st.snap.out ? `: จนท.${st.snap.duty} แพทย์${st.snap.med} ลา${st.snap.leave}` : ''})`
           : 'พล -';
-        lines.push(`• ${formatThaiDateTime(d) || d} | ${rcTxt} | รายงาน ${st.total} (แพทย์ ${st.med}, ลา ${st.leave})`);
+        lines.push(`• ${formatThaiDateTime(d) || d} | ${rcTxt} | รายงาน ${st.total} (แพทย์ ${st.med}, ลา ${st.leave})` + (isDayCut(d) ? ' ⚠️ ไม่ครบ' : ''));
       });
       lines.push(`รวมช่วงนี้: ${days.length} วัน • รายงาน ${sumRep} รายการ • แพทย์ ${sumMed} • ลา ${sumLeave}`);
       return lines.join('\n');
     }
 
     function exportMultiDayCsv() {
+      if (olderBusy) return toast('กำลังโหลดรายงานย้อนหลัง รอสักครู่แล้วกดใหม่');
       const today = thaiIsoDate();
       const snaps = readRcSnaps();
       const days = getFilteredSummaryDays(snaps);
@@ -9725,7 +10115,7 @@
         return [
           d, formatThaiDateTime(d) || d,
           s.total ?? '', s.present ?? '', s.out ?? '', s.duty ?? '', s.med ?? '', s.leave ?? '', s.other ?? '',
-          st.total, st.photos, st.med, st.leave, st.dutyRound, st.bullets.join(' / ')
+          st.total, st.photos, st.med, st.leave, st.dutyRound, (isDayCut(d) ? '(ข้อมูลไม่ครบ) ' : '') + st.bullets.join(' / ')
         ].map(csvCell).join(',');
       });
       download(new Blob(['\ufeff' + [header.map(csvCell).join(','), ...rows].join('\r\n')], { type: 'text/csv;charset=utf-8' }), `SMART_REPORT_Summary_${today}.csv`);
@@ -9756,6 +10146,7 @@
         quickCopy.type = 'button';
         quickCopy.onclick = async e => {
           e.stopPropagation();
+          if (!hasDaySummaryItems(d)) return toast(`วันที่ ${formatThaiDateTime(d) || d} ยังไม่มีรายการให้สรุป`);
           try { toast(await copyText(buildAutoDailySummaryMessage(d)) ? `📋 คัดลอกสรุปวันที่ ${formatThaiDateTime(d)} แล้ว` : 'คัดลอกไม่สำเร็จ'); }
           catch (_) { toast('คัดลอกไม่สำเร็จ'); }
         };
@@ -9766,6 +10157,7 @@
           badges.append(elem('span', `👥 อยู่ ${st.snap.present}/${st.snap.total}` + (st.snap.out ? ` (จำหน่าย ${st.snap.out})` : ' (ครบ)'), 'ok'));
         }
         badges.append(elem('span', `📝 ${st.total} รายการ`));
+        if (isDayCut(d)) badges.append(elem('span', '⚠️ ไม่ครบ', 'med'));
         if (st.med > 0) badges.append(elem('span', `🔴 แพทย์ ${st.med}`, 'med'));
         if (st.leave > 0) badges.append(elem('span', `🟣 ลา ${st.leave}`, 'leave'));
         if (st.dutyRound > 0) badges.append(elem('span', `🔵 จนท./รอบ ${st.dutyRound}`));
@@ -9781,6 +10173,13 @@
         dayList.append(card);
       });
 
+      if ($('sumCutWarn')) {
+        const anyCut = days.some(isDayCut);
+        $('sumCutWarn').hidden = !anyCut;
+        $('sumCutWarn').textContent = olderBusy ? '⏳ กำลังโหลดรายงานย้อนหลัง...'
+          : `⚠️ ข้อมูลตั้งแต่วันที่ ${formatThaiDateTime(historyCutDay) || historyCutDay} ย้อนลงไปไม่ครบ (รวมถึงไฟล์ CSV)` +
+            (olderNoApi && user?.role === 'ADMIN' ? ' • อัปเดต Code1.gs แล้ว Deploy เวอร์ชันใหม่ เพื่อให้โหลดครบ' : '');
+      }
       if ($('sumAllDaysCnt')) $('sumAllDaysCnt').textContent = days.length;
       if ($('sumAllReportsCnt')) $('sumAllReportsCnt').textContent = allRep;
       if ($('sumAllMedCnt')) $('sumAllMedCnt').textContent = allMed;
@@ -9791,10 +10190,20 @@
     function renderSummaryDailySection(day) {
       const thaiSel = formatThaiDateTime(day) || day;
       if ($('sumDailyDaySub')) $('sumDailyDaySub').textContent = `สรุปรายงานประจำวันที่ ${thaiSel} • แตะวันด้านบนเพื่อสลับดูวันอื่นได้`;
+      const classic = sumFmt === 'classic';
+      if ($('sumClassicOpts')) $('sumClassicOpts').hidden = !classic;
+      if ($('sumNumsWrap')) $('sumNumsWrap').style.display = (classic || sumFmt === 'brief') ? 'none' : 'inline-flex';
+      document.querySelectorAll('#sumFmtChips [data-sum-fmt]').forEach(x => x.classList.toggle('active', x.dataset.sumFmt === sumFmt));
+      if ($('sumDayCutWarn')) {
+        $('sumDayCutWarn').hidden = !isDayCut(day);
+        $('sumDayCutWarn').textContent = `⚠️ รายการของวันที่ ${thaiSel} โหลดมาไม่ครบ สรุปนี้จึงอาจขาดบางรายการ`;
+      }
       const chkBox = $('sumDailyChecks');
       if (chkBox) {
         chkBox.replaceChildren();
-        const bullets = collectDailyBullets(day);
+        const bullets = classic
+          ? collectDailyBullets(day)
+          : collectDayItems(day).map(x => ({ ...x, time: x.isCustom ? 'เพิ่มเอง' : `${x.time} • ${dayCatName(x.cat)}` }));
         if (!bullets.length) {
           chkBox.append(elem('p', `ยังไม่มีรายการกิจกรรมในวันที่ ${thaiSel} — แตะปุ่มลัดด้านล่างเพื่อเพิ่ม หรือส่งรายงานในแท็บ ⚡ รายงาน`, 'muted'));
         } else {
@@ -9836,6 +10245,7 @@
       const day = $('summaryDate')?.value || thaiIsoDate();
       if ($('summaryDate') && !$('summaryDate').value) $('summaryDate').value = day;
       const t = token;
+      loadOlderReports(day);
       updateSummaryBadge();
       if (rcData) renderRollCall();
       renderMultiDayOverview(day);
@@ -9943,6 +10353,7 @@
       };
     });
     if ($('sumCopyMultiBtn')) $('sumCopyMultiBtn').onclick = async () => {
+      if (olderBusy) return toast('กำลังโหลดรายงานย้อนหลัง รอสักครู่แล้วกดใหม่');
       try { toast(await copyText(buildMultiDaySummaryText()) ? '📋 คัดลอกสรุปรวมช่วงนี้แล้ว' : 'คัดลอกไม่สำเร็จ'); }
       catch (_) { toast('คัดลอกไม่สำเร็จ'); }
     };
@@ -9963,6 +10374,14 @@
       if ($('sumDailyPreview')) $('sumDailyPreview').textContent = buildAutoDailySummaryMessage();
     };
     if ($('sumDailyIncludeAll')) $('sumDailyIncludeAll').onchange = () => renderSummaryDailySection($('summaryDate')?.value || thaiIsoDate());
+    if ($('sumDayNums')) $('sumDayNums').onchange = () => renderSummaryDailySection($('summaryDate')?.value || thaiIsoDate());
+    document.querySelectorAll('#sumFmtChips [data-sum-fmt]').forEach(ch => {
+      ch.onclick = () => {
+        sumFmt = SUM_FMTS.includes(ch.dataset.sumFmt) ? ch.dataset.sumFmt : 'cat';
+        try { localStorage.setItem('sr_summary_format', sumFmt); } catch (_) {}
+        renderSummaryDailySection($('summaryDate')?.value || thaiIsoDate());
+      };
+    });
     if ($('sumAddItemBtn')) $('sumAddItemBtn').onclick = () => {
       const inp = $('sumAddItemInput');
       if (!inp || !inp.value.trim()) return toast('กรุณาพิมพ์รายการกิจกรรมก่อน');
@@ -9976,6 +10395,7 @@
       ch.onclick = () => addCustomDailyBullet(ch.dataset.sumAdd);
     });
     if ($('sumDailyCopyBtn')) $('sumDailyCopyBtn').onclick = async () => {
+      if (!hasDaySummaryItems($('summaryDate')?.value || thaiIsoDate())) return toast('ยังไม่มีรายการที่เลือกให้สรุป');
       const text = buildAutoDailySummaryMessage();
       if (!text) return;
       try { toast(await copyText(text) ? '📋 คัดลอกสรุปรายงานประจำวันแล้ว' : 'คัดลอกไม่สำเร็จ'); }
@@ -9983,8 +10403,10 @@
     };
     if ($('sumDailySendBtn')) $('sumDailySendBtn').onclick = async () => {
       if (rcBusy || savingReport) return;
+      if (!hasDaySummaryItems($('summaryDate')?.value || thaiIsoDate())) return toast('ยังไม่มีรายการที่เลือกให้สรุป');
       const text = buildAutoDailySummaryMessage();
       if (!text) return;
+      if (text.length > 4000) return toast('สรุปยาวเกินที่ระบบรับได้ • เลือก "แบบย่อ" หรือติ๊กบางรายการออก');
       savingReport = true;
       try {
         if (!demo && !lineAutoOn) {
@@ -10004,7 +10426,8 @@
           message: text,
           requestId: uid()
         };
-        const r = await call('saveReport', token, d);
+        const r = (!demo && !lineAutoOn) ? await saveSentReport(d) : await call('saveReport', token, d);
+        if (r.unsaved) return toast('เปิด LINE แล้ว • ' + UNSAVED_NOTE);
         if (!history.some(x => x.id === r.id)) history.unshift(r);
         renderChatHistoryFeed();
         updateSummaryBadge();
@@ -10435,6 +10858,7 @@
         const body = { platoons: rcData.platoons, status: rcData.status, autoSync: rcData.autoSync !== false };
         rcData = rcNormalizeSnapshot(await call('saveRollCall', token, rcData.revision, body));
         rcDirty = false;
+        writeOutbox(readOutbox().filter(x => x.type !== 'rc' || x.user !== user?.code)); // the whole roster was just saved as shown
         saveTodayRcSnap();
         fillRollCallConfigInputs();
         renderRollCall();
@@ -10497,6 +10921,11 @@
       saveTodayRcSnap();
       renderRollCall();
       const t = token;
+      if (!demo) { 
+        outboxAddRollCall(delta.nums, delta.entry);
+        flushOutbox().then(() => { if (token === t && !outboxBusy && myOutbox().some(x => x.type === 'rc')) toast('⚠️ ยอดพลยังไม่เข้าระบบ เครื่องอื่นจะยังไม่เห็น • จะลองใหม่ให้เอง'); });
+        return delta.desc;
+      }
       call('applyRollCallDelta', t, delta.nums, delta.entry)
         .then(snap => {
           if (token === t && !rcDirty) {
@@ -10691,6 +11120,7 @@
         const total = n1 + n2 + n3;
         if (total < 1 || total > 450) return toast('ระบุจำนวนคนรวม 1–450 นาย (ไม่เกิน 150 นาย/หมวด)');
         const nextP = rcBuildPlatoonsFromCounts(n1, n2, n3, rcData.platoons);
+        if (!rcConfirmRemoved(rcData.platoons, nextP)) return;
         const newRoster = new Set([...nextP['1'], ...nextP['2'], ...nextP['3']]);
         rcData.platoons = nextP;
         Object.keys(rcData.status || {}).forEach(n => { if (!newRoster.has(n)) delete rcData.status[n]; });
@@ -10780,7 +11210,8 @@
             message: text,
             requestId: uid()
           };
-          const r = await call('saveReport', token, d);
+          const r = (!demo && !lineAutoOn) ? await saveSentReport(d) : await call('saveReport', token, d);
+          if (r.unsaved) return toast('เปิด LINE แล้ว • ' + UNSAVED_NOTE);
           if (!history.some(x => x.id === r.id)) history.unshift(r);
           renderChatHistoryFeed();
           updateSummaryBadge();
