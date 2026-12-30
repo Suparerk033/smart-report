@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0c2238">
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
-  <title>SMART REPORT V1.1.7 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
+  <title>SMART REPORT V1.1.8 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4588,9 +4588,17 @@
             <div style="margin-bottom:8px">
               <input id="newPin" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="กำหนด PIN 6 หลักเอง (เว้นว่าง = ระบบสุ่มให้)">
             </div>
+            <label style="display:block;margin-bottom:8px;font-size:13px;color:var(--muted);font-weight:600">สิทธิ์
+              <select id="newRole" style="width:100%;margin-top:4px"></select>
+            </label>
             <button class="primary" style="width:100%">＋ สร้างบัญชี</button>
           </form>
           <div id="newCredential" style="margin-top:8px;padding:8px;background:var(--blue-soft);border-radius:8px" hidden></div>
+          <div style="margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.6">
+            <div><strong>ผู้รายงาน</strong>: ส่งรายงาน อัปเดตสถานะ เช่น ลา ป่วย เห็นเฉพาะรายงานของตัวเอง</div>
+            <div><strong>หัวหน้าเวร</strong>: เพิ่มการดูรายงานทุกคน สรุปทั้งกองร้อย และแก้บัญชีเลข</div>
+            <div><strong>Admin</strong>: ทำได้ทุกอย่าง รวมถึงจัดการบัญชีและตั้งค่า</div>
+          </div>
           <div id="userList" style="margin-top:10px"></div>
         </div>
       </section>
@@ -5031,7 +5039,7 @@
       unitName = unitConfig.unitName || 'ร้อย 5 พัน 4';
       $('unitNameLabel').textContent = unitName;
       if ($('rcHomeUnit')) $('rcHomeUnit').textContent = unitName ? `• ${unitName}` : '';
-      document.title = `SMART REPORT V1.1.7 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
+      document.title = `SMART REPORT V1.1.8 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
       if ($('rcPreview') && typeof buildRollCallMessage === 'function' && rcData) $('rcPreview').textContent = buildRollCallMessage();
       if ($('sumDailyPreview') && typeof buildAutoDailySummaryMessage === 'function') $('sumDailyPreview').textContent = buildAutoDailySummaryMessage();
 
@@ -8487,9 +8495,12 @@
           const wantPin = a[1].pin ? String(a[1].pin).trim() : '';
           if (wantPin) { const pe = checkPin6(wantPin, a[1].code); if (pe) throw Error(pe); }
           const genPin = () => { let p = ''; while (checkPin6(p, a[1].code)) p = String(Math.floor(100000 + Math.random() * 900000)); return p; };
-          demoUsers.push({ code: a[1].code, name: a[1].name, role: 'REPORTER', active: true });
-          return { password: wantPin || genPin() };
+          demoUsers.push({ code: a[1].code, name: a[1].name, role: a[1].role || 'REPORTER', active: true });
+          return { password: wantPin || genPin(), role: a[1].role || 'REPORTER' };
         }
+        case 'adminSetRole':
+          demoUsers.find(r => r.code === a[1]).role = a[2];
+          return { code: a[1], role: a[2] };
         case 'adminSetActive':
           demoUsers.find(r => r.code === a[1]).active = a[2];
           return true;
@@ -8525,10 +8536,8 @@
       drawCategoryMenu();
       tab('create');
       $('username').textContent = user.name;
-      $('role').textContent = user.role;
-      $('adminTab').hidden = user.role !== 'ADMIN';
-      $('staffTab').hidden = user.role !== 'ADMIN';
-      $('categoriesTab').hidden=user.role!=='ADMIN'; $('summaryTab').hidden=false;
+      applyRole();
+      $('summaryTab').hidden=false;
       $('summaryDate').value=stamp().slice(0,10);
       $('template').replaceChildren(...templates.map(t => new Option(t.title, t.id)));
       $('loginView').hidden = true;
@@ -8541,6 +8550,19 @@
       refresh().then(() => { drawUnsavedBar(); flushOutbox(); });
       fadeAll(); setTimeout(fadeAll, 300);
       restorePending();
+    }
+
+    // What each role may do is enforced by the server; the page only shows or hides the matching controls.
+    const ROLE_NAMES = { REPORTER: 'ผู้รายงาน', LEADER: 'หัวหน้าเวร', ADMIN: 'Admin' };
+    const seesAll = () => user?.role === 'ADMIN' || user?.role === 'LEADER';
+    const roleOptions = () => Object.entries(ROLE_NAMES).map(([v, t]) => new Option(t, v));
+    $('newRole').replaceChildren(...roleOptions());
+    function applyRole() {
+      const admin = user?.role === 'ADMIN';
+      $('role').textContent = ROLE_NAMES[user?.role] || user?.role || '';
+      ['adminTab', 'staffTab', 'categoriesTab'].forEach(id => { $(id).hidden = !admin; });
+      $('rcConfigDetails').hidden = !seesAll();
+      if (!admin && ['admin', 'staff', 'categories'].some(id => !$(id).hidden)) { staffDirty = categoryDirty = false; tab('create'); }
     }
 
     const LAST_CODE_KEY = 'sr_last_code';
@@ -8812,6 +8834,11 @@
         const r = await call('listReports', token);
         history = r.items;
         resetOlderReports();
+        if (r.role && user && r.role !== user.role) { // an Admin changed this account's role while the page was open
+          user = { ...user, role: r.role };
+          applyRole();
+          toast('สิทธิ์ของคุณถูกเปลี่ยนเป็น "' + (ROLE_NAMES[r.role] || r.role) + '"');
+        }
         // The server returns only the latest 200 reports: the oldest day in the list, and every day before it, may be missing some.
         historyCutDay = Number(r.stats?.total || 0) > r.items.length ? r.items.reduce((m, x) => { const d = String(x.createdAt || '').slice(0, 10); return !m || d < m ? d : m; }, '') : '';
         renderChatHistoryFeed();
@@ -9343,11 +9370,35 @@
         us.forEach(u => {
           const wrap = elem('div', undefined, 'report');
           const r = elem('div', undefined, 'row');
-          r.append(elem('span', u.code + ' — ' + u.name + ' (' + u.role + ')'));
+          r.append(elem('span', u.code + ' — ' + u.name + ' (' + (ROLE_NAMES[u.role] || u.role) + ')' + (u.active ? '' : ' • ระงับอยู่')));
+          let roleRow = null;
+          if (user && u.code !== user.code) {
+            roleRow = elem('label', undefined, 'row');
+            roleRow.style.cssText = 'gap:8px;margin-top:6px;justify-content:flex-start';
+            const sel = document.createElement('select');
+            sel.replaceChildren(...roleOptions());
+            sel.value = u.role;
+            sel.style.cssText = 'flex:1;min-width:0';
+            sel.setAttribute('aria-label', 'สิทธิ์ของ ' + u.code);
+            sel.onchange = async () => {
+              const want = sel.value;
+              const warn = want === 'ADMIN' ? '\nAdmin จัดการบัญชีและตั้งค่าได้ทั้งหมด รวมถึงลดสิทธิ์ของคุณได้' : '';
+              if (!window.confirm('เปลี่ยนสิทธิ์ ' + u.code + ' จาก "' + (ROLE_NAMES[u.role] || u.role) + '" เป็น "' + ROLE_NAMES[want] + '" ?' + warn)) { sel.value = u.role; return; }
+              sel.disabled = true;
+              try {
+                await call('adminSetRole', token, u.code, want);
+                toast('✅ ' + u.code + ' เป็น "' + ROLE_NAMES[want] + '" แล้ว');
+              } catch (err) {
+                toast(/คำขอไม่ถูกต้อง|not a function/.test(err.message) ? 'ยังเปลี่ยนสิทธิ์ไม่ได้ • ต้องอัปเดต Code1.gs แล้ว Deploy เวอร์ชันใหม่ก่อน' : err.message);
+              }
+              loadUsers();
+            };
+            roleRow.append(elem('span', 'สิทธิ์'), sel);
+          }
           if (u.role !== 'ADMIN') {
             const b = elem('button', u.active ? 'ระงับ' : 'เปิดใช้', 'btn-sm');
             b.onclick = async () => {
-              await call('adminSetActive', token, u.code, !u.active);
+              try { await call('adminSetActive', token, u.code, !u.active); } catch (err) { toast(err.message); }
               loadUsers();
             };
             const rb = elem('button', '🔑 ตั้ง/เปลี่ยน PIN', 'btn-sm');
@@ -9406,9 +9457,10 @@
             }
             wrap.append(r);
           }
+          if (roleRow) r.after(roleRow);
           list.append(wrap);
         });
-      } catch (e) {}
+      } catch (e) { toast('โหลดรายชื่อผู้ใช้ไม่สำเร็จ: ' + e.message); }
     }
 
     $('userForm').onsubmit = async e => {
@@ -9421,8 +9473,10 @@
         if (pe) { toast(pe); $('newPin').focus(); return; }
       }
       try {
-        const r = await call('adminCreateUser', token, { code, name, pin });
-        $('newCredential').textContent = 'ID ผู้ใช้: ' + code + ' | PIN 6 หลัก: ' + r.password + ' (สามารถเปลี่ยนเองได้ในเมนู ⚙️ ตั้งค่า)';
+        const role = $('newRole').value;
+        const r = await call('adminCreateUser', token, { code, name, pin, role });
+        const got = r.role || 'REPORTER';
+        $('newCredential').textContent = 'ID ผู้ใช้: ' + code + ' | PIN 6 หลัก: ' + r.password + ' | สิทธิ์: ' + ROLE_NAMES[got] + (got === role ? '' : ' (ยังตั้งสิทธิ์อื่นไม่ได้ ต้องอัปเดต Code1.gs ก่อน)') + ' (สามารถเปลี่ยนเองได้ในเมนู ⚙️ ตั้งค่า)';
         $('newCredential').hidden = false;
         e.target.reset();
         loadUsers();
@@ -10033,7 +10087,7 @@
         String(unitName || 'ร้อย 5 พัน 4').trim(),
         `${fmt === 'brief' ? 'สรุปย่อ' : 'สรุปการปฏิบัติ'}ประจำวันที่ ${formatThaiDateTime(day) || day}`
       ];
-      if (user && user.role !== 'ADMIN') lines.push(`(เฉพาะรายงานของ ${user.name})`);
+      if (user && !seesAll()) lines.push(`(เฉพาะรายงานของ ${user.name})`);
       lines.push('');
       const snap = getDayRcSnap(day, reports, readRcSnaps());
       if (snap && snap.total > 0) {
@@ -10336,10 +10390,10 @@
         }
       };
 
-      drawStats(localCounts, dayReports.length, localPhotos, localConfirmed, user.role === 'ADMIN' ? '' : ' (รายงานของคุณ)');
+      drawStats(localCounts, dayReports.length, localPhotos, localConfirmed, seesAll() ? '' : ' (รายงานของคุณ)');
       renderSummaryDailySection(day);
 
-      if (user.role === 'ADMIN') {
+      if (seesAll()) {
         try {
           const s = await call('dailySummary', t, day);
           if (t !== token || day !== $('summaryDate').value) return;
