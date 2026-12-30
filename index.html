@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0c2238">
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
-  <title>SMART REPORT V1.1.8 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
+  <title>SMART REPORT V1.2.0 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1180,16 +1180,79 @@
       flex-shrink: 0;
     }
 
-    .admin-pin-editor {
-      width: 100%;
-      margin-top: 8px;
-      padding: 10px;
-      border-radius: 10px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      display: grid;
-      gap: 8px;
-    }
+    /* ===== Accounts page: one register, one row per person. The bars show how much the account may do (1-3). ===== */
+    #admin { --acct-sub: #52637a; --acct-soft: #f3f6fa; }
+    [data-theme="dark"] #admin { --acct-sub: #9fb0c6; --acct-soft: #0b1524; }
+    #admin > .card { max-width: 720px; margin-inline: auto; }
+    #admin .acct-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    #admin .acct-head h3 { margin: 0; font-size: 20px; line-height: 1.3; }
+    #admin .acct-count { margin: 0; font-size: 14px; color: var(--acct-sub); }
+    #admin .acct-note { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--acct-sub); }
+    #admin .acct-err { margin: 4px 0 0; font-size: 13.5px; font-weight: 600; color: var(--red); }
+    [data-theme="dark"] #admin .acct-err { color: #fca5a5; }
+    [data-theme="dark"] #admin .primary, [data-theme="dark"] #admin .chip.active { color: #06263a; }
+    #admin .card:has(#userForm:not([hidden])) :is(#userList, #acctFind) { display: none; } /* one task at a time */
+    #admin .acct-field { display: block; font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+    #admin .acct-field > input, #admin .acct-pin { margin-top: 5px; }
+    #admin .acct-pin { display: flex; gap: 8px; }
+    #admin .acct-pin input { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; letter-spacing: .12em; }
+    #admin .acct-pin input::placeholder { letter-spacing: 0; }
+    #admin .acct-pin button { flex: none; }
+    #userForm { margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--line); }
+    #userForm .acct-actions { display: flex; gap: 8px; }
+    #userForm .acct-actions .primary { flex: 1; }
+
+    #admin .acct-roles { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
+    #admin .acct-roles legend { padding: 0; margin-bottom: 5px; font-size: 14px; font-weight: 600; }
+    #admin .acct-role { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1.5px solid var(--line); cursor: pointer; }
+    #admin .acct-role + .acct-role { border-top: 0; }
+    #admin .acct-role:first-of-type { border-radius: 12px 12px 0 0; }
+    #admin .acct-role:last-of-type { border-radius: 0 0 12px 12px; }
+    #admin .acct-role:has(input:checked) { background: var(--blue-soft); }
+    #admin .acct-role input { width: 20px; height: 20px; min-height: 0; margin: 1px 0 0; padding: 0; flex: none; accent-color: var(--blue); }
+    #admin .acct-role strong { display: block; font-size: 15px; }
+    #admin .acct-role small { display: block; font-size: 13px; line-height: 1.5; color: var(--acct-sub); }
+    #admin .acct-role .acct-bars { margin: 3px 0 0 auto; }
+
+    #admin .acct-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 18px; flex: none; }
+    #admin .acct-bars i { width: 5px; border-radius: 1px; background: var(--line); }
+    #admin .acct-bars i:nth-child(1) { height: 8px; }
+    #admin .acct-bars i:nth-child(2) { height: 13px; }
+    #admin .acct-bars i:nth-child(3) { height: 18px; }
+    #admin .acct-bars i.on { background: var(--blue); }
+
+    #admin .acct-find { margin: 14px 0 0; display: grid; gap: 8px; }
+    #userList { margin-top: 14px; border-top: 1px solid var(--line); }
+    #userList .acct-item { border-bottom: 1px solid var(--line); }
+    #userList .acct-row { width: 100%; min-height: 62px; padding: 9px 2px; gap: 12px; border: 0; border-radius: 0; background: none; text-align: left; justify-content: flex-start; font-weight: 400; }
+    #userList .acct-row:active { transform: none; }
+    #admin button:focus-visible, #admin .acct-role:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+    #userList .acct-who { flex: 1; min-width: 0; }
+    #userList .acct-who strong { display: block; font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
+    #userList .acct-who span { font-size: 13.5px; color: var(--acct-sub); overflow-wrap: anywhere; }
+    #userList .acct-tag { flex: none; font-size: 13.5px; color: var(--acct-sub); text-align: right; }
+    #userList .acct-off .acct-who strong { color: var(--acct-sub); }
+    #userList .acct-off .acct-bars i.on { background: var(--acct-sub); }
+    #userList .acct-off .acct-tag { color: var(--red); font-weight: 600; }
+    [data-theme="dark"] #userList .acct-off .acct-tag { color: #fca5a5; }
+    #userList .acct-chev { flex: none; width: 9px; height: 9px; margin: 0 5px 4px 0; border: solid var(--acct-sub); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s; }
+    #userList .acct-row[aria-expanded="true"] .acct-chev { transform: rotate(225deg); margin-bottom: -4px; }
+    #userList .acct-edit { padding: 4px 2px 18px; }
+    #userList .acct-edit > button { width: 100%; }
+    #userList .acct-block { margin-bottom: 18px; }
+    #userList .acct-block > button { width: 100%; margin-top: 8px; }
+    #userList .acct-block > .acct-roles { margin-bottom: 0; }
+    #admin .acct-danger { color: var(--red); border-color: var(--red); }
+    [data-theme="dark"] #admin .acct-danger { color: #fca5a5; border-color: #b45454; }
+    #userList .acct-empty { padding: 22px 2px; }
+    #userList .acct-empty button { margin-top: 10px; }
+
+    #newCredential { margin-top: 14px; padding: 14px; border: 1.5px solid var(--green-dark); border-radius: 12px; background: var(--acct-soft); }
+    #newCredential dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 8px 0 10px; align-items: baseline; }
+    #newCredential dt { font-size: 14px; color: var(--acct-sub); }
+    #newCredential dd { margin: 0; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    #newCredential .acct-actions { display: flex; gap: 8px; margin-top: 12px; }
+    #newCredential .acct-actions .primary { flex: 1; }
 
     [data-theme="dark"] .pin-slot {
       background: #0b1524;
@@ -1217,8 +1280,7 @@
       color: #94a3b8;
     }
 
-    [data-theme="dark"] .pw-eye-btn,
-    [data-theme="dark"] .admin-pin-editor {
+    [data-theme="dark"] .pw-eye-btn {
       background: #0b1524;
       border-color: #2c4160;
       color: #e2e8f0;
@@ -2835,7 +2897,14 @@
     <!-- LOGIN VIEW -->
     <section id="loginView" class="card" style="max-width:420px;margin:28px auto">
       <h2 style="margin:0 0 4px;font-size:20px;text-align:center">🔐 เข้าสู่ระบบ</h2>
-      <p style="margin:0 0 14px;font-size:13px;color:var(--muted);text-align:center">เลือกหรือพิมพ์ ID ผู้ใช้ แล้วกด PIN 6 หลัก</p>
+      <p id="loginIntro" style="margin:0 0 14px;font-size:13px;color:var(--muted);text-align:center">เลือกหรือพิมพ์ ID ผู้ใช้ แล้วกด PIN 6 หลัก</p>
+      <div id="resumeBox" role="status" hidden style="text-align:center;padding:10px 0 4px">
+        <p id="resumeText" style="margin:0 0 14px;font-size:15px;line-height:1.6"></p>
+        <div id="resumeActions" style="display:grid;gap:8px">
+          <button type="button" id="resumeRetry" class="primary">ลองอีกครั้ง</button>
+          <button type="button" id="resumeOther">เข้าด้วยบัญชีอื่น</button>
+        </div>
+      </div>
       <form id="loginForm" novalidate>
         <div id="loginIdBox" style="margin-bottom:12px">
           <small style="display:block;margin-bottom:4px;color:var(--muted);font-weight:600">ID ผู้ใช้</small>
@@ -2843,6 +2912,10 @@
           <input id="code" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="32" enterkeyhint="next" aria-label="ID ผู้ใช้" placeholder="พิมพ์ ID เช่น admin หรือ duty01">
           <button type="button" id="forgetIdsBtn" class="btn-sm" style="margin-top:6px" hidden>ลบ ID ที่จำไว้ในเครื่องนี้</button>
         </div>
+        <label style="display:flex;align-items:flex-start;gap:10px;margin-bottom:14px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer">
+          <input type="checkbox" id="rememberDevice" style="width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0;padding:0">
+          <span><strong style="display:block;font-size:15px">จำเครื่องนี้ไว้</strong><small style="display:block;font-size:13px;line-height:1.5;color:var(--muted)">ไม่ต้องใส่ PIN 7 วัน (Admin 1 วัน) ติ๊กเฉพาะมือถือส่วนตัว อย่าติ๊กเครื่องที่ใช้ร่วมกัน</small></span>
+        </label>
         <div id="pinModeBox">
           <div class="row" style="justify-content:space-between;margin-bottom:4px">
             <small style="color:var(--muted);font-weight:600">กรอกรหัส PIN 6 หลัก</small>
@@ -4579,27 +4652,42 @@
       <!-- ADMIN PANEL -->
       <section id="admin" class="panel" hidden>
         <div class="card">
-          <h3 style="margin:0 0 10px;font-size:16px">จัดการบัญชีเจ้าหน้าที่</h3>
-          <form id="userForm">
-            <div class="grid-2" style="margin-bottom:8px">
-              <input id="newCode" required pattern="[a-zA-Z0-9_\-]{3,32}" placeholder="ID ผู้ใช้ เช่น duty01" autocapitalize="none" autocorrect="off" spellcheck="false">
-              <input id="newName" maxlength="80" required placeholder="ชื่อแสดงผล">
+          <div class="acct-head">
+            <div>
+              <h3>บัญชีเจ้าหน้าที่</h3>
+              <p class="acct-count" id="acctCount"></p>
             </div>
-            <div style="margin-bottom:8px">
-              <input id="newPin" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="กำหนด PIN 6 หลักเอง (เว้นว่าง = ระบบสุ่มให้)">
-            </div>
-            <label style="display:block;margin-bottom:8px;font-size:13px;color:var(--muted);font-weight:600">สิทธิ์
-              <select id="newRole" style="width:100%;margin-top:4px"></select>
-            </label>
-            <button class="primary" style="width:100%">＋ สร้างบัญชี</button>
-          </form>
-          <div id="newCredential" style="margin-top:8px;padding:8px;background:var(--blue-soft);border-radius:8px" hidden></div>
-          <div style="margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.6">
-            <div><strong>ผู้รายงาน</strong>: ส่งรายงาน อัปเดตสถานะ เช่น ลา ป่วย เห็นเฉพาะรายงานของตัวเอง</div>
-            <div><strong>หัวหน้าเวร</strong>: เพิ่มการดูรายงานทุกคน สรุปทั้งกองร้อย และแก้บัญชีเลข</div>
-            <div><strong>Admin</strong>: ทำได้ทุกอย่าง รวมถึงจัดการบัญชีและตั้งค่า</div>
+            <button type="button" class="primary" id="acctAddBtn" aria-expanded="false" aria-controls="userForm">เพิ่มบัญชี</button>
           </div>
-          <div id="userList" style="margin-top:10px"></div>
+          <form id="userForm" novalidate hidden>
+            <label class="acct-field">ชื่อที่แสดง
+              <input id="newName" maxlength="80" autocomplete="off" placeholder="เช่น จ.อ.สมชาย ใจดี">
+              <p class="acct-err" id="newNameErr" role="alert" hidden></p>
+            </label>
+            <label class="acct-field">ID สำหรับเข้าระบบ
+              <input id="newCode" maxlength="32" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="เช่น duty01">
+              <p class="acct-err" id="newCodeErr" role="alert" hidden></p>
+            </label>
+            <div id="newRoleBox"></div>
+            <div class="acct-field">
+              <label for="newPin">PIN 6 หลัก</label>
+              <div class="acct-pin">
+                <input id="newPin" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="เว้นว่าง ระบบสุ่มให้">
+                <button type="button" id="newPinRandom">สุ่มเลข</button>
+              </div>
+              <p class="acct-err" id="newPinErr" role="alert" hidden></p>
+            </div>
+            <div class="acct-actions">
+              <button class="primary" id="newSubmit">สร้างบัญชี</button>
+              <button type="button" id="newCancel">ยกเลิก</button>
+            </div>
+          </form>
+          <div id="newCredential" role="status" hidden></div>
+          <div class="acct-find" id="acctFind" hidden>
+            <input id="acctSearch" type="search" autocomplete="off" aria-label="ค้นหาบัญชี" placeholder="ค้นหาชื่อหรือ ID">
+            <div class="chip-bar" id="acctFilters" role="group" aria-label="กรองบัญชี" style="margin-top:0"></div>
+          </div>
+          <div id="userList"></div>
         </div>
       </section>
     </section>
@@ -5039,7 +5127,7 @@
       unitName = unitConfig.unitName || 'ร้อย 5 พัน 4';
       $('unitNameLabel').textContent = unitName;
       if ($('rcHomeUnit')) $('rcHomeUnit').textContent = unitName ? `• ${unitName}` : '';
-      document.title = `SMART REPORT V1.1.8 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
+      document.title = `SMART REPORT V1.2.0 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
       if ($('rcPreview') && typeof buildRollCallMessage === 'function' && rcData) $('rcPreview').textContent = buildRollCallMessage();
       if ($('sumDailyPreview') && typeof buildAutoDailySummaryMessage === 'function') $('sumDailyPreview').textContent = buildAutoDailySummaryMessage();
 
@@ -5412,6 +5500,10 @@
       try {
         const r = await call('changePassword', token, a, b);
         token = r.token; saveSession(token); e.target.reset();
+        if (readDevice()) { // the old key ended with the old PIN: remember this device again under the new one
+          dropDevice();
+          try { const x = await call('login', user.code, b, true); if (x.device) writeDevice(x.device.key); } catch (_) {}
+        }
         ['pwOld','pwNew','pwNew2'].forEach(id => { if ($(id)) $(id).type = 'password'; });
         document.querySelectorAll('[data-eye-for]').forEach(btn => { btn.textContent = '👁️'; });
         msg.style.color = '#15803d'; msg.textContent = '✅ เปลี่ยนรหัส PIN 6 หลักเรียบร้อยแล้ว (เครื่องอื่นที่ล็อกอินอยู่จะต้องเข้าสู่ระบบใหม่)';
@@ -5608,14 +5700,48 @@
       return data.result;
     }
 
-    function call(name, ...args) {
-      if (demo) return Promise.resolve().then(() => demoCall(name, ...args));
+    function callServer(name, args) {
       if (!inAppsScript) return apiFetch(name, args);
       return new Promise((resolve, reject) =>
         google.script.run
           .withSuccessHandler(resolve)
           .withFailureHandler(e => reject(new Error(e.message || String(e))))[name](...args)
       );
+    }
+
+    // The server session lasts 6 h at most. On a remembered device an expired one is renewed quietly and the request is sent again
+    // (the server checks the session before doing anything, so nothing runs twice). `token` stays the same for the rest of the page;
+    // renewed.now is the key the server currently accepts for it.
+    const SIGN_IN_AGAIN = /เข้าสู่ระบบใหม่/;
+    let renewed = null, renewing = null;
+    async function call(name, ...args) {
+      if (demo) return Promise.resolve().then(() => demoCall(name, ...args));
+      const key = () => renewed && renewed.for === args[0] ? renewed.now : args[0];
+      let used;
+      const send = () => { used = key(); return callServer(name, args.length ? [used, ...args.slice(1)] : args); };
+      try { return await send(); }
+      catch (e) {
+        if (name === 'logout' || !token || args[0] !== token || !SIGN_IN_AGAIN.test(e.message)) throw e;
+        if (key() === used && !(await renewSession())) throw e;
+        return send();
+      }
+    }
+    function renewSession() {
+      if (!renewing) renewing = (async () => {
+        const d = readDevice(), t = token;
+        if (!d) return false;
+        try {
+          const r = await callServer('resumeDevice', [d.key]);
+          if (token !== t || (user && r.user.code !== user.code)) return false;
+          renewed = { for: t, now: r.token };
+          saveSession(r.token);
+          return true;
+        } catch (e) {
+          if (SIGN_IN_AGAIN.test(e.message)) dropDevice();
+          return false;
+        }
+      })().finally(() => { renewing = null; });
+      return renewing;
     }
 
     setInterval(() => {
@@ -6636,7 +6762,7 @@
 
     // Clears ONLY this app's data on this device. The github.io origin is shared with the owner's other pages, so never wipe all of localStorage.
     const WEB_PHOTO_KEY = 'sr_web_photo_attach2';
-    const LOCAL_KEYS = ['sr_unit_config', 'sr_unit_name', 'sr_gun_total', 'sr_ui_theme', 'sr_photo_batch', 'sr_android_order', 'sr_android_order2', 'sr_android_order3', 'sr_last_code', 'sr_login_ids', 'sr_daily_rc_snaps', 'sr_web_photo_attach', WEB_PHOTO_KEY, OUTBOX_KEY, 'sr_summary_format'];
+    const LOCAL_KEYS = ['sr_device', 'sr_remember', 'sr_unit_config', 'sr_unit_name', 'sr_gun_total', 'sr_ui_theme', 'sr_photo_batch', 'sr_android_order', 'sr_android_order2', 'sr_android_order3', 'sr_last_code', 'sr_login_ids', 'sr_daily_rc_snaps', 'sr_web_photo_attach', WEB_PHOTO_KEY, OUTBOX_KEY, 'sr_summary_format'];
     function webPhotoAttachEnabled() { try { return localStorage.getItem(WEB_PHOTO_KEY) !== '0'; } catch (_) { return true; } }
     function syncWebPhotoUI() {
       const on = webPhotoAttachEnabled();
@@ -6657,7 +6783,7 @@
     async function clearLocalData() {
       const unsent = photos.length > 0 || !!(draft && !draft.photosShared);
       if (!window.confirm('ล้างข้อมูลในเครื่องนี้?\n• ลบรูปที่ค้าง ร่างรายงาน และค่าที่จำไว้ (เช่น ธีมสี ข้อมูลหน่วยที่จำไว้)\n• ออกจากระบบและโหลดหน้าใหม่' + (readOutbox().length ? '\n• ⚠️ มี ' + readOutbox().length + ' รายการที่ยังไม่เข้าระบบ จะหายไปด้วย' : '') + (unsent ? '\n• มีรูปหรือรายงานที่ยังส่งไม่เสร็จ จะหายไป' : '') + '\n\nรายงานที่บันทึกบนระบบไม่ถูกลบ')) return;
-      try { if (token && !demo) await call('logout', token); } catch (_) {}
+      try { if (token && !demo) await call('logout', token, readDevice()?.key || ''); } catch (_) {}
       try { LOCAL_KEYS.forEach(k => localStorage.removeItem(k)); } catch (_) {}
       clearSession();
       try { await new Promise(res => { const r = indexedDB.deleteDatabase('sr-pending'); r.onsuccess = r.onerror = r.onblocked = () => res(); }); } catch (_) {}
@@ -6786,8 +6912,8 @@
       await openPhotoFallback(imgs);
     }
 
-    // Remember the login for this browser TAB only (sessionStorage: not shared with other pages on github.io, gone when the tab closes).
-    // The server session lasts 6 h; this page forgets the saved key after 2 h.
+    // Without "remember this device": the login is kept for this browser TAB only (sessionStorage, gone when the tab closes), for 2 h.
+    // With it: a device key in localStorage gets a new session when needed. The PIN itself is never stored.
     const SESSION_KEY = 'sr_sess', SESSION_TTL = 2 * 60 * 60 * 1000;
     function saveSession(t) { try { sessionStorage.setItem(SESSION_KEY, JSON.stringify({ t, at: Date.now() })); } catch (_) {} }
     function clearSession() { try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {} }
@@ -6798,15 +6924,47 @@
       } catch (_) {}
       clearSession(); return '';
     }
-    async function resumeSession() {
-      if (demo || token) return;
-      const t = readSession(); if (!t) return;
-      const hint = $('loginHint'), old = hint.textContent;
-      hint.textContent = 'กำลังกลับเข้าระบบ…';
-      token = t;
-      try { await load(); }
-      catch (e) { token = ''; clearSession(); hint.textContent = old; }
+    const DEVICE_KEY = 'sr_device', REMEMBER_KEY = 'sr_remember';
+    function readDevice() {
+      try { const d = JSON.parse(localStorage.getItem(DEVICE_KEY) || 'null'); return d && /^[a-f0-9]{64}$/.test(d.key) ? d : null; } catch (_) { return null; }
     }
+    function writeDevice(key) { try { localStorage.setItem(DEVICE_KEY, JSON.stringify({ key })); return !!readDevice(); } catch (_) { return false; } }
+    function dropDevice() { try { localStorage.removeItem(DEVICE_KEY); } catch (_) {} }
+    try { $('rememberDevice').checked = localStorage.getItem(REMEMBER_KEY) === '1'; } catch (_) {}
+
+    // state: 'busy' | 'offline' | '' (show the normal sign-in form)
+    let resumeState = '';
+    function showResume(state) {
+      resumeState = state;
+      $('resumeBox').hidden = !state;
+      $('loginForm').hidden = !!state;
+      $('loginIntro').hidden = !!state;
+      $('resumeActions').hidden = state !== 'offline';
+      $('resumeText').textContent = state === 'busy' ? 'กำลังกลับเข้าระบบ…' : state ? 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ คุณยังไม่ได้ออกจากระบบ ตรวจสัญญาณเน็ตแล้วลองอีกครั้ง' : '';
+    }
+    async function resumeSession() {
+      if (demo || token || resumeState === 'busy') return;
+      let t = readSession();
+      const d = readDevice();
+      if (!t && !d) { showResume(''); return; }
+      showResume('busy');
+      try {
+        if (!t) { t = (await callServer('resumeDevice', [d.key])).token; saveSession(t); }
+        token = t;
+        await load(); // renews an expired session by itself on a remembered device
+        showResume('');
+      } catch (e) {
+        const msg = String(e.message || e);
+        token = '';
+        if (SIGN_IN_AGAIN.test(msg)) { clearSession(); dropDevice(); showResume(''); toast(msg); }
+        else if (/คำขอไม่ถูกต้อง|not a function/.test(msg)) { clearSession(); showResume(''); } // server without "remember this device"
+        else showResume('offline'); // a bad connection is not a sign-out: keep everything
+      }
+    }
+    $('resumeRetry').onclick = resumeSession;
+    $('resumeOther').onclick = () => { const d = readDevice(); if (d) callServer('logout', ['', d.key]).catch(() => {}); clearSession(); dropDevice(); showResume(''); };
+    window.addEventListener('online', () => { if (resumeState === 'offline') resumeSession(); });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && resumeState === 'offline') resumeSession(); });
 
     // Group all local photos into ONE Web Share request. Ignore old saved batch preferences.
     function photoBatchSize() { return MAX_PHOTOS; }
@@ -8555,13 +8713,17 @@
     // What each role may do is enforced by the server; the page only shows or hides the matching controls.
     const ROLE_NAMES = { REPORTER: 'ผู้รายงาน', LEADER: 'หัวหน้าเวร', ADMIN: 'Admin' };
     const seesAll = () => user?.role === 'ADMIN' || user?.role === 'LEADER';
-    const roleOptions = () => Object.entries(ROLE_NAMES).map(([v, t]) => new Option(t, v));
-    $('newRole').replaceChildren(...roleOptions());
+    const ROLE_NOTES = {
+      REPORTER: 'ส่งรายงาน อัปเดตลา/ป่วย เห็นเฉพาะรายงานของตัวเอง',
+      LEADER: 'เห็นรายงานทุกคน สรุปทั้งกองร้อย แก้บัญชีเลขได้',
+      ADMIN: 'ทำได้ทุกอย่าง รวมถึงจัดการบัญชีและตั้งค่า'
+    };
     function applyRole() {
       const admin = user?.role === 'ADMIN';
       $('role').textContent = ROLE_NAMES[user?.role] || user?.role || '';
       ['adminTab', 'staffTab', 'categoriesTab'].forEach(id => { $(id).hidden = !admin; });
       $('rcConfigDetails').hidden = !seesAll();
+      if (!admin) clearAccounts();
       if (!admin && ['admin', 'staff', 'categories'].some(id => !$(id).hidden)) { staffDirty = categoryDirty = false; tab('create'); }
     }
 
@@ -8670,7 +8832,12 @@
       const oldTxt = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = 'กำลังเข้าสู่ระบบ…'; }
       try {
-        const x = await call('login', code, pw);
+        const remember = $('rememberDevice').checked, before = readDevice();
+        try { localStorage.setItem(REMEMBER_KEY, remember ? '1' : '0'); } catch (_) {}
+        const x = await call('login', code, pw, remember);
+        dropDevice();
+        if (before && !demo) callServer('logout', ['', before.key]).catch(() => {}); // the key of whoever used this device before
+        const kept = !remember || demo || !!(x.device && writeDevice(x.device.key));
         if (!demo) rememberLoginId(x.user.code);
         $('code').value = x.user.code;
         typingId = false;
@@ -8681,6 +8848,7 @@
         $('password').value = '';
         renderLoginPin();
         await load();
+        if (!kept) toast(x.device ? 'เบราว์เซอร์นี้ไม่ยอมให้จำเครื่อง (อาจเปิดโหมดไม่ระบุตัวตน)' : 'ยังจำเครื่องไม่ได้ ต้องอัปเดต Code1.gs แล้ว Deploy เวอร์ชันใหม่ก่อน');
       } catch (err) {
         const msg = err && err.message ? err.message : String(err);
         if (!legacyLoginMode) {
@@ -8714,7 +8882,7 @@
     });
 
     document.addEventListener('keydown', e => {
-      if ($('loginView').hidden || legacyLoginMode || loginBusy) return;
+      if ($('loginView').hidden || $('loginForm').hidden || legacyLoginMode || loginBusy) return;
       if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName || '')) return; // digits typed in the ID box belong to the ID
       if (/^\d$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
@@ -8750,8 +8918,10 @@
       if (rcDirty && !window.confirm('ยังไม่ได้บันทึกข้อมูลยอดพล ออกจากระบบหรือไม่?')) return;
       if (myOutbox().length && !window.confirm(`ยังมี ${myOutbox().length} รายการที่ยังไม่เข้าระบบ\nเก็บไว้ในเครื่องนี้ และจะบันทึกให้เมื่อคุณเข้าสู่ระบบอีกครั้ง\n\nออกจากระบบหรือไม่?`)) return;
       clearSession();
-      try { await call('logout', token); } catch (e) {}
+      const dev = readDevice(); dropDevice();
+      try { await call('logout', token, dev ? dev.key : ''); } catch (e) {}
       token = '';
+      renewed = null;
       user = null;
       outboxErr = ''; drawUnsavedBar();
       staffData = null;
@@ -8812,7 +8982,7 @@
       });
       if (t === 'rollcall') { if (!rcData) loadRollCall(true); else { syncRollCallLabelChips(); renderRollCall(); } }
       if (t === 'history') refresh();
-      if (t === 'admin') loadUsers();
+      if (t === 'admin') { hideCredential(); loadUsers(); }
       if (t === 'staff') loadStaff();
       if(t==='categories') loadCategories();
       if(t==='summary') { if (rcData) renderRollCall(); loadSummary(); }
@@ -9362,127 +9532,234 @@
       closeShare();if(!$('history').hidden)refresh();
     };
 
-    async function loadUsers() {
-      try {
-        const us = await call('adminUsers', token);
-        const list = $('userList');
-        list.replaceChildren();
-        us.forEach(u => {
-          const wrap = elem('div', undefined, 'report');
-          const r = elem('div', undefined, 'row');
-          r.append(elem('span', u.code + ' — ' + u.name + ' (' + (ROLE_NAMES[u.role] || u.role) + ')' + (u.active ? '' : ' • ระงับอยู่')));
-          let roleRow = null;
-          if (user && u.code !== user.code) {
-            roleRow = elem('label', undefined, 'row');
-            roleRow.style.cssText = 'gap:8px;margin-top:6px;justify-content:flex-start';
-            const sel = document.createElement('select');
-            sel.replaceChildren(...roleOptions());
-            sel.value = u.role;
-            sel.style.cssText = 'flex:1;min-width:0';
-            sel.setAttribute('aria-label', 'สิทธิ์ของ ' + u.code);
-            sel.onchange = async () => {
-              const want = sel.value;
-              const warn = want === 'ADMIN' ? '\nAdmin จัดการบัญชีและตั้งค่าได้ทั้งหมด รวมถึงลดสิทธิ์ของคุณได้' : '';
-              if (!window.confirm('เปลี่ยนสิทธิ์ ' + u.code + ' จาก "' + (ROLE_NAMES[u.role] || u.role) + '" เป็น "' + ROLE_NAMES[want] + '" ?' + warn)) { sel.value = u.role; return; }
-              sel.disabled = true;
-              try {
-                await call('adminSetRole', token, u.code, want);
-                toast('✅ ' + u.code + ' เป็น "' + ROLE_NAMES[want] + '" แล้ว');
-              } catch (err) {
-                toast(/คำขอไม่ถูกต้อง|not a function/.test(err.message) ? 'ยังเปลี่ยนสิทธิ์ไม่ได้ • ต้องอัปเดต Code1.gs แล้ว Deploy เวอร์ชันใหม่ก่อน' : err.message);
-              }
-              loadUsers();
-            };
-            roleRow.append(elem('span', 'สิทธิ์'), sel);
-          }
-          if (u.role !== 'ADMIN') {
-            const b = elem('button', u.active ? 'ระงับ' : 'เปิดใช้', 'btn-sm');
-            b.onclick = async () => {
-              try { await call('adminSetActive', token, u.code, !u.active); } catch (err) { toast(err.message); }
-              loadUsers();
-            };
-            const rb = elem('button', '🔑 ตั้ง/เปลี่ยน PIN', 'btn-sm');
-            const editor = elem('div', undefined, 'admin-pin-editor');
-            editor.hidden = true;
-            const pinInp = document.createElement('input');
-            pinInp.inputMode = 'numeric';
-            pinInp.maxLength = 6;
-            pinInp.autocomplete = 'off';
-            pinInp.placeholder = 'พิมพ์ PIN 6 หลักเอง (หรือเว้นว่าง = สุ่มให้)';
-            bindDigitsOnly6(pinInp);
-            const actRow = elem('div', undefined, 'row');
-            const saveBtn = elem('button', 'บันทึก PIN', 'btn-sm primary');
-            saveBtn.type = 'button';
-            const randBtn = elem('button', 'สุ่ม 6 หลัก', 'btn-sm');
-            randBtn.type = 'button';
-            const cancelBtn = elem('button', 'ยกเลิก', 'btn-sm');
-            cancelBtn.type = 'button';
-            const applyPin = async (wantPin) => {
-              if (wantPin) {
-                const pe = checkPin6(wantPin, u.code);
-                if (pe) { toast(pe); pinInp.focus(); return; }
-              }
-              const label = wantPin ? ('ตั้ง PIN 6 หลักใหม่เป็น ' + wantPin) : 'สุ่ม PIN 6 หลักใหม่';
-              if (!window.confirm(label + ' ให้บัญชี ' + u.code + ' ?\nรหัสเดิมจะใช้ไม่ได้ทันที และเครื่องที่ล็อกอินอยู่จะถูกออกจากระบบ')) return;
-              saveBtn.disabled = randBtn.disabled = true;
-              try {
-                const x = await call('adminResetPassword', token, u.code, wantPin || '');
-                $('newCredential').textContent = 'ID ผู้ใช้: ' + u.code + ' | PIN 6 หลักใหม่: ' + x.password + ' (แจ้งเจ้าตัว และสามารถเปลี่ยนเองได้ในเมนู ⚙️ ตั้งค่า)';
-                $('newCredential').hidden = false;
-                pinInp.value = '';
-                editor.hidden = true;
-              } catch (err) { toast(err.message); }
-              finally { saveBtn.disabled = randBtn.disabled = false; }
-            };
-            saveBtn.onclick = () => applyPin(pinInp.value.trim());
-            randBtn.onclick = () => applyPin('');
-            cancelBtn.onclick = () => { pinInp.value = ''; editor.hidden = true; };
-            rb.onclick = () => {
-              editor.hidden = !editor.hidden;
-              if (!editor.hidden) pinInp.focus();
-            };
-            actRow.append(saveBtn, randBtn, cancelBtn);
-            editor.append(pinInp, actRow);
-            r.append(b, rb);
-            wrap.append(r, editor);
-          } else {
-            if (user && u.code === user.code) {
-              const myBtn = elem('button', '🔑 เปลี่ยน PIN ของฉัน', 'btn-sm');
-              myBtn.onclick = () => {
-                openUnitConfigModal();
-                if ($('pwBox')) $('pwBox').open = true;
-                if ($('pwOld')) $('pwOld').focus();
-              };
-              r.append(myBtn);
-            }
-            wrap.append(r);
-          }
-          if (roleRow) r.after(roleRow);
-          list.append(wrap);
-        });
-      } catch (e) { toast('โหลดรายชื่อผู้ใช้ไม่สำเร็จ: ' + e.message); }
+    // ---- Accounts page ----
+    const ROLE_LEVEL = { REPORTER: 1, LEADER: 2, ADMIN: 3 };
+    const ACCT_ID = /^[a-z0-9_-]{3,32}$/;
+    let accounts = null, acctOpen = '', acctFilter = 'all', acctBusy = false;
+
+    function clearAccounts() {
+      accounts = null; acctOpen = ''; acctFilter = 'all';
+      $('acctSearch').value = ''; $('userList').replaceChildren(); $('acctCount').textContent = '';
+      closeAcctForm(); hideCredential();
+    }
+    function acctBars(role) {
+      const b = elem('span', undefined, 'acct-bars');
+      b.setAttribute('aria-hidden', 'true');
+      for (let n = 1; n <= 3; n++) b.append(elem('i', undefined, n <= (ROLE_LEVEL[role] || 0) ? 'on' : ''));
+      return b;
+    }
+    function acctRolePicker(group, value, onChange) {
+      const f = elem('fieldset', undefined, 'acct-roles');
+      f.append(elem('legend', 'สิทธิ์'));
+      Object.keys(ROLE_NAMES).forEach(v => {
+        const l = elem('label', undefined, 'acct-role'), inp = document.createElement('input'), t = elem('span');
+        inp.type = 'radio'; inp.name = group; inp.value = v; inp.checked = v === value;
+        inp.onchange = () => onChange && onChange(v);
+        t.append(elem('strong', ROLE_NAMES[v]), elem('small', ROLE_NOTES[v]));
+        l.append(inp, t, acctBars(v));
+        f.append(l);
+      });
+      return f;
+    }
+    function randomPin(code) {
+      let p = '';
+      while (checkPin6(p, code)) p = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
+      return p;
+    }
+    const acctError = e => /คำขอไม่ถูกต้อง|not a function/.test(e.message) ? 'เซิร์ฟเวอร์ยังเป็นรุ่นเก่า ต้องอัปเดต Code1.gs แล้ว Deploy เวอร์ชันใหม่ก่อน' : e.message;
+
+    // Shown once after an account is made or its PIN is replaced; gone when it is closed or the page is left.
+    function hideCredential() { $('newCredential').hidden = true; $('newCredential').replaceChildren(); }
+    function showCredential(title, code, pin, note) {
+      const box = $('newCredential'), dl = elem('dl'), act = elem('div', undefined, 'acct-actions');
+      dl.append(elem('dt', 'ID'), elem('dd', code), elem('dt', 'PIN'), elem('dd', pin));
+      const copy = elem('button', 'คัดลอกข้อความให้เจ้าตัว', 'primary'), close = elem('button', 'ปิด');
+      copy.type = close.type = 'button';
+      const link = !demo && !inAppsScript ? '\nเปิดที่ ' + location.origin + location.pathname : '';
+      copy.onclick = async () => {
+        try { await copyText('บัญชี SMART REPORT ของคุณ\nID: ' + code + '\nPIN: ' + pin + link + '\nเข้าแล้วเปลี่ยน PIN เองได้ที่เมนู ตั้งค่า'); toast('คัดลอกแล้ว ส่งให้เจ้าตัวทางแชตส่วนตัว'); }
+        catch (e) { toast('คัดลอกไม่ได้ กรุณาจด ID และ PIN ไว้'); }
+      };
+      close.onclick = hideCredential;
+      act.append(copy, close);
+      box.replaceChildren(elem('strong', title), dl, ...(note ? [elem('p', note, 'acct-note')] : []), elem('p', 'จด PIN นี้หรือคัดลอกก่อนปิด เพราะจะไม่แสดงอีก', 'acct-note'), act);
+      box.hidden = false;
+      box.scrollIntoView({ block: 'nearest' });
     }
 
+    async function loadUsers() {
+      if (!accounts) $('userList').replaceChildren(elem('p', 'กำลังโหลดรายชื่อ', 'acct-note acct-empty'));
+      const t = token;
+      try {
+        const us = await call('adminUsers', t);
+        if (t !== token) return;
+        accounts = us.map(u => ({ ...u }));
+        drawAccounts();
+      } catch (e) {
+        if (t !== token) return;
+        const box = elem('div', undefined, 'acct-empty'), again = elem('button', 'โหลดอีกครั้ง');
+        again.type = 'button'; again.onclick = loadUsers;
+        box.append(elem('p', 'โหลดรายชื่อไม่สำเร็จ: ' + e.message, 'acct-note'), again);
+        accounts = null;
+        $('acctCount').textContent = '';
+        $('userList').replaceChildren(box);
+      }
+    }
+
+    function drawAccounts() {
+      if (!accounts) return;
+      const off = accounts.filter(u => !u.active).length;
+      $('acctCount').textContent = accounts.length + ' บัญชี' + (off ? ' (ระงับอยู่ ' + off + ')' : '');
+      const many = accounts.length > 6;
+      $('acctFind').hidden = !many;
+      if (!many) { acctFilter = 'all'; $('acctSearch').value = ''; }
+      const groups = [['all', 'ทั้งหมด', () => true], ...['ADMIN', 'LEADER', 'REPORTER'].map(r => [r, ROLE_NAMES[r], u => u.active && u.role === r]), ['off', 'ระงับอยู่', u => !u.active]]
+        .map(([id, label, test]) => ({ id, label, test, n: accounts.filter(test).length })).filter(g => g.n);
+      if (!groups.some(g => g.id === acctFilter)) acctFilter = 'all';
+      $('acctFilters').replaceChildren(...groups.map(g => {
+        const b = elem('button', g.label + ' ' + g.n, 'chip' + (g.id === acctFilter ? ' active' : ''));
+        b.type = 'button'; b.setAttribute('aria-pressed', String(g.id === acctFilter));
+        b.onclick = () => { acctFilter = g.id; drawAccounts(); };
+        return b;
+      }));
+      const q = $('acctSearch').value.trim().toLowerCase(), test = groups.find(g => g.id === acctFilter)?.test || (() => true);
+      const rows = accounts.filter(u => test(u) && (!q || (u.code + ' ' + u.name).toLowerCase().includes(q)))
+        .sort((a, b) => (b.active - a.active) || (ROLE_LEVEL[b.role] || 0) - (ROLE_LEVEL[a.role] || 0) || a.name.localeCompare(b.name, 'th'));
+      $('userList').replaceChildren(...(rows.length ? rows.map(drawAccount) : [elem('p', 'ไม่พบบัญชีที่ค้นหา ลองพิมพ์ชื่อหรือ ID ให้สั้นลง', 'acct-note acct-empty')]));
+    }
+
+    function drawAccount(u) {
+      const me = u.code === user?.code, open = acctOpen === u.code;
+      const item = elem('div', undefined, 'acct-item' + (u.active ? '' : ' acct-off'));
+      const row = elem('button', undefined, 'acct-row'), who = elem('span', undefined, 'acct-who');
+      row.type = 'button'; row.dataset.acct = u.code; row.setAttribute('aria-expanded', String(open));
+      who.append(elem('strong', u.name + (me ? ' (คุณ)' : '')), elem('span', u.code));
+      row.append(acctBars(u.role), who, elem('span', u.active ? (ROLE_NAMES[u.role] || u.role) : 'ระงับอยู่', 'acct-tag'), elem('span', undefined, 'acct-chev'));
+      row.onclick = () => { if (acctBusy) return; acctOpen = open ? '' : u.code; drawAccounts(); focusAccount(u.code); };
+      item.append(row);
+      if (open) item.append(drawAccountEditor(u, me));
+      return item;
+    }
+    function focusAccount(code) {
+      const b = [...$('userList').querySelectorAll('[data-acct]')].find(x => x.dataset.acct === code);
+      if (b) b.focus({ preventScroll: true });
+    }
+
+    // Runs one change, then redraws from the server's list so the page never shows something that was not saved.
+    async function changeAccount(box, job) {
+      if (acctBusy) return;
+      acctBusy = true;
+      const controls = [...box.querySelectorAll('button, input')], was = controls.map(x => x.disabled);
+      controls.forEach(x => { x.disabled = true; });
+      try { await job(); await loadUsers(); focusAccount(acctOpen); }
+      catch (e) { controls.forEach((x, i) => { x.disabled = was[i]; }); toast(acctError(e)); }
+      finally { acctBusy = false; }
+    }
+
+    function drawAccountEditor(u, me) {
+      const box = elem('div', undefined, 'acct-edit');
+      const btn = (label, cls, fn) => { const b = elem('button', label, cls); b.type = 'button'; b.onclick = fn; return b; };
+      if (me) {
+        box.append(elem('p', 'นี่คือบัญชีของคุณ ถ้าต้องการเปลี่ยนสิทธิ์ ต้องให้ Admin คนอื่นเปลี่ยนให้', 'acct-note'), btn('เปลี่ยน PIN ของฉัน', '', () => {
+          openUnitConfigModal();
+          if ($('pwBox')) $('pwBox').open = true;
+          if ($('pwOld')) $('pwOld').focus();
+        }));
+        box.lastChild.style.marginTop = '10px';
+        return box;
+      }
+      // role
+      const roleBlock = elem('div', undefined, 'acct-block');
+      let want = u.role;
+      const warn = elem('p', 'Admin จัดการได้ทุกบัญชี รวมถึงลดสิทธิ์ของคุณ', 'acct-err');
+      const save = btn('', 'primary', () => changeAccount(box, async () => {
+        await call('adminSetRole', token, u.code, want);
+        toast(u.name + ' เป็น' + (want === 'ADMIN' ? ' ' : '') + ROLE_NAMES[want] + 'แล้ว');
+      }));
+      const showSave = () => {
+        save.hidden = want === u.role;
+        save.textContent = 'เปลี่ยนเป็น' + (want === 'ADMIN' ? ' ' : '') + ROLE_NAMES[want];
+        warn.hidden = !(want === 'ADMIN' && u.role !== 'ADMIN');
+      };
+      showSave();
+      roleBlock.append(acctRolePicker('role-' + u.code, u.role, v => { want = v; showSave(); }), warn, save);
+      box.append(roleBlock);
+      if (u.role === 'ADMIN') {
+        box.append(elem('p', 'ถ้าต้องการตั้ง PIN หรือระงับบัญชี Admin ให้เปลี่ยนเป็นสิทธิ์อื่นก่อน', 'acct-note'));
+        return box;
+      }
+      // PIN
+      const pinBlock = elem('div', undefined, 'acct-block'), pinRow = elem('div', undefined, 'acct-pin'), pin = document.createElement('input');
+      const pinLabel = elem('label', 'ตั้ง PIN ใหม่'), pinErr = elem('p', undefined, 'acct-err');
+      pin.id = 'acctPin'; pin.inputMode = 'numeric'; pin.maxLength = 6; pin.autocomplete = 'off'; pin.placeholder = 'เลข 6 หลัก';
+      pinLabel.htmlFor = 'acctPin'; pinLabel.style.cssText = 'font-size:14px;font-weight:600';
+      pinErr.setAttribute('role', 'alert'); pinErr.hidden = true;
+      bindDigitsOnly6(pin);
+      const setPin = btn('ใช้ PIN นี้', 'primary', () => {
+        const value = pin.value.trim(), bad = checkPin6(value, u.code);
+        if (bad) { pinErr.textContent = bad; pinErr.hidden = false; pin.focus(); return; }
+        changeAccount(box, async () => {
+          const x = await call('adminResetPassword', token, u.code, value);
+          acctOpen = '';
+          showCredential('ตั้ง PIN ใหม่ให้ ' + u.name + ' แล้ว', u.code, x.password, 'PIN เดิมใช้ไม่ได้แล้ว');
+        });
+      });
+      const pinNote = elem('p', 'PIN เดิมจะใช้ไม่ได้ทันที และเครื่องที่เข้าค้างไว้ต้องเข้าใหม่', 'acct-note');
+      const showPin = () => { setPin.hidden = pinNote.hidden = pin.value.length !== 6; pinErr.hidden = true; };
+      pin.addEventListener('input', showPin);
+      showPin();
+      pinRow.append(pin, btn('สุ่มเลข', '', () => { pin.value = randomPin(u.code); showPin(); }));
+      pinNote.style.marginTop = '8px';
+      pinBlock.append(pinLabel, pinRow, pinErr, pinNote, setPin);
+      // suspend
+      const act = btn(u.active ? 'ระงับบัญชี' : 'เปิดใช้บัญชี', u.active ? 'acct-danger' : '', () => {
+        if (u.active && !window.confirm('ระงับบัญชี ' + u.name + ' (' + u.code + ') ?\nจะเข้าระบบไม่ได้จนกว่าจะเปิดใช้อีกครั้ง รายงานเดิมยังอยู่ครบ')) return;
+        changeAccount(box, async () => {
+          await call('adminSetActive', token, u.code, !u.active);
+          toast((u.active ? 'ระงับบัญชี ' : 'เปิดใช้บัญชี ') + u.name + ' แล้ว');
+        });
+      });
+      box.append(pinBlock, act);
+      return box;
+    }
+
+    let acctSearchTimer = 0;
+    $('acctSearch').addEventListener('input', () => { clearTimeout(acctSearchTimer); acctSearchTimer = setTimeout(drawAccounts, 120); });
+
+    // new account
+    const acctFormErr = (id, msg) => { $(id).textContent = msg || ''; $(id).hidden = !msg; };
+    const acctFormClean = () => ['newNameErr', 'newCodeErr', 'newPinErr'].forEach(id => acctFormErr(id, ''));
+    function closeAcctForm() {
+      $('userForm').reset(); $('userForm').hidden = true; acctFormClean();
+      $('acctAddBtn').hidden = false; $('acctAddBtn').setAttribute('aria-expanded', 'false');
+    }
+    $('acctAddBtn').onclick = () => {
+      hideCredential(); acctFormClean();
+      $('newRoleBox').replaceChildren(acctRolePicker('newRole', 'REPORTER'));
+      $('userForm').hidden = false;
+      $('acctAddBtn').hidden = true; $('acctAddBtn').setAttribute('aria-expanded', 'true');
+      $('newName').focus();
+    };
+    $('newCancel').onclick = () => { closeAcctForm(); $('acctAddBtn').focus(); };
+    $('newPinRandom').onclick = () => { $('newPin').value = randomPin($('newCode').value.trim().toLowerCase()); acctFormErr('newPinErr', ''); };
     $('userForm').onsubmit = async e => {
       e.preventDefault();
-      const code = $('newCode').value.trim().toLowerCase();
-      const name = $('newName').value.trim();
-      const pin = $('newPin').value.trim();
-      if (pin) {
-        const pe = checkPin6(pin, code);
-        if (pe) { toast(pe); $('newPin').focus(); return; }
-      }
+      if (acctBusy) return;
+      const code = $('newCode').value.trim().toLowerCase(), name = $('newName').value.trim(), pin = $('newPin').value.trim();
+      const role = document.querySelector('input[name="newRole"]:checked')?.value || 'REPORTER';
+      acctFormErr('newNameErr', name ? '' : 'ใส่ชื่อที่แสดง');
+      acctFormErr('newCodeErr', !ACCT_ID.test(code) ? 'ใช้ a-z 0-9 _ - ยาว 3 ถึง 32 ตัว ไม่มีเว้นวรรค' : (accounts || []).some(u => u.code === code) ? 'มี ID นี้แล้ว ใช้ ID อื่น' : '');
+      acctFormErr('newPinErr', pin ? checkPin6(pin, code) : '');
+      const bad = [['newNameErr', 'newName'], ['newCodeErr', 'newCode'], ['newPinErr', 'newPin']].find(([err]) => !$(err).hidden);
+      if (bad) { $(bad[1]).focus(); return; }
+      acctBusy = true; $('newSubmit').disabled = true;
       try {
-        const role = $('newRole').value;
-        const r = await call('adminCreateUser', token, { code, name, pin, role });
-        const got = r.role || 'REPORTER';
-        $('newCredential').textContent = 'ID ผู้ใช้: ' + code + ' | PIN 6 หลัก: ' + r.password + ' | สิทธิ์: ' + ROLE_NAMES[got] + (got === role ? '' : ' (ยังตั้งสิทธิ์อื่นไม่ได้ ต้องอัปเดต Code1.gs ก่อน)') + ' (สามารถเปลี่ยนเองได้ในเมนู ⚙️ ตั้งค่า)';
-        $('newCredential').hidden = false;
-        e.target.reset();
-        loadUsers();
-      } catch (err) {
-        toast(err.message);
-      }
+        const r = await call('adminCreateUser', token, { code, name, pin, role }), got = r.role || 'REPORTER';
+        closeAcctForm();
+        showCredential('สร้างบัญชี ' + name + ' แล้ว', code, r.password, got === role ? 'สิทธิ์ ' + ROLE_NAMES[got] : 'บัญชีนี้ยังเป็นผู้รายงาน เพราะเซิร์ฟเวอร์เป็นรุ่นเก่า อัปเดต Code1.gs ก่อนจึงจะเปลี่ยนสิทธิ์ได้');
+        await loadUsers();
+      } catch (err) { toast(acctError(err)); }
+      finally { acctBusy = false; $('newSubmit').disabled = false; }
     };
 
     let staffData = null;
