@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0c2238">
   <meta name="referrer" content="no-referrer">
   <base target="_blank">
-  <title>SMART REPORT V1.1.6 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
+  <title>SMART REPORT V1.1.7 • ระบบรายงานการปฏิบัติงาน ร้อย 5 พัน 4</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2834,11 +2834,14 @@
   <main>
     <!-- LOGIN VIEW -->
     <section id="loginView" class="card" style="max-width:420px;margin:28px auto">
-      <h2 style="margin:0 0 4px;font-size:20px;text-align:center">🔐 เข้าสู่ระบบด้วย PIN 6 หลัก</h2>
-      <p style="margin:0 0 14px;font-size:13px;color:var(--muted);text-align:center">กดรหัส PIN 6 หลักเพื่อเข้าใช้งานทันที (ไม่ต้องพิมพ์ชื่อผู้ใช้)</p>
+      <h2 style="margin:0 0 4px;font-size:20px;text-align:center">🔐 เข้าสู่ระบบ</h2>
+      <p style="margin:0 0 14px;font-size:13px;color:var(--muted);text-align:center">เลือกหรือพิมพ์ ID ผู้ใช้ แล้วกด PIN 6 หลัก</p>
       <form id="loginForm" novalidate>
-        <div id="legacyCodeBox" style="margin-bottom:10px" hidden>
-          <input id="code" autocomplete="username" placeholder="รหัสเจ้าหน้าที่ (เช่น admin หรือ duty01)">
+        <div id="loginIdBox" style="margin-bottom:12px">
+          <small style="display:block;margin-bottom:4px;color:var(--muted);font-weight:600">ID ผู้ใช้</small>
+          <div id="loginIdChips" role="group" aria-label="ID ที่เคยใช้ในเครื่องนี้" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+          <input id="code" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="32" enterkeyhint="next" aria-label="ID ผู้ใช้" placeholder="พิมพ์ ID เช่น admin หรือ duty01">
+          <button type="button" id="forgetIdsBtn" class="btn-sm" style="margin-top:6px" hidden>ลบ ID ที่จำไว้ในเครื่องนี้</button>
         </div>
         <div id="pinModeBox">
           <div class="row" style="justify-content:space-between;margin-bottom:4px">
@@ -2873,9 +2876,9 @@
         </div>
         <button id="loginSubmitBtn" class="primary" style="width:100%;min-height:48px;font-size:16px">เข้าสู่ระบบ</button>
         <p style="text-align:center;margin:10px 0 0">
-          <button type="button" id="toggleLoginModeBtn" class="btn-sm">👤 ระบุชื่อผู้ใช้ / รหัสผ่านแบบเดิม</button>
+          <button type="button" id="toggleLoginModeBtn" class="btn-sm">ใช้รหัสผ่านแบบเดิม (ไม่ใช่ PIN)</button>
         </p>
-        <p id="loginHint" style="font-size:13px;color:var(--muted);text-align:center;margin:10px 0 0">ลืมรหัส PIN? แจ้งผู้ดูแลระบบ (Admin) เพื่อตั้ง PIN ใหม่ให้</p>
+        <p id="loginHint" style="font-size:13px;color:var(--muted);text-align:center;margin:10px 0 0">ไม่รู้ ID หรือลืม PIN? แจ้งผู้ดูแลระบบ (Admin)</p>
         <p style="text-align:center;margin:8px 0 0"><button type="button" id="clearLocalLogin" class="btn-sm">🧹 ล้างข้อมูลในเครื่องนี้ (ถ้าหน้าค้างเวอร์ชันเก่า)</button></p>
       </form>
     </section>
@@ -4579,7 +4582,7 @@
           <h3 style="margin:0 0 10px;font-size:16px">จัดการบัญชีเจ้าหน้าที่</h3>
           <form id="userForm">
             <div class="grid-2" style="margin-bottom:8px">
-              <input id="newCode" required pattern="[a-zA-Z0-9_\-]{3,32}" placeholder="รหัสผู้ใช้">
+              <input id="newCode" required pattern="[a-zA-Z0-9_\-]{3,32}" placeholder="ID ผู้ใช้ เช่น duty01" autocapitalize="none" autocorrect="off" spellcheck="false">
               <input id="newName" maxlength="80" required placeholder="ชื่อแสดงผล">
             </div>
             <div style="margin-bottom:8px">
@@ -5028,7 +5031,7 @@
       unitName = unitConfig.unitName || 'ร้อย 5 พัน 4';
       $('unitNameLabel').textContent = unitName;
       if ($('rcHomeUnit')) $('rcHomeUnit').textContent = unitName ? `• ${unitName}` : '';
-      document.title = `SMART REPORT V1.1.6 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
+      document.title = `SMART REPORT V1.1.7 • ระบบรายงานการปฏิบัติงาน ${unitName}`;
       if ($('rcPreview') && typeof buildRollCallMessage === 'function' && rcData) $('rcPreview').textContent = buildRollCallMessage();
       if ($('sumDailyPreview') && typeof buildAutoDailySummaryMessage === 'function') $('sumDailyPreview').textContent = buildAutoDailySummaryMessage();
 
@@ -6625,7 +6628,7 @@
 
     // Clears ONLY this app's data on this device. The github.io origin is shared with the owner's other pages, so never wipe all of localStorage.
     const WEB_PHOTO_KEY = 'sr_web_photo_attach2';
-    const LOCAL_KEYS = ['sr_unit_config', 'sr_unit_name', 'sr_gun_total', 'sr_ui_theme', 'sr_photo_batch', 'sr_android_order', 'sr_android_order2', 'sr_android_order3', 'sr_last_code', 'sr_daily_rc_snaps', 'sr_web_photo_attach', WEB_PHOTO_KEY, OUTBOX_KEY, 'sr_summary_format'];
+    const LOCAL_KEYS = ['sr_unit_config', 'sr_unit_name', 'sr_gun_total', 'sr_ui_theme', 'sr_photo_batch', 'sr_android_order', 'sr_android_order2', 'sr_android_order3', 'sr_last_code', 'sr_login_ids', 'sr_daily_rc_snaps', 'sr_web_photo_attach', WEB_PHOTO_KEY, OUTBOX_KEY, 'sr_summary_format'];
     function webPhotoAttachEnabled() { try { return localStorage.getItem(WEB_PHOTO_KEY) !== '0'; } catch (_) { return true; } }
     function syncWebPhotoUI() {
       const on = webPhotoAttachEnabled();
@@ -8390,9 +8393,6 @@
         case 'login':
           if (a[0] !== 'demo' || (a[1] !== demoPin && a[1] !== 'demo')) throw Error('โหมดทดลองใช้รหัส demo / PIN ' + demoPin);
           return { token: 'demo', user: demoUsers[0] };
-        case 'loginByPin':
-          if (a[0] !== demoPin) throw Error('โหมดทดลองใช้รหัส PIN ' + demoPin);
-          return { token: 'demo', user: demoUsers[0] };
         case 'bootstrap':
           return { user: demoUsers[0], templates: demoTemplates, dutyTeams: demoDutyRoster(), categories:demoCategories, rollCall: JSON.parse(JSON.stringify(demoRollCall)) };
         case 'getRollCall':
@@ -8548,10 +8548,47 @@
     let legacyLoginMode = false;
     let loginBusy = false;
 
-    try {
-      const savedCode = localStorage.getItem(LAST_CODE_KEY);
-      if (savedCode && !$('code').value) $('code').value = savedCode;
-    } catch (_) {}
+    // IDs that have signed in on this device (IDs only, never PINs), most recent first: tap one, then the PIN.
+    const LOGIN_IDS_KEY = 'sr_login_ids', ID_OK = /^[a-z0-9_-]{3,32}$/;
+    let typingId = false;
+    function readLoginIds() {
+      try {
+        const v = JSON.parse(localStorage.getItem(LOGIN_IDS_KEY) || 'null');
+        if (Array.isArray(v)) return v.filter(x => ID_OK.test(x)).slice(0, 8);
+        const last = localStorage.getItem(LAST_CODE_KEY); // saved by earlier versions
+        return ID_OK.test(last || '') ? [last] : [];
+      } catch (_) { return []; }
+    }
+    function rememberLoginId(code) {
+      try {
+        localStorage.setItem(LOGIN_IDS_KEY, JSON.stringify([code, ...readLoginIds().filter(x => x !== code)].slice(0, 8)));
+        localStorage.setItem(LAST_CODE_KEY, code);
+      } catch (_) {}
+    }
+    function drawLoginIds() {
+      const ids = readLoginIds(), box = $('loginIdChips'), typing = typingId || !ids.length;
+      box.replaceChildren();
+      box.style.marginBottom = typing && ids.length ? '8px' : '';
+      if (!typing && !ids.includes($('code').value)) $('code').value = ids[0];
+      const chip = (label, on, fn) => {
+        const b = elem('button', label, 'chip' + (on ? ' active' : ''));
+        b.type = 'button'; b.style.minHeight = '44px'; b.setAttribute('aria-pressed', String(on));
+        b.onclick = () => { if (loginBusy) return; fn(); loginPin = ''; $('password').value = ''; drawLoginIds(); renderLoginPin(); };
+        box.append(b);
+      };
+      ids.forEach(id => chip('👤 ' + id, !typing && $('code').value === id, () => { typingId = false; $('code').value = id; }));
+      if (ids.length) chip('＋ ID อื่น', typing, () => { typingId = true; $('code').value = ''; setTimeout(() => $('code').focus(), 0); });
+      $('code').hidden = !typing;
+      $('forgetIdsBtn').hidden = !(typing && ids.length);
+    }
+    $('forgetIdsBtn').onclick = () => {
+      if (!window.confirm('ลบ ID ที่จำไว้ในเครื่องนี้ทั้งหมด? (บัญชียังอยู่ แค่ต้องพิมพ์ ID ใหม่ครั้งหน้า)')) return;
+      try { localStorage.removeItem(LOGIN_IDS_KEY); localStorage.removeItem(LAST_CODE_KEY); } catch (_) {}
+      typingId = false; $('code').value = ''; drawLoginIds();
+    };
+    $('code').addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); if (legacyLoginMode) $('password').focus(); else $('code').blur(); }
+    });
 
     function renderLoginPin() {
       const slots = $('loginPinSlots');
@@ -8575,15 +8612,14 @@
     function setLoginMode(useLegacy) {
       legacyLoginMode = !!useLegacy;
       $('pinModeBox').hidden = legacyLoginMode;
-      if ($('legacyCodeBox')) $('legacyCodeBox').hidden = !legacyLoginMode;
       $('legacyPwBox').hidden = !legacyLoginMode;
       $('toggleLoginModeBtn').textContent = legacyLoginMode
-        ? '🔢 กลับไปกดเฉพาะ PIN 6 หลัก (ไม่ต้องพิมพ์ชื่อ)'
-        : '👤 ระบุชื่อผู้ใช้ / รหัสผ่านแบบเดิม';
+        ? '🔢 กลับไปใช้ PIN 6 หลัก'
+        : 'ใช้รหัสผ่านแบบเดิม (ไม่ใช่ PIN)';
       loginPin = '';
       $('password').value = '';
       renderLoginPin();
-      if (legacyLoginMode) ($('code').value.trim() ? $('password') : $('code')).focus();
+      if (legacyLoginMode) (!$('code').value.trim() && !$('code').hidden ? $('code') : $('password')).focus();
     }
 
     $('toggleLoginModeBtn').onclick = () => setLoginMode(!legacyLoginMode);
@@ -8592,18 +8628,17 @@
       if (loginBusy) return;
       const code = $('code').value.trim().toLowerCase();
       const pw = legacyLoginMode ? $('password').value : loginPin;
-      if (legacyLoginMode) {
-        if (!code) {
-          toast('กรุณากรอกรหัสเจ้าหน้าที่ก่อน');
-          $('code').focus();
-          return;
-        }
-        if (!pw) {
-          toast('กรุณากรอกรหัสผ่านหรือ PIN');
-          $('password').focus();
-          return;
-        }
-      } else if (pw.length !== 6) {
+      if (!ID_OK.test(code)) {
+        toast(code ? 'ID ใช้ได้เฉพาะ a-z 0-9 _ - อย่างน้อย 3 ตัว' : 'กรุณาใส่ ID ผู้ใช้ก่อน'); // the PIN already pressed is kept
+        if (!$('code').hidden) $('code').focus();
+        return;
+      }
+      if (legacyLoginMode && !pw) {
+        toast('กรุณากรอกรหัสผ่าน');
+        $('password').focus();
+        return;
+      }
+      if (!legacyLoginMode && pw.length !== 6) {
         shakeLoginPin();
         toast('กรุณากดรหัส PIN ให้ครบ 6 หลัก');
         return;
@@ -8613,13 +8648,11 @@
       const oldTxt = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = 'กำลังเข้าสู่ระบบ…'; }
       try {
-        const x = legacyLoginMode
-          ? await call('login', code, pw)
-          : await call('loginByPin', pw);
-        if (x?.user?.code) {
-          $('code').value = x.user.code;
-          try { localStorage.setItem(LAST_CODE_KEY, x.user.code); } catch (_) {}
-        }
+        const x = await call('login', code, pw);
+        if (!demo) rememberLoginId(x.user.code);
+        $('code').value = x.user.code;
+        typingId = false;
+        drawLoginIds();
         token = x.token;
         saveSession(token);
         loginPin = '';
@@ -8632,11 +8665,6 @@
           loginPin = '';
           renderLoginPin();
           shakeLoginPin();
-          if (msg.includes('ระบุชื่อผู้ใช้') || msg.includes('คำขอไม่ถูกต้อง')) {
-            setLoginMode(true);
-            toast(msg.includes('คำขอไม่ถูกต้อง') ? 'เซิร์ฟเวอร์ยังเป็นเวอร์ชันเก่า • กรุณาระบุชื่อผู้ใช้ หรืออัปเดต Deploy Code1.gs ใหม่' : msg);
-            return;
-          }
         }
         toast(msg);
       } finally {
@@ -8665,6 +8693,7 @@
 
     document.addEventListener('keydown', e => {
       if ($('loginView').hidden || legacyLoginMode || loginBusy) return;
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName || '')) return; // digits typed in the ID box belong to the ID
       if (/^\d$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
         if (loginPin.length < 6) {
@@ -8689,6 +8718,7 @@
       e.preventDefault();
       submitLogin();
     });
+    drawLoginIds();
     renderLoginPin();
 
     $('logout').onclick = async () => {
@@ -9346,7 +9376,7 @@
               saveBtn.disabled = randBtn.disabled = true;
               try {
                 const x = await call('adminResetPassword', token, u.code, wantPin || '');
-                $('newCredential').textContent = 'รหัสผู้ใช้: ' + u.code + ' | PIN 6 หลักใหม่: ' + x.password + ' (แจ้งเจ้าตัว และสามารถเปลี่ยนเองได้ในเมนู ⚙️ ตั้งค่า)';
+                $('newCredential').textContent = 'ID ผู้ใช้: ' + u.code + ' | PIN 6 หลักใหม่: ' + x.password + ' (แจ้งเจ้าตัว และสามารถเปลี่ยนเองได้ในเมนู ⚙️ ตั้งค่า)';
                 $('newCredential').hidden = false;
                 pinInp.value = '';
                 editor.hidden = true;
@@ -9392,7 +9422,7 @@
       }
       try {
         const r = await call('adminCreateUser', token, { code, name, pin });
-        $('newCredential').textContent = 'รหัสผู้ใช้: ' + code + ' | PIN 6 หลัก: ' + r.password + ' (สามารถเปลี่ยนเองได้ในเมนู ⚙️ ตั้งค่า)';
+        $('newCredential').textContent = 'ID ผู้ใช้: ' + code + ' | PIN 6 หลัก: ' + r.password + ' (สามารถเปลี่ยนเองได้ในเมนู ⚙️ ตั้งค่า)';
         $('newCredential').hidden = false;
         e.target.reset();
         loadUsers();
